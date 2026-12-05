@@ -145,26 +145,22 @@ export function createZhihu({ config, cache = createCache(), fetchImpl = globalT
 
     const out = [];
     let lastQuotaError = null;
-    const tasks = [];
-    if (queries[0]) {
-      tasks.push(() => searchOfficial(queries[0], 6, officialHosts));
-      tasks.push(() => searchZhihu(queries[0], 5));
-    }
-    if (queries[1]) {
-      tasks.push(() => searchZhihu(queries[1], 4));
-      tasks.push(() => searchOfficial(queries[1], 4, officialHosts));
-    }
-    // Pace requests gently to stay within Zhihu Open Platform per-second QPS limits.
-    for (let i = 0; i < tasks.length; i += 1) {
-      if (i > 0) await sleep(420);
-      try {
-        const items = await tasks[i]();
-        out.push(...items);
-      } catch (error) {
-        if (error.kind === 'auth') throw error;
-        if (error.kind === 'quota') {
-          lastQuotaError = error;
-          if (out.length > 0) break;
+    // Run official global_search + zhihu_search in parallel per wave (separate endpoints),
+    // with gentle pacing between waves to avoid per-endpoint QPS 30001 collisions.
+    for (let w = 0; w < queries.length; w += 1) {
+      if (w > 0) await sleep(450);
+      const q = queries[w];
+      const settled = await Promise.allSettled([
+        searchOfficial(q, w === 0 ? 6 : 4, officialHosts),
+        searchZhihu(q, w === 0 ? 5 : 4),
+      ]);
+      for (const item of settled) {
+        if (item.status === 'fulfilled') {
+          out.push(...item.value);
+        } else if (item.reason?.kind === 'auth') {
+          throw item.reason;
+        } else if (item.reason?.kind === 'quota') {
+          lastQuotaError = item.reason;
         }
       }
     }

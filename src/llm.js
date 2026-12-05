@@ -1,5 +1,21 @@
 import { UpstreamError } from './errors.js';
-import { normalizeLocale } from './config.js';
+import { hostJurisdiction, normalizeCorridor, normalizeLocale } from './config.js';
+
+const CORRIDOR_TEXT = {
+  'hk-gd': 'Hong Kong -> Guangdong / Shenzhen',
+  'gd-hk': 'Mainland / Guangdong -> Hong Kong',
+  'mo-gd': 'Macao -> Guangdong / Hengqin',
+  'hk-mo': 'Hong Kong <-> Macao',
+};
+
+function formatSourceDate(publishedAt) {
+  if (publishedAt == null || publishedAt === '') return 'unknown';
+  let ms = typeof publishedAt === 'number' ? publishedAt : Date.parse(publishedAt);
+  if (!Number.isFinite(ms)) return 'unknown';
+  if (ms < 1e12) ms *= 1000;
+  const d = new Date(ms);
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+}
 
 export function parseJsonLoose(input) {
   if (input && typeof input === 'object') return input;
@@ -27,13 +43,14 @@ function messageText(payload) {
 export function createLlm({ config, fetchImpl = globalThis.fetch } = {}) {
   const live = Boolean(config && config.llmLive);
 
-  async function complete(messages, { json = false } = {}) {
+  async function complete(messages, { json = false, maxTokens } = {}) {
     if (!live) throw new UpstreamError('unconfigured', 'LLM key is not configured.');
     const body = {
       model: config.llmModel,
       messages,
       temperature: 0.2,
     };
+    if (typeof maxTokens === 'number' && maxTokens > 0) body.max_tokens = maxTokens;
     if (json) body.response_format = { type: 'json_object' };
     const run = async (payload) => {
       let response;
@@ -80,50 +97,65 @@ export function createLlm({ config, fetchImpl = globalThis.fetch } = {}) {
     async chat(messages) {
       return complete(messages, { json: false });
     },
-    async decompose({ identity, matter, locale }) {
+    async decompose({ identity, matter, locale, corridor = 'auto' }) {
       const loc = normalizeLocale(locale);
+      const route = CORRIDOR_TEXT[normalizeCorridor(corridor)] || 'auto-detect from matter';
       const content = await complete([
         {
           role: 'system',
           content: [
             'Split one Greater Bay Area life or admin matter into search questions.',
             'Return JSON only: {"subquestions":[{"question":"...","keywords":["..."]}]}',
-            'Produce 3 to 6 items. Keywords should be terms an official site or a Zhihu post would use.',
+            'Produce 3 to 4 crisp, high-signal items covering responsible official desk(s) and real-world community experience.',
+            'Keywords should be concise terms an official portal or Zhihu post would use.',
             'Do not invent fees, documents, URLs, or quotations.',
             `Write questions in ${loc}.`,
           ].join(' '),
         },
         {
           role: 'user',
-          content: `Identity: ${identity}\nMatter: ${matter}`,
+          content: `Identity: ${identity}\nCorridor: ${route}\nMatter: ${matter}`,
         },
-      ], { json: true });
+      ], { json: true, maxTokens: 320 });
       const parsed = parseJsonLoose(content);
       const list = Array.isArray(parsed.subquestions) ? parsed.subquestions : parsed.questions;
       return Array.isArray(list) ? list : [];
     },
-    async synthesize({ identity, matter, locale, subquestions, sources }) {
+    async synthesize({ identity, matter, locale, corridor = 'auto', subquestions, sources }) {
       const loc = normalizeLocale(locale);
-      const catalog = sources.map((source, index) => (
-        `[${index + 1}] ${source.url} | ${source.title} | ${source.kind} | ${source.snippet || ''}`
-      )).join('\n');
+      const route = CORRIDOR_TEXT[normalizeCorridor(corridor)] || 'auto-detect';
+      const catalog = (sources || []).slice(0, 18).map((source, index) => {
+        const region = source.jurisdiction || hostJurisdiction(source.host);
+        const date = formatSourceDate(source.publishedAt);
+        const extra = [
+          source.kind,
+          region,
+          `date:${date}`,
+          source.author ? `author:${source.author}` : '',
+          typeof source.voteUpCount === 'number' && source.voteUpCount > 0 ? `votes:${source.voteUpCount}` : '',
+        ].filter(Boolean).join(', ');
+        return `[${index + 1}] ${source.url} | ${source.title} | (${extra}) | ${(source.snippet || '').slice(0, 260)}`;
+      }).join('\n');
       const content = await complete([
         {
           role: 'system',
           content: [
-            'Write a sourced roadmap as JSON.',
+            'Write a concise, actionable Greater Bay Area sourced roadmap as JSON.',
             'Every factual claim must copy sourceUrl exactly from the numbered list.',
-            'If a fee, duration, or document is not in a source, omit it (use null or an empty array).',
+            'Produce 3 to 5 clear steps in execution order.',
+            'Dual-track rule: pair official portal rules (kind=official) with practical real-world tips or caveats from Zhihu sources (kind=zhihu) whenever Zhihu sources are present in the list.',
+            'Materials/Cost/Time rule: whenever a retrieved snippet explicitly names a required document, fee, or processing time, extract it into materials/cost/time with that exact sourceUrl; otherwise leave materials=[] and cost/time=null.',
+            'Conflicts rule: whenever two sources cover different jurisdictions/desks (e.g. HK vs GD vs MO) or an older Zhihu post differs from an official page, add a conflict object with 2 positions citing exact sourceUrls.',
             'Do not invent quotations or numbers.',
-            'Shape: {"title":"","steps":[{"title":"","claims":[{"text":"","sourceUrl":""}],"materials":[{"name":"","sourceUrl":""}],"cost":null,"time":null}],"conflicts":[{"topic":"","note":"","positions":[{"text":"","sourceUrl":""}]}]}',
+            'Shape: {"title":"","steps":[{"title":"","claims":[{"text":"","sourceUrl":""}],"materials":[{"name":"","sourceUrl":""}],"cost":{"text":"","sourceUrl":""}|null,"time":{"text":"","sourceUrl":""}|null}],"conflicts":[{"topic":"","note":"","positions":[{"text":"","sourceUrl":""}]}]}',
             `Write human-readable text in ${loc}.`,
           ].join(' '),
         },
         {
           role: 'user',
-          content: `Identity: ${identity}\nMatter: ${matter}\nQuestions: ${JSON.stringify(subquestions)}\nSources:\n${catalog}`,
+          content: `Identity: ${identity}\nCorridor: ${route}\nMatter: ${matter}\nQuestions: ${JSON.stringify(subquestions)}\nSources:\n${catalog}`,
         },
-      ], { json: true });
+      ], { json: true, maxTokens: 1400 });
       return parseJsonLoose(content);
     },
     async answerFromContext({ question, locale, sources }) {
@@ -140,7 +172,7 @@ export function createLlm({ config, fetchImpl = globalThis.fetch } = {}) {
           ].join(' '),
         },
         { role: 'user', content: `Question: ${question}\nSources:\n${catalog}` },
-      ], { json: true });
+      ], { json: true, maxTokens: 450 });
       return parseJsonLoose(content);
     },
   };

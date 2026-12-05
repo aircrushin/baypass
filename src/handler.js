@@ -437,6 +437,7 @@ export function createHandler(overrides = {}) {
       const identity = String(body.identity || '').trim();
       const matter = String(body.matter || '').trim();
       const planLocale = normalizeLocale(body.locale);
+      const corridor = String(body.corridor || 'auto').trim();
       if (!identity || !matter) {
         sendJson(res, 400, { error: 'missing', message: '先选择身份，并写下一件具体的事。' });
         return;
@@ -451,6 +452,7 @@ export function createHandler(overrides = {}) {
           identity,
           matter,
           locale: planLocale,
+          corridor,
           llm,
           zhihu,
           onEvent: send,

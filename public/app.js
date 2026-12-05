@@ -13,6 +13,14 @@ const STR = {
     formKicker: 'STEP 01 · 事务建档',
     form: '你是谁，要办什么',
     identityLabel: '选择你的身份',
+    corridorLabel: '双城路径（缩小辖区白名单，更快更准）',
+    corridors: [
+      ['auto', '自动识别'],
+      ['hk-gd', '香港 → 广东 / 深圳'],
+      ['gd-hk', '内地 → 香港'],
+      ['mo-gd', '澳门 → 广东 / 横琴'],
+      ['hk-mo', '香港 ⇄ 澳门'],
+    ],
     matter: '这件事',
     placeholder: '例如：人在香港，想给港澳居民来往内地通行证续签…',
     kbdHint: 'Ctrl + Enter 快速生成',
@@ -111,9 +119,9 @@ const STR = {
       ['company-admin', '企业经办'],
     ],
     examples: [
-      ['hk-resident', '回乡证续签', '人在香港，想给港澳居民来往内地通行证续签。'],
-      ['sz-worker', '深港社保入口', '香港人在深圳上班，想了解社保该看哪个政务入口。'],
-      ['mo-resident', '澳门牌三地管辖', '澳门牌想搞清楚和香港运输署、广东办事网各管什么。'],
+      ['hk-resident', 'hk-gd', '回乡证续签', '人在香港，想给港澳居民来往内地通行证续签。'],
+      ['sz-worker', 'hk-gd', '深港社保入口', '香港人在深圳上班，想了解社保该看哪个政务入口。'],
+      ['mo-resident', 'hk-mo', '澳门牌三地管辖', '澳门牌想搞清楚和香港运输署、广东办事网各管什么。'],
     ],
   },
   'zh-Hant': {
@@ -130,6 +138,14 @@ const STR = {
     formKicker: 'STEP 01 · 事務建檔',
     form: '你是誰，要辦什麼',
     identityLabel: '選擇你的身份',
+    corridorLabel: '雙城路徑（縮小轄區白名單，更快更準）',
+    corridors: [
+      ['auto', '自動識別'],
+      ['hk-gd', '香港 → 廣東 / 深圳'],
+      ['gd-hk', '內地 → 香港'],
+      ['mo-gd', '澳門 → 廣東 / 橫琴'],
+      ['hk-mo', '香港 ⇄ 澳門'],
+    ],
     matter: '這件事',
     placeholder: '例如：人在香港，想給港澳居民來往內地通行證續簽…',
     kbdHint: 'Ctrl + Enter 快速生成',
@@ -228,9 +244,9 @@ const STR = {
       ['company-admin', '企業經辦'],
     ],
     examples: [
-      ['hk-resident', '回鄉證續簽', '人在香港，想給港澳居民來往內地通行證續簽。'],
-      ['sz-worker', '深港社保入口', '香港人在深圳上班，想了解社保該看哪個政務入口。'],
-      ['mo-resident', '澳門牌三地管轄', '澳門牌想搞清楚和香港運輸署、廣東辦事網各管什麼。'],
+      ['hk-resident', 'hk-gd', '回鄉證續簽', '人在香港，想給港澳居民來往內地通行證續簽。'],
+      ['sz-worker', 'hk-gd', '深港社保入口', '香港人在深圳上班，想了解社保該看哪個政務入口。'],
+      ['mo-resident', 'hk-mo', '澳門牌三地管轄', '澳門牌想搞清楚和香港運輸署、廣東辦事網各管什麼。'],
     ],
   },
   en: {
@@ -247,6 +263,14 @@ const STR = {
     formKicker: 'STEP 01 · MATTER INTAKE',
     form: 'Who you are, and the matter',
     identityLabel: 'Select your role',
+    corridorLabel: 'Cross-border corridor (focuses official portals)',
+    corridors: [
+      ['auto', 'Auto-detect'],
+      ['hk-gd', 'HK → GD / SZ'],
+      ['gd-hk', 'Mainland → HK'],
+      ['mo-gd', 'MO → GD / Hengqin'],
+      ['hk-mo', 'HK ⇄ Macao'],
+    ],
     matter: 'The matter',
     placeholder: 'Example: I live in Hong Kong and need to renew a Mainland Travel Permit…',
     kbdHint: 'Ctrl + Enter to build',
@@ -345,9 +369,9 @@ const STR = {
       ['company-admin', 'Company admin'],
     ],
     examples: [
-      ['hk-resident', 'Permit Renewal', 'I live in Hong Kong and need to renew a Mainland Travel Permit.'],
-      ['sz-worker', 'Shenzhen Social Ins.', 'A Hong Kong person working in Shenzhen wants the right desk for social insurance.'],
-      ['mo-resident', 'Macao Vehicle Desks', 'A Macao vehicle, and which of Transport Department, DSAT, and Guangdong actually applies.'],
+      ['hk-resident', 'hk-gd', 'Permit Renewal', 'I live in Hong Kong and need to renew a Mainland Travel Permit.'],
+      ['sz-worker', 'hk-gd', 'Shenzhen Social Ins.', 'A Hong Kong person working in Shenzhen wants the right desk for social insurance.'],
+      ['mo-resident', 'hk-mo', 'Macao Vehicle Desks', 'A Macao vehicle, and which of Transport Department, DSAT, and Guangdong actually applies.'],
     ],
   },
 };
@@ -371,6 +395,7 @@ const ICONS = {
   share: '<circle cx="14.5" cy="5" r="2.2" stroke="currentColor" stroke-width="1.5"/><circle cx="5.5" cy="10" r="2.2" stroke="currentColor" stroke-width="1.5"/><circle cx="14.5" cy="15" r="2.2" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 9l5-3M7.5 11l5 3" stroke="currentColor" stroke-width="1.5"/>',
   checklist: '<path d="M4.5 6.5 6.2 8.2 9 5.2M11 7h5M4.5 13.5 6.2 15.2 9 12.2M11 14h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
   user: '<circle cx="10" cy="7.2" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 16c.8-2.6 2.8-4 5.5-4s4.7 1.4 5.5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  route: '<path d="M4 14.5h3.5a2.5 2.5 0 0 0 0-5h-1a2.5 2.5 0 0 1 0-5H15" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/><path d="m12.8 2.5 2.5 2-2.5 2" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>',
 };
 
 function svgIcon(name, cls = '') {
@@ -388,6 +413,7 @@ const $ = (id) => document.getElementById(id);
 let locale = localStorage.getItem('baypass.locale') || 'zh-Hans';
 if (!STR[locale]) locale = 'zh-Hans';
 let identity = localStorage.getItem('baypass.identity') || 'hk-resident';
+let corridor = localStorage.getItem('baypass.corridor') || 'auto';
 let planId = null;
 let lastRoadmap = null;
 let healthState = null;
@@ -519,6 +545,7 @@ function renderChrome() {
   $('form-kicker').textContent = s.formKicker;
   $('form-title').textContent = s.form;
   $('identity-label').textContent = s.identityLabel;
+  $('corridor-label').textContent = s.corridorLabel;
   $('matter-label').textContent = s.matter;
   $('matter').placeholder = s.placeholder;
   $('kbd-hint').textContent = s.kbdHint;
@@ -591,15 +618,36 @@ function renderChrome() {
   }
   bindRadioGroupNav(identities);
 
+  const corridors = $('corridors');
+  clear(corridors);
+  for (const [id, label] of s.corridors) {
+    const selected = id === corridor;
+    corridors.append(el('button', {
+      type: 'button',
+      class: 'corridor-btn',
+      role: 'radio',
+      'aria-checked': String(selected),
+      tabindex: selected ? '0' : '-1',
+      onclick: () => {
+        corridor = id;
+        localStorage.setItem('baypass.corridor', id);
+        renderChrome();
+      },
+    }, [svgIcon('route'), el('span', {}, [label])]));
+  }
+  bindRadioGroupNav(corridors);
+
   const examples = $('examples');
   clear(examples);
-  for (const [id, shortTitle, text] of s.examples) {
+  for (const [id, routeId, shortTitle, text] of s.examples) {
     examples.append(el('button', {
       type: 'button',
       class: 'example',
       onclick: () => {
         identity = id;
+        corridor = routeId;
         localStorage.setItem('baypass.identity', id);
+        localStorage.setItem('baypass.corridor', routeId);
         $('matter').value = text;
         updateCharCount();
         renderChrome();
@@ -754,6 +802,7 @@ function renderRoadmap(roadmap) {
       url.search = '';
       url.searchParams.set('locale', locale);
       url.searchParams.set('identity', roadmap.identity || identity);
+      if (corridor && corridor !== 'auto') url.searchParams.set('corridor', corridor);
       url.searchParams.set('matter', roadmap.matter || $('matter').value.trim());
       try {
         await navigator.clipboard.writeText(url.toString());
@@ -1181,7 +1230,7 @@ async function submit() {
     const response = await fetch('/api/plan', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ identity, matter, locale }),
+      body: JSON.stringify({ identity, matter, locale, corridor }),
     });
     if (!response.ok) {
       const payload = await response.json().catch(() => ({}));
@@ -1209,6 +1258,8 @@ async function submit() {
       const url = new URL(window.location.href);
       url.searchParams.set('locale', locale);
       url.searchParams.set('identity', identity);
+      if (corridor && corridor !== 'auto') url.searchParams.set('corridor', corridor);
+      else url.searchParams.delete('corridor');
       url.searchParams.set('matter', matter);
       window.history.replaceState({}, '', url.toString());
     } catch {
@@ -1483,6 +1534,7 @@ loadHot();
   }
   const qLocale = params.get('locale');
   const qIdentity = params.get('identity');
+  const qCorridor = params.get('corridor');
   const qMatter = params.get('matter');
   let changed = false;
   if (qLocale && STR[qLocale]) {
@@ -1493,6 +1545,11 @@ loadHot();
   if (qIdentity && STR[locale].identities.some(([id]) => id === qIdentity)) {
     identity = qIdentity;
     localStorage.setItem('baypass.identity', identity);
+    changed = true;
+  }
+  if (qCorridor && STR[locale].corridors.some(([id]) => id === qCorridor)) {
+    corridor = qCorridor;
+    localStorage.setItem('baypass.corridor', corridor);
     changed = true;
   }
   if (qMatter) {

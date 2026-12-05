@@ -40,9 +40,27 @@ export function hostJurisdiction(hostname) {
   return 'other';
 }
 
-export function selectOfficialHosts({ identity = '', matter = '', subquestions = [] } = {}) {
-  const text = `${identity} ${matter} ${(subquestions || []).map((q) => `${q.question || ''} ${(q.keywords || []).join(' ')}`).join(' ')}`;
+export const CORRIDOR_JURISDICTIONS = {
+  'hk-gd': ['hk', 'gd'],
+  'gd-hk': ['gd', 'hk'],
+  'mo-gd': ['mo', 'gd'],
+  'hk-mo': ['hk', 'mo'],
+};
+
+export function normalizeCorridor(value) {
+  const raw = String(value || '').trim().toLowerCase();
+  return Object.prototype.hasOwnProperty.call(CORRIDOR_JURISDICTIONS, raw) ? raw : 'auto';
+}
+
+export function selectOfficialHosts({ identity = '', matter = '', corridor = 'auto', subquestions = [] } = {}) {
   const picked = new Set();
+  const normCorridor = normalizeCorridor(corridor);
+  if (normCorridor !== 'auto') {
+    for (const j of CORRIDOR_JURISDICTIONS[normCorridor]) {
+      (JURISDICTION_HOSTS[j] || []).forEach((h) => picked.add(h));
+    }
+  }
+  const text = `${identity} ${matter} ${(subquestions || []).map((q) => `${q.question || ''} ${(q.keywords || []).join(' ')}`).join(' ')}`;
   if (/香港|港人|港车|港車|港硕|港碩|入境处|入境處|运输署|運輸署|金管局|薪俸税|薪俸稅|回乡证|回鄉證|hk|hong\s*kong|immd|hkma/i.test(text)) {
     JURISDICTION_HOSTS.hk.forEach((h) => picked.add(h));
   }

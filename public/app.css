@@ -557,6 +557,44 @@ main {
   white-space: nowrap;
 }
 
+/* Cross-border corridor selector */
+.corridor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.corridor-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--well);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.corridor-btn:hover {
+  border-color: var(--harbor-line);
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+.corridor-btn[aria-checked="true"] {
+  background: var(--harbor-soft);
+  border-color: var(--harbor);
+  color: var(--harbor-deep);
+  font-weight: 600;
+}
+.corridor-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.72;
+}
+
 /* Textarea well */
 .textarea-well {
   border: 1px solid var(--line-strong);

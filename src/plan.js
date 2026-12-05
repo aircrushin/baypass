@@ -1,4 +1,4 @@
-import { normalizeLocale, selectOfficialHosts } from './config.js';
+import { normalizeCorridor, normalizeLocale, selectOfficialHosts } from './config.js';
 import { degradedCopy, mockAsk, mockPlan } from './mock.js';
 import { canonicalUrl, validateRoadmap } from './validate.js';
 
@@ -38,11 +38,12 @@ export function dedupeSources(sources) {
   return out;
 }
 
-export async function runPlan({ identity, matter, locale, llm, zhihu, onEvent = () => {} }) {
+export async function runPlan({ identity, matter, locale, corridor = 'auto', llm, zhihu, onEvent = () => {} }) {
   const loc = normalizeLocale(locale);
   const who = String(identity || '').trim();
   const text = String(matter || '').trim();
-  const meta = { identity: who, matter: text, locale: loc };
+  const route = normalizeCorridor(corridor);
+  const meta = { identity: who, matter: text, locale: loc, corridor: route };
   onEvent('status', { phase: 'decompose' });
 
   if (!llm.live && !zhihu.live) {
@@ -78,7 +79,7 @@ export async function runPlan({ identity, matter, locale, llm, zhihu, onEvent = 
   let decomposed = [];
   if (llm.live) {
     try {
-      decomposed = await llm.decompose({ identity: who, matter: text, locale: loc });
+      decomposed = await llm.decompose({ identity: who, matter: text, locale: loc, corridor: route });
     } catch (error) {
       if (error.kind === 'auth') throw error;
       decomposed = [];
@@ -90,7 +91,7 @@ export async function runPlan({ identity, matter, locale, llm, zhihu, onEvent = 
   let sources = [];
   let searchFailed = false;
   try {
-    const officialHosts = selectOfficialHosts({ identity: who, matter: text, subquestions });
+    const officialHosts = selectOfficialHosts({ identity: who, matter: text, corridor: route, subquestions });
     sources = dedupeSources(await zhihu.searchBundle(subquestions, { officialHosts }));
   } catch (error) {
     if (error.kind === 'auth' || error.kind === 'quota') throw error;
@@ -129,6 +130,7 @@ export async function runPlan({ identity, matter, locale, llm, zhihu, onEvent = 
       identity: who,
       matter: text,
       locale: loc,
+      corridor: route,
       subquestions,
       sources,
     });
