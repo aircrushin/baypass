@@ -71,7 +71,12 @@ export async function serveToFetch(handle, request) {
           ? maybeMessage
           : (maybeHeaders || {});
         for (const [key, value] of Object.entries(hdrs)) {
-          if (value != null) headers.set(key, String(value));
+          if (value == null) continue;
+          if (Array.isArray(value)) {
+            for (const item of value) headers.append(key, String(item));
+          } else {
+            headers.set(key, String(value));
+          }
         }
         sendHeaders();
         return res;

@@ -1,4 +1,4 @@
-import { normalizeLocale } from './config.js';
+import { normalizeLocale, selectOfficialHosts } from './config.js';
 import { degradedCopy, mockAsk, mockPlan } from './mock.js';
 import { canonicalUrl, validateRoadmap } from './validate.js';
 
@@ -90,7 +90,8 @@ export async function runPlan({ identity, matter, locale, llm, zhihu, onEvent = 
   let sources = [];
   let searchFailed = false;
   try {
-    sources = dedupeSources(await zhihu.searchBundle(subquestions));
+    const officialHosts = selectOfficialHosts({ identity: who, matter: text, subquestions });
+    sources = dedupeSources(await zhihu.searchBundle(subquestions, { officialHosts }));
   } catch (error) {
     if (error.kind === 'auth' || error.kind === 'quota') throw error;
     searchFailed = true;

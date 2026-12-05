@@ -92,11 +92,12 @@ export function createZhihu({ config, cache = createCache(), fetchImpl = globalT
     return (data?.Items || []).map((item) => asSource(item, 'zhihu')).filter(Boolean);
   }
 
-  async function searchOfficial(query, count = 5) {
+  async function searchOfficial(query, count = 5, hostsList = OFFICIAL_SEARCH_HOSTS) {
     const since = monthsAgoUnix(config.publishWindowMonths || 18);
+    const activeHosts = Array.isArray(hostsList) && hostsList.length ? hostsList : OFFICIAL_SEARCH_HOSTS;
     const groups = [];
-    for (let i = 0; i < OFFICIAL_SEARCH_HOSTS.length; i += 4) {
-      groups.push(OFFICIAL_SEARCH_HOSTS.slice(i, i + 4));
+    for (let i = 0; i < activeHosts.length; i += 4) {
+      groups.push(activeHosts.slice(i, i + 4));
     }
     const parts = await Promise.all(groups.map(async (hosts) => {
       try {
@@ -115,16 +116,16 @@ export function createZhihu({ config, cache = createCache(), fetchImpl = globalT
     return parts.flat();
   }
 
-  async function searchBundle(questions) {
+  async function searchBundle(questions, { officialHosts } = {}) {
     const jobs = [];
-    for (const question of questions) {
+    for (const question of (questions || []).slice(0, 4)) {
       const words = [question.question, ...(question.keywords || [])]
         .map((part) => String(part || '').trim())
         .filter(Boolean);
       const query = words.join(' ').slice(0, 180);
       if (!query) continue;
       jobs.push(() => searchZhihu(query).catch(passNetwork));
-      jobs.push(() => searchOfficial(query).catch(passNetwork));
+      jobs.push(() => searchOfficial(query, 5, officialHosts).catch(passNetwork));
     }
     const parts = await mapPool(jobs, 4);
     return parts.flat();

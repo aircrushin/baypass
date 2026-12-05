@@ -1,4 +1,4 @@
-import { isOfficialHost, normalizeLocale } from './config.js';
+import { hostJurisdiction, isOfficialHost, normalizeLocale } from './config.js';
 
 const DISCLAIMER = {
   'zh-Hans': '只保留能对上本次检索来源的句子。这不是法律意见，办理前以受理机关页面的最新文本为准。',
@@ -66,8 +66,10 @@ export function validateRoadmap(draft, sources, meta = {}) {
       snippet: cleanText(source.snippet || ''),
       kind,
       host,
+      jurisdiction: hostJurisdiction(host),
       author: cleanText(source.author || ''),
       publishedAt: source.publishedAt ?? null,
+      freshness: freshnessOf(source.publishedAt),
       voteUpCount: source.voteUpCount ?? null,
     });
   }
@@ -101,6 +103,24 @@ export function validateRoadmap(draft, sources, meta = {}) {
     const urls = [...new Set(
       [...claims, ...materials, cost, time].filter(Boolean).map((item) => item.sourceUrl),
     )];
+    const basis = urls.map((url) => {
+      const source = allowed.get(url);
+      return {
+        title: source.title,
+        url,
+        kind: source.kind,
+        host: source.host,
+        jurisdiction: source.jurisdiction,
+        author: source.author,
+        voteUpCount: source.voteUpCount,
+        publishedAt: source.publishedAt,
+        freshness: source.freshness,
+        snippet: source.snippet,
+      };
+    });
+    const jurisdictions = [...new Set(
+      basis.map((item) => item.jurisdiction).filter((j) => j === 'hk' || j === 'gd' || j === 'mo' || j === 'cn'),
+    )];
     steps.push({
       order: steps.length + 1,
       title: cleanText(step.title) || claims[0]?.text || materials[0]?.name || '步骤',
@@ -108,10 +128,8 @@ export function validateRoadmap(draft, sources, meta = {}) {
       materials,
       cost: cost ? { text: cost.text, sourceUrl: cost.sourceUrl } : null,
       time: time ? { text: time.text, sourceUrl: time.sourceUrl } : null,
-      basis: urls.map((url) => {
-        const source = allowed.get(url);
-        return { title: source.title, url, kind: source.kind, host: source.host };
-      }),
+      jurisdictions,
+      basis,
     });
   }
 
@@ -134,6 +152,14 @@ export function validateRoadmap(draft, sources, meta = {}) {
   }
 
   const sourceList = [...allowed.values()];
+  const staleWarnings = sourceList
+    .filter((source) => source.kind === 'zhihu' && source.freshness === 'stale')
+    .map((source) => ({
+      title: source.title,
+      url: source.url,
+      author: source.author,
+      publishedAt: source.publishedAt,
+    }));
   const emptyCopy = {
     'zh-Hans': '没有留下带出处的步骤。可能是检索为空，或模型写的句子对不上来源，已被丢掉。',
     'zh-Hant': '沒有留下帶出處的步驟。可能是檢索為空，或模型寫的句子對不上來源，已被丟掉。',
@@ -150,6 +176,7 @@ export function validateRoadmap(draft, sources, meta = {}) {
     disclaimer: DISCLAIMER[locale],
     freshness: summarizeFreshness(sourceList),
     conflicts,
+    staleWarnings,
     steps,
     sources: sourceList,
     droppedClaims: dropped,

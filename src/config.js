@@ -23,6 +23,39 @@ export const OFFICIAL_SEARCH_HOSTS = [
   'www.dsi.gov.mo',
 ];
 
+export const JURISDICTION_HOSTS = {
+  hk: ['www.gov.hk', 'www.immd.gov.hk', 'www.hkma.gov.hk'],
+  gd: ['www.gd.gov.cn', 'www.sz.gov.cn', 'www.gdzwfw.gov.cn'],
+  mo: ['www.gov.mo', 'www.dsi.gov.mo'],
+};
+
+export function hostJurisdiction(hostname) {
+  const host = String(hostname || '').toLowerCase().replace(/\.$/, '');
+  if (!host) return 'other';
+  if (/(^|\.)zhihu\.com$/.test(host)) return 'zhihu';
+  if (/(^|\.)gov\.hk$/.test(host)) return 'hk';
+  if (/(^|\.)gov\.mo$/.test(host)) return 'mo';
+  if (/(^|\.)(gd\.gov\.cn|sz\.gov\.cn|gdzwfw\.gov\.cn)$/.test(host)) return 'gd';
+  if (/(^|\.)(nia\.gov\.cn|mps\.gov\.cn)$/.test(host)) return 'cn';
+  return 'other';
+}
+
+export function selectOfficialHosts({ identity = '', matter = '', subquestions = [] } = {}) {
+  const text = `${identity} ${matter} ${(subquestions || []).map((q) => `${q.question || ''} ${(q.keywords || []).join(' ')}`).join(' ')}`;
+  const picked = new Set();
+  if (/香港|港人|港车|港車|港硕|港碩|入境处|入境處|运输署|運輸署|金管局|薪俸税|薪俸稅|回乡证|回鄉證|hk|hong\s*kong|immd|hkma/i.test(text)) {
+    JURISDICTION_HOSTS.hk.forEach((h) => picked.add(h));
+  }
+  if (/广东|廣東|深圳|珠海|广州|廣州|前海|横琴|橫琴|内地|內地|社保|公积金|公積金|政务|政務|口岸|回乡证|回鄉證|gd|sz|shenzhen|guangdong|mainland/i.test(text)) {
+    JURISDICTION_HOSTS.gd.forEach((h) => picked.add(h));
+  }
+  if (/澳门|澳門|澳车|澳車|澳牌|身份证明局|身份證明局|交通事务局|交通事務局|横琴|橫琴|mo|macao|macau|dsat|dsi/i.test(text)) {
+    JURISDICTION_HOSTS.mo.forEach((h) => picked.add(h));
+  }
+  if (!picked.size) return [...OFFICIAL_SEARCH_HOSTS];
+  return [...picked];
+}
+
 export function isOfficialHost(hostname) {
   const host = String(hostname || '').toLowerCase().replace(/\.$/, '');
   if (!host || host.includes('..')) return false;
@@ -55,8 +88,8 @@ function isConfiguredValue(value, minLength) {
 export function loadConfig(env = {}) {
   const zhihuSecret = env.ZHIHU_ACCESS_SECRET || '';
   const llmKey = env.LLM_API_KEY || '';
-  const appId = env.ZHIHU_APP_ID || '';
-  const appKey = env.ZHIHU_APP_KEY || '';
+  const appId = env.ZHIHU_APP_ID || env.ZHIHU_OAUTH_APP_ID || '';
+  const appKey = env.ZHIHU_APP_KEY || env.ZHIHU_OAUTH_APP_KEY || '';
   const processPort = typeof process !== 'undefined' && process.env && Object.prototype.hasOwnProperty.call(process.env, 'PORT')
     ? process.env.PORT
     : undefined;

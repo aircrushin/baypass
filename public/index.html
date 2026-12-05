@@ -3,77 +3,176 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ea">
   <title>双城通 BayPass</title>
   <link rel="icon" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/app.css">
 </head>
 <body>
-  <div class="shell">
-    <header class="top">
+  <a class="skip-link" href="#main" id="skip-link">跳到主要内容</a>
+  <div class="page-accent" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
       <div class="brand">
         <div class="mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" fill="none">
-            <path d="M8 42c10-16 16-20 24-20s14 4 24 20" stroke="#e7d7bf" stroke-width="3"/>
-            <path d="M14 48c8-10 12-12 18-12s10 2 18 12" stroke="#e07a55" stroke-width="3"/>
+            <path d="M11 43.5C18.5 26 24.5 20.5 32 20.5C39.5 20.5 45.5 26 53 43.5" stroke="#F2E9D8" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M18.5 46.5C23 36.5 27.2 33 32 33C36.8 33 41 36.5 45.5 46.5" stroke="#D95A36" stroke-width="3.2" stroke-linecap="round"/>
+            <line x1="11" y1="48.5" x2="53" y2="48.5" stroke="#F2E9D8" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="32" cy="20.5" r="2.2" fill="#D95A36"/>
           </svg>
         </div>
-        <div>
-          <h1 id="title">双城通</h1>
-          <p id="tagline">把一件湾区的事，拆成有出处的步骤。</p>
+        <div class="brand-copy">
+          <div class="brand-row">
+            <h1 id="title">双城通</h1>
+            <span class="wordmark" id="wordmark" translate="no">BayPass</span>
+            <span class="jurisdiction" translate="no">HK · GD · MO</span>
+          </div>
         </div>
       </div>
-      <div class="locales" role="radiogroup" id="locales" aria-label="Language"></div>
-    </header>
+      <div class="masthead-controls">
+        <div class="oauth-slot" id="oauth-slot" hidden></div>
+        <a href="/debug.html" class="mode-pill" id="mode-pill" hidden>
+          <span class="mode-dot" aria-hidden="true"></span>
+          <span id="mode-label"></span>
+        </a>
+        <div class="locales" role="radiogroup" id="locales" aria-label="Language"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <section class="hero-strip" aria-label="Overview">
+      <div class="hero-lead">
+        <p class="eyebrow" id="eyebrow">大湾区跨境事务溯源指南</p>
+        <p class="tagline" id="tagline">把一件湾区的事，拆成有出处的步骤。</p>
+      </div>
+      <dl class="pillars" id="pillars"></dl>
+    </section>
 
     <div class="layout">
-      <main>
-        <section class="card" aria-labelledby="form-title">
-          <h2 id="form-title">你是谁，要办什么</h2>
-          <div class="identity" id="identities" role="radiogroup"></div>
-          <label class="block" id="matter-label" for="matter">这件事</label>
-          <textarea id="matter" maxlength="2000"></textarea>
-          <div class="examples" id="examples"></div>
-          <div class="row">
-            <button class="primary" id="go" type="button">生成路线</button>
-            <button class="ghost" id="save" type="button">保存到本机</button>
+      <main id="main">
+        <section class="card composer" aria-labelledby="form-title">
+          <div class="card-head">
+            <div>
+              <span class="kicker" id="form-kicker">STEP 01 · 事务建档</span>
+              <h2 id="form-title">你是谁，要办什么</h2>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label" id="identity-label">选择你的身份</span>
+            <div class="identity" id="identities" role="radiogroup" aria-labelledby="identity-label"></div>
+          </div>
+
+          <div class="field-group">
+            <div class="label-row">
+              <label class="field-label" id="matter-label" for="matter">这件事</label>
+              <span class="char-count" id="char-count" aria-live="off">0 / 2000</span>
+            </div>
+            <div class="textarea-well">
+              <textarea id="matter" name="matter" autocomplete="off" maxlength="2000" rows="4"></textarea>
+              <div class="textarea-bar">
+                <span class="kbd-hint" id="kbd-hint">Ctrl + Enter 生成</span>
+                <button class="text-btn" id="clear-matter" type="button" hidden>清空</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="examples-block">
+            <span class="examples-label" id="examples-label">常见示例</span>
+            <div class="examples" id="examples"></div>
+          </div>
+
+          <div class="composer-actions">
+            <button class="primary" id="go" type="button">
+              <span class="btn-label" id="go-label">生成路线</span>
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10h11m0 0-4.2-4.2M15.5 10l-4.2 4.2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="ghost" id="save" type="button">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5.5 3.5h9a1 1 0 0 1 1 1v12l-5.5-3.2-5.5 3.2v-12a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+              <span class="btn-label" id="save-label">保存到本机</span>
+            </button>
           </div>
         </section>
 
-        <section class="card" id="result" style="margin-top:16px" aria-live="polite">
-          <h2 id="result-title">路线</h2>
+        <section class="card dossier" id="result" aria-live="polite" aria-labelledby="result-title">
+          <div class="card-head dossier-head">
+            <div>
+              <span class="kicker" id="result-kicker">STEP 02 · 溯源路线</span>
+              <h2 id="result-title">路线</h2>
+            </div>
+            <div class="dossier-actions" id="result-actions" hidden></div>
+          </div>
           <div id="result-body">
-            <p class="empty" id="idle">选一个身份，写下过关、证件、入学、开户或报税这类具体的事。</p>
+            <div class="idle-stage" id="idle-stage">
+              <p class="idle-copy" id="idle">选一个身份，写下过关、证件、入学、开户或报税这类具体的事。</p>
+              <ol class="idle-flow" id="idle-flow"></ol>
+            </div>
           </div>
         </section>
 
-        <section class="card" id="ask-box" hidden style="margin-top:16px">
-          <h2 id="ask-title">就这条路线追问</h2>
-          <div class="ask">
-            <input id="ask-input" type="text" maxlength="500">
-            <button class="ghost" id="ask-go" type="button">用已有来源回答</button>
-            <button class="ghost" id="ask-deep" type="button">直答一次</button>
+        <section class="card ask-panel" id="ask-box" hidden aria-labelledby="ask-title">
+          <div class="card-head">
+            <div>
+              <span class="kicker" id="ask-kicker">STEP 03 · 核对追问</span>
+              <h2 id="ask-title">就这条路线追问</h2>
+            </div>
           </div>
-          <div id="ask-out"></div>
+          <p class="ask-sub" id="ask-sub"></p>
+          <div class="ask">
+            <label class="sr-only" for="ask-input" id="ask-input-label">追问内容</label>
+            <input id="ask-input" name="followup" type="text" autocomplete="off" maxlength="500">
+            <div class="ask-buttons">
+              <button class="secondary" id="ask-go" type="button">用已有来源回答</button>
+              <button class="ghost" id="ask-deep" type="button">直答一次</button>
+            </div>
+          </div>
+          <div id="ask-out" aria-live="polite"></div>
         </section>
       </main>
-      <aside class="side">
-        <section class="card">
-          <h2 id="hot-title">湾区正在被问到</h2>
+
+      <aside class="side" aria-label="Context and tools">
+        <section class="rail-section">
+          <div class="rail-head">
+            <span class="rail-kicker">01</span>
+            <h2 id="hot-title">湾区正在被问到</h2>
+          </div>
           <div class="hot" id="hot"></div>
         </section>
-        <section class="card">
-          <h2 id="saved-title">本机清单</h2>
+
+        <section class="rail-section">
+          <div class="rail-head">
+            <span class="rail-kicker">02</span>
+            <h2 id="saved-title">本机清单</h2>
+            <span class="rail-count" id="saved-count" hidden>0</span>
+          </div>
           <div class="saved" id="saved"></div>
         </section>
-        <section class="card">
-          <h2 id="jump-title">回到知乎</h2>
+
+        <section class="rail-section">
+          <div class="rail-head">
+            <span class="rail-kicker">03</span>
+            <h2 id="jump-title">回到知乎</h2>
+          </div>
           <div class="sources" id="jump"></div>
         </section>
       </aside>
     </div>
+
     <footer class="foot">
       <span id="foot-note">密钥只放在服务器环境变量里。</span>
-      <a href="/debug.html" id="debug-link">接口调试</a>
+      <div class="foot-links">
+        <a href="/debug.html" id="debug-link">接口调试</a>
+      </div>
     </footer>
   </div>
   <script src="/app.js" type="module"></script>

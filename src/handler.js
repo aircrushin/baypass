@@ -2,7 +2,19 @@ import { createCache, createDailyQuota } from './cache.js';
 import { loadConfig, normalizeLocale } from './config.js';
 import { publicError } from './errors.js';
 import { filterBayHot, mockHotBay, mockQuestions } from './mock.js';
-import { authorizeUrl, exchangeCode, oauthStatus } from './oauth.js';
+import {
+  SESSION_COOKIE,
+  STATE_COOKIE,
+  authorizeUrl,
+  exchangeCode,
+  fetchUserProfile,
+  oauthStatus,
+  parseCookies,
+  randomState,
+  serializeCookie,
+  signPayload,
+  verifyPayload,
+} from './oauth.js';
 import { runAsk, runPlan } from './plan.js';
 import { createLlm } from './llm.js';
 import { createZhihu } from './zhihu.js';
@@ -147,9 +159,25 @@ export function createHandler(overrides = {}) {
   const zhihu = overrides.zhihu || createZhihu({ config, cache });
   const llm = overrides.llm || createLlm({ config });
   const plans = overrides.plans || new Map();
+  const oauthTokens = overrides.oauthTokens || new Map();
+  const oauthFetch = overrides.oauthFetch || globalThis.fetch;
   const hotQuota = overrides.hotQuota || createDailyQuota(100);
   const readPublic = overrides.readPublic;
   let hotCache = null;
+
+  function isHttpsRequest(req) {
+    const proto = String(req.headers?.['x-forwarded-proto'] || '').toLowerCase();
+    if (proto === 'https') return true;
+    return /^https:/i.test(config.oauthRedirect || '');
+  }
+
+  async function readSession(req) {
+    if (!config.oauthEnabled) return null;
+    const cookies = parseCookies(req.headers?.cookie);
+    const raw = cookies[SESSION_COOKIE];
+    if (!raw) return null;
+    return verifyPayload(config.oauthAppKey, raw);
+  }
 
   async function handle(req, res) {
     const url = new URL(req.url || '/', 'http://127.0.0.1');
@@ -183,7 +211,8 @@ export function createHandler(overrides = {}) {
     }
 
     if (req.method === 'GET' && pathname === '/api/oauth/status') {
-      sendJson(res, 200, oauthStatus(config, locale));
+      const session = await readSession(req);
+      sendJson(res, 200, oauthStatus(config, locale, session));
       return;
     }
 
@@ -193,7 +222,17 @@ export function createHandler(overrides = {}) {
         sendJson(res, 503, status);
         return;
       }
-      res.writeHead(302, { Location: authorizeUrl(config) });
+      const state = randomState();
+      const signedState = await signPayload(config.oauthAppKey, { state, exp: Date.now() + 10 * 60 * 1000 });
+      const stateCookie = serializeCookie(STATE_COOKIE, signedState, {
+        maxAge: 600,
+        secure: isHttpsRequest(req),
+      });
+      res.writeHead(302, {
+        Location: authorizeUrl(config, state),
+        'Set-Cookie': stateCookie,
+        'Cache-Control': 'no-store',
+      });
       res.end();
       return;
     }
@@ -205,12 +244,61 @@ export function createHandler(overrides = {}) {
         return;
       }
       const code = url.searchParams.get('code');
+      const state = url.searchParams.get('state');
       if (!code) {
         sendJson(res, 400, { error: 'missing_code', message: '授权回调里没有 code。' });
         return;
       }
-      await exchangeCode(config, code);
-      sendJson(res, 200, { ok: true, message: '已换取令牌。令牌只留在服务端内存，不会写进页面。' });
+      const cookies = parseCookies(req.headers?.cookie);
+      const stored = await verifyPayload(config.oauthAppKey, cookies[STATE_COOKIE]);
+      if (!stored || !state || stored.state !== state) {
+        sendJson(res, 400, { error: 'invalid_state', message: 'OAuth state 校验未通过，请回到首页重新点击知乎登录。' });
+        return;
+      }
+      const secure = isHttpsRequest(req);
+      const tokenData = await exchangeCode(config, code, oauthFetch);
+      const profile = await fetchUserProfile(tokenData.accessToken, oauthFetch);
+      const sid = globalThis.crypto.randomUUID();
+      oauthTokens.set(sid, {
+        accessToken: tokenData.accessToken,
+        expiresAt: tokenData.expiresIn ? Date.now() + Number(tokenData.expiresIn) * 1000 : Date.now() + 7 * 24 * 3600 * 1000,
+      });
+      while (oauthTokens.size > 200) {
+        const oldest = oauthTokens.keys().next().value;
+        oauthTokens.delete(oldest);
+      }
+      const sessionCookieValue = await signPayload(config.oauthAppKey, {
+        sid,
+        uid: profile.uid,
+        hashId: profile.hashId,
+        fullname: profile.fullname,
+        headline: profile.headline,
+        avatarPath: profile.avatarPath,
+        exp: Date.now() + 7 * 24 * 3600 * 1000,
+      });
+      res.writeHead(302, {
+        Location: '/?oauth=ok',
+        'Cache-Control': 'no-store',
+        'Set-Cookie': [
+          serializeCookie(STATE_COOKIE, '', { maxAge: 0, secure }),
+          serializeCookie(SESSION_COOKIE, sessionCookieValue, { maxAge: 7 * 24 * 3600, secure }),
+        ],
+      });
+      res.end();
+      return;
+    }
+
+    if (req.method === 'POST' && pathname === '/oauth/zhihu/logout') {
+      const session = await readSession(req);
+      if (session?.sid) oauthTokens.delete(session.sid);
+      const payload = JSON.stringify({ ok: true });
+      res.writeHead(200, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'Set-Cookie': serializeCookie(SESSION_COOKIE, '', { maxAge: 0, secure: isHttpsRequest(req) }),
+        'Content-Length': encoder.encode(payload).byteLength,
+      });
+      res.end(payload);
       return;
     }
 

@@ -74,3 +74,18 @@ test('fetch adapter streams a mock plan over SSE', async () => {
   const done = parsed.find((item) => item.event === 'done').data;
   assert.equal(done.ok, true);
 });
+
+test('fetch adapter preserves multiple Set-Cookie headers', async () => {
+  const response = await serveToFetch((_req, res) => {
+    res.writeHead(302, {
+      Location: '/',
+      'Set-Cookie': ['a=1; Path=/; HttpOnly', 'b=2; Path=/; HttpOnly'],
+    });
+    res.end();
+  }, new Request('https://example.test/oauth/zhihu/callback'));
+  assert.equal(response.status, 302);
+  const cookies = response.headers.getSetCookie();
+  assert.equal(cookies.length, 2);
+  assert.ok(cookies.some((c) => c.startsWith('a=1')));
+  assert.ok(cookies.some((c) => c.startsWith('b=2')));
+});

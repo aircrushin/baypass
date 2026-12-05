@@ -3,47 +3,119 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BayPass API console</title>
+  <meta name="theme-color" content="#f5f2ea">
+  <title>接口调试 · 双城通 BayPass</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/app.css">
 </head>
 <body>
-  <div class="shell">
-    <header class="top">
-      <div>
-        <h1>接口调试</h1>
-        <p>产品路线在首页。这里只看健康、额度和检索，方便没有界面时核对降级。</p>
+  <div class="page-accent" aria-hidden="true"></div>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M11 43.5C18.5 26 24.5 20.5 32 20.5C39.5 20.5 45.5 26 53 43.5" stroke="#F2E9D8" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M18.5 46.5C23 36.5 27.2 33 32 33C36.8 33 41 36.5 45.5 46.5" stroke="#D95A36" stroke-width="3.2" stroke-linecap="round"/>
+            <line x1="11" y1="48.5" x2="53" y2="48.5" stroke="#F2E9D8" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="32" cy="20.5" r="2.2" fill="#D95A36"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-row">
+            <h1>接口调试台</h1>
+            <span class="wordmark" translate="no">API Console</span>
+          </div>
+        </div>
       </div>
-      <a href="/">回到双城通</a>
-    </header>
-    <section class="card">
-      <div class="row">
+      <div class="masthead-controls">
+        <a class="ghost" href="/">← 回到双城通</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <section class="hero-strip">
+      <div class="hero-lead">
+        <p class="eyebrow" translate="no">DIAGNOSTICS &amp; FALLBACK INSPECTOR</p>
+        <p class="tagline">产品路线在首页。这里核对服务健康、实时/示例降级状态、配额与检索端点。</p>
+      </div>
+    </section>
+
+    <section class="card debug-card">
+      <div class="card-head">
+        <div>
+          <span class="kicker" translate="no">ENDPOINTS</span>
+          <h2>快速探针</h2>
+        </div>
+        <div class="debug-meta" id="meta" hidden>
+          <span class="badge" id="status-badge"></span>
+          <span class="mono-meta" id="endpoint-label" translate="no"></span>
+          <span class="mono-meta" id="latency-label" translate="no"></span>
+        </div>
+      </div>
+      <div class="composer-actions" style="margin-top:0">
         <button class="primary" id="health" type="button">健康检查</button>
-        <button class="ghost" id="quota" type="button">额度</button>
+        <button class="secondary" id="quota" type="button">额度查询</button>
         <button class="ghost" id="oauth" type="button">OAuth 状态</button>
         <button class="ghost" id="hot" type="button">湾区热榜</button>
       </div>
-      <div class="row">
-        <input id="q" placeholder="查询词" style="flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 12px">
-        <button class="ghost" id="search" type="button">知乎搜索</button>
-        <button class="ghost" id="global" type="button">官网搜索</button>
+      <div class="ask" style="margin-top:16px">
+        <label class="sr-only" for="q">查询词</label>
+        <input id="q" type="text" autocomplete="off" placeholder="输入查询词，例如：回乡证…">
+        <div class="ask-buttons">
+          <button class="secondary" id="search" type="button">知乎搜索</button>
+          <button class="ghost" id="global" type="button">官网搜索</button>
+        </div>
       </div>
-      <pre id="out" style="white-space:pre-wrap;font-size:13px"></pre>
+      <pre class="console-out" id="out">点击上方按钮查看接口返回…</pre>
     </section>
   </div>
   <script>
     const out = document.getElementById('out');
+    const meta = document.getElementById('meta');
+    const statusBadge = document.getElementById('status-badge');
+    const endpointLabel = document.getElementById('endpoint-label');
+    const latencyLabel = document.getElementById('latency-label');
     async function show(url) {
-      out.textContent = '…';
-      const response = await fetch(url);
-      const text = await response.text();
-      out.textContent = response.status + '\n' + text;
+      out.textContent = '请求中…';
+      const start = performance.now();
+      try {
+        const response = await fetch(url);
+        const elapsed = Math.round(performance.now() - start);
+        const text = await response.text();
+        meta.hidden = false;
+        statusBadge.textContent = 'HTTP ' + response.status;
+        statusBadge.className = 'badge ' + (response.ok ? 'fresh' : 'stale');
+        endpointLabel.textContent = url;
+        latencyLabel.textContent = elapsed + ' ms';
+        try {
+          out.textContent = JSON.stringify(JSON.parse(text), null, 2);
+        } catch {
+          out.textContent = text;
+        }
+      } catch (err) {
+        meta.hidden = false;
+        statusBadge.textContent = 'ERR';
+        statusBadge.className = 'badge stale';
+        endpointLabel.textContent = url;
+        latencyLabel.textContent = '—';
+        out.textContent = String(err);
+      }
     }
     document.getElementById('health').onclick = () => show('/api/health');
     document.getElementById('quota').onclick = () => show('/api/quota');
     document.getElementById('oauth').onclick = () => show('/api/oauth/status');
     document.getElementById('hot').onclick = () => show('/api/hot-bay');
-    document.getElementById('search').onclick = () => show('/api/search?q=' + encodeURIComponent(document.getElementById('q').value || '回乡证'));
-    document.getElementById('global').onclick = () => show('/api/global?q=' + encodeURIComponent(document.getElementById('q').value || '回乡证'));
+    const q = () => encodeURIComponent(document.getElementById('q').value.trim() || '回乡证');
+    document.getElementById('search').onclick = () => show('/api/search?q=' + q());
+    document.getElementById('global').onclick = () => show('/api/global?q=' + q());
+    document.getElementById('q').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') show('/api/search?q=' + q());
+    });
   </script>
 </body>
 </html>

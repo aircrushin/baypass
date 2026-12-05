@@ -5,11 +5,12 @@ import { createCache, createDailyQuota } from '../src/cache.js';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { isOfficialHost, isUsableSecret, loadConfig, officialFilter } from '../src/config.js';
+import { hostJurisdiction, isOfficialHost, isUsableSecret, loadConfig, officialFilter, selectOfficialHosts } from '../src/config.js';
 import { readDotEnv } from '../src/dotenv.js';
 import { UpstreamError } from '../src/errors.js';
 import { FIXTURES, localizeFixture } from '../src/fixtures.js';
 import { parseJsonLoose } from '../src/llm.js';
+import { parseProfileJsonLossless } from '../src/oauth.js';
 import { createApp } from '../src/server.js';
 import { canonicalUrl, freshnessOf, validateRoadmap } from '../src/validate.js';
 
@@ -326,4 +327,147 @@ test('readDotEnv parses a file and skips comments', () => {
   assert.equal(parsed.BAYPASS_TEST_QUOTED, 'quoted');
   assert.equal(Object.hasOwn(parsed, 'comment'), false);
   assert.deepEqual(readDotEnv(path.join(dir, 'missing.env')), {});
+});
+
+test('selectOfficialHosts narrows jurisdictions and classifies hosts', () => {
+  const hkOnly = selectOfficialHosts({ identity: 'hk-resident', matter: '香港薪俸税报税' });
+  assert.ok(hkOnly.includes('www.gov.hk'));
+  assert.equal(hkOnly.includes('www.gov.mo'), false);
+  const allFallback = selectOfficialHosts({ identity: 'company-admin', matter: '跨境业务咨询' });
+  assert.ok(allFallback.length >= 8);
+  assert.equal(hostJurisdiction('www.immd.gov.hk'), 'hk');
+  assert.equal(hostJurisdiction('www.gdzwfw.gov.cn'), 'gd');
+  assert.equal(hostJurisdiction('www.dsat.gov.mo'), 'mo');
+  assert.equal(hostJurisdiction('www.nia.gov.cn'), 'cn');
+  assert.equal(hostJurisdiction('www.zhihu.com'), 'zhihu');
+});
+
+test('validateRoadmap annotates step jurisdictions and stale Zhihu warnings', () => {
+  const zhihuUrl = 'https://www.zhihu.com/question/123456';
+  const sources = [
+    { url: GOV, title: 'GovHK', host: 'www.gov.hk', kind: 'official', publishedAt: Date.now() },
+    {
+      url: zhihuUrl,
+      title: '老帖攻略',
+      host: 'www.zhihu.com',
+      kind: 'zhihu',
+      author: '湾区答主',
+      voteUpCount: 320,
+      snippet: '三年前的经验',
+      publishedAt: Date.parse('2023-01-01T00:00:00Z'),
+    },
+  ];
+  const roadmap = validateRoadmap({
+    title: '对照',
+    steps: [{
+      title: '核对香港入口与社区旧帖',
+      claims: [
+        { text: '官网说明', sourceUrl: GOV },
+        { text: '社区经验', sourceUrl: zhihuUrl },
+      ],
+    }],
+  }, sources, { locale: 'zh-Hans', identity: 'hk-resident', matter: '测试', mode: 'live' });
+  assert.deepEqual(roadmap.steps[0].jurisdictions, ['hk']);
+  assert.equal(roadmap.staleWarnings.length, 1);
+  assert.equal(roadmap.staleWarnings[0].url, zhihuUrl);
+  const zhBasis = roadmap.steps[0].basis.find((b) => b.kind === 'zhihu');
+  assert.equal(zhBasis.author, '湾区答主');
+  assert.equal(zhBasis.voteUpCount, 320);
+  assert.equal(zhBasis.freshness, 'stale');
+});
+
+test('OAuth start, state check, lossless uid profile, session cookie and logout', async () => {
+  const rawUid = '969570047710216201';
+  const parsed = parseProfileJsonLossless(`{"uid":${rawUid},"fullname":"测试用户"}`);
+  assert.equal(parsed.uid, rawUid);
+
+  const oauthTokens = new Map();
+  const oauthFetch = async (url) => {
+    if (String(url).includes('/access_token')) {
+      return new Response(JSON.stringify({ access_token: 'secret-oauth-token-xyz', token_type: 'Bearer', expires_in: 3600 }), { status: 200 });
+    }
+    if (String(url).includes('/user')) {
+      return new Response(`{"uid":${rawUid},"hash_id":"abc123","fullname":"湾区旅人","headline":"深港通勤","avatar_path":"https://picx.zhimg.com/a.jpg"}`, { status: 200 });
+    }
+    return new Response('not found', { status: 404 });
+  };
+  const server = createApp({
+    env: {
+      ZHIHU_APP_ID: 'app-test-1',
+      ZHIHU_APP_KEY: 'super-secret-app-key-123456',
+      ZHIHU_OAUTH_REDIRECT_URI: 'http://127.0.0.1:9000/oauth/zhihu/callback',
+    },
+    oauthTokens,
+    oauthFetch,
+  });
+  const port = await listen(server);
+  try {
+    const startRes = await fetch(`http://127.0.0.1:${port}/oauth/zhihu/start`, { redirect: 'manual' });
+    assert.equal(startRes.status, 302);
+    const loc = new URL(startRes.headers.get('location'));
+    const state = loc.searchParams.get('state');
+    assert.ok(state);
+    const stateCookie = startRes.headers.get('set-cookie').split(';')[0];
+
+    const badCb = await fetch(`http://127.0.0.1:${port}/oauth/zhihu/callback?code=c1&state=wrong`, {
+      headers: { cookie: stateCookie },
+      redirect: 'manual',
+    });
+    assert.equal(badCb.status, 400);
+
+    const okCb = await fetch(`http://127.0.0.1:${port}/oauth/zhihu/callback?code=c1&state=${encodeURIComponent(state)}`, {
+      headers: { cookie: stateCookie },
+      redirect: 'manual',
+    });
+    assert.equal(okCb.status, 302);
+    assert.equal(okCb.headers.get('location'), '/?oauth=ok');
+    const setCookies = okCb.headers.getSetCookie();
+    const sessionLine = setCookies.find((c) => c.startsWith('baypass_session='));
+    assert.ok(sessionLine);
+    assert.equal(sessionLine.includes('secret-oauth-token-xyz'), false);
+    assert.equal(oauthTokens.size, 1);
+
+    const statusRes = await fetch(`http://127.0.0.1:${port}/api/oauth/status`, {
+      headers: { cookie: sessionLine.split(';')[0] },
+    });
+    const statusBody = await statusRes.json();
+    assert.equal(statusBody.enabled, true);
+    assert.equal(statusBody.loggedIn, true);
+    assert.equal(statusBody.user.uid, rawUid);
+    assert.equal(statusBody.user.fullname, '湾区旅人');
+
+    const logoutRes = await fetch(`http://127.0.0.1:${port}/oauth/zhihu/logout`, {
+      method: 'POST',
+      headers: { cookie: sessionLine.split(';')[0] },
+    });
+    assert.equal(logoutRes.status, 200);
+    assert.equal(oauthTokens.size, 0);
+  } finally {
+    await close(server);
+  }
+});
+
+test('/api/ask works statelessly when client sends compact roadmap fallback', async () => {
+  const server = createApp({ env: {} });
+  const port = await listen(server);
+  try {
+    const res = await fetch(`http://127.0.0.1:${port}/api/ask`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        planId: 'missing-after-worker-recycle',
+        question: 'GovHK 怎么看',
+        locale: 'zh-Hans',
+        roadmap: {
+          title: '测试路线',
+          sources: [{ url: GOV, title: 'GovHK Residents', host: 'www.gov.hk', kind: 'official', snippet: 'GovHK' }],
+        },
+      }),
+    });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.deepEqual(body.citations, [GOV]);
+  } finally {
+    await close(server);
+  }
 });
