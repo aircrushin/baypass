@@ -43,6 +43,10 @@ function asSource(item, expected) {
   };
 }
 
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 export function createZhihu({ config, cache = createCache(), fetchImpl = globalThis.fetch } = {}) {
   const live = Boolean(config && config.zhihuLive);
 
@@ -63,27 +67,34 @@ export function createZhihu({ config, cache = createCache(), fetchImpl = globalT
     }
     const cacheKey = `GET ${url.pathname}?${url.searchParams.toString()}`;
     return cache.remember(cacheKey, config.searchTtlMs, async () => {
-      let response;
-      try {
-        response = await fetchImpl(url, {
-          method: 'GET',
-          headers: headers(),
-          signal: AbortSignal.timeout(20000),
-        });
-      } catch {
-        throw new UpstreamError('network', 'Zhihu Open Platform could not be reached.');
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        let response;
+        try {
+          response = await fetchImpl(url, {
+            method: 'GET',
+            headers: headers(),
+            signal: AbortSignal.timeout(20000),
+          });
+        } catch {
+          throw new UpstreamError('network', 'Zhihu Open Platform could not be reached.');
+        }
+        const payload = await response.json().catch(() => null);
+        if (payload && payload.Code === 20001) {
+          throw new UpstreamError('auth', 'Zhihu rejected the access secret.');
+        }
+        if (payload && payload.Code === 30001) {
+          if (attempt === 0) {
+            await sleep(1100);
+            continue;
+          }
+          throw new UpstreamError('quota', 'Zhihu quota or rate limit was reached.');
+        }
+        if (!response.ok || !payload || payload.Code !== 0) {
+          throw new UpstreamError('bad_response', 'Zhihu returned an unusable payload.');
+        }
+        return payload.Data;
       }
-      const payload = await response.json().catch(() => null);
-      if (payload && payload.Code === 20001) {
-        throw new UpstreamError('auth', 'Zhihu rejected the access secret.');
-      }
-      if (payload && payload.Code === 30001) {
-        throw new UpstreamError('quota', 'Zhihu quota or rate limit was reached.');
-      }
-      if (!response.ok || !payload || payload.Code !== 0) {
-        throw new UpstreamError('bad_response', 'Zhihu returned an unusable payload.');
-      }
-      return payload.Data;
+      throw new UpstreamError('quota', 'Zhihu quota or rate limit was reached.');
     });
   }
 
@@ -99,7 +110,10 @@ export function createZhihu({ config, cache = createCache(), fetchImpl = globalT
     for (let i = 0; i < activeHosts.length; i += 4) {
       groups.push(activeHosts.slice(i, i + 4));
     }
-    const parts = await Promise.all(groups.map(async (hosts) => {
+    const parts = [];
+    for (let i = 0; i < groups.length; i += 1) {
+      const hosts = groups[i];
+      if (i > 0) await sleep(350);
       try {
         const data = await request('/api/v1/content/global_search', {
           Query: query,
@@ -107,33 +121,55 @@ export function createZhihu({ config, cache = createCache(), fetchImpl = globalT
           SearchDB: 'all',
           Filter: officialFilter(hosts, since),
         });
-        return (data?.Items || []).map((item) => asSource(item, 'official')).filter(Boolean);
+        parts.push(...(data?.Items || []).map((item) => asSource(item, 'official')).filter(Boolean));
       } catch (error) {
-        if (error.kind === 'auth' || error.kind === 'quota') throw error;
-        return [];
+        if (error.kind === 'auth') throw error;
+        if (error.kind === 'quota') {
+          if (parts.length > 0) break;
+          throw error;
+        }
       }
-    }));
-    return parts.flat();
+    }
+    return parts;
   }
 
   async function searchBundle(questions, { officialHosts } = {}) {
-    const jobs = [];
-    for (const question of (questions || []).slice(0, 4)) {
-      const words = [question.question, ...(question.keywords || [])]
+    const list = (questions || []).slice(0, 2);
+    const queries = list.map((question) => (
+      [question.question, ...(question.keywords || [])]
         .map((part) => String(part || '').trim())
-        .filter(Boolean);
-      const query = words.join(' ').slice(0, 180);
-      if (!query) continue;
-      jobs.push(() => searchZhihu(query).catch(passNetwork));
-      jobs.push(() => searchOfficial(query, 5, officialHosts).catch(passNetwork));
-    }
-    const parts = await mapPool(jobs, 4);
-    return parts.flat();
-  }
+        .filter(Boolean)
+        .join(' ')
+        .slice(0, 160)
+    )).filter(Boolean);
 
-  function passNetwork(error) {
-    if (error.kind === 'auth' || error.kind === 'quota') throw error;
-    return [];
+    const out = [];
+    let lastQuotaError = null;
+    const tasks = [];
+    if (queries[0]) {
+      tasks.push(() => searchOfficial(queries[0], 6, officialHosts));
+      tasks.push(() => searchZhihu(queries[0], 5));
+    }
+    if (queries[1]) {
+      tasks.push(() => searchZhihu(queries[1], 4));
+      tasks.push(() => searchOfficial(queries[1], 4, officialHosts));
+    }
+    // Pace requests gently to stay within Zhihu Open Platform per-second QPS limits.
+    for (let i = 0; i < tasks.length; i += 1) {
+      if (i > 0) await sleep(420);
+      try {
+        const items = await tasks[i]();
+        out.push(...items);
+      } catch (error) {
+        if (error.kind === 'auth') throw error;
+        if (error.kind === 'quota') {
+          lastQuotaError = error;
+          if (out.length > 0) break;
+        }
+      }
+    }
+    if (!out.length && lastQuotaError) throw lastQuotaError;
+    return out;
   }
 
   async function hotList(limit = 30) {
