@@ -1846,7 +1846,28 @@ textarea::placeholder { color: #71817c; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+}
+.foot-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 8px;
+  max-width: 48rem;
+  line-height: 1.5;
+}
+.foot-sep {
+  color: var(--line-strong);
+}
+#foot-copy {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.foot-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   flex-wrap: wrap;
 }
 .foot a {
