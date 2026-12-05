@@ -50,8 +50,11 @@ const STR = {
     saved: '本机清单',
     removeSaved: '删除此记录',
     jump: '回到知乎',
-    foot: '密钥只放在服务器环境变量里。复制 .env.example 为 .env 后再接真实接口。',
-    debug: '接口调试',
+    footCopy: '© 2026 双城通 BayPass',
+    foot: '指引仅供参考，办理前请以受理机关最新口径为准。',
+    footNav: '页脚链接',
+    footZhihu: '知乎',
+    footTop: '回到顶部',
     emptySaved: '还没有保存。清单只存在这台浏览器里。',
     loadingHot: '正在读热榜…',
     loadingJump: '正在匹配知乎问题…',
@@ -175,8 +178,11 @@ const STR = {
     saved: '本機清單',
     removeSaved: '刪除此紀錄',
     jump: '回到知乎',
-    foot: '金鑰只放在伺服器環境變數裡。複製 .env.example 為 .env 後再接真實介面。',
-    debug: '介面除錯',
+    footCopy: '© 2026 雙城通 BayPass',
+    foot: '指引僅供參考，辦理前請以受理機關最新口徑為準。',
+    footNav: '頁腳連結',
+    footZhihu: '知乎',
+    footTop: '回到頂部',
     emptySaved: '還沒有儲存。清單只存在這台瀏覽器裡。',
     loadingHot: '正在讀熱榜…',
     loadingJump: '正在匹配知乎問題…',
@@ -300,8 +306,11 @@ const STR = {
     saved: 'On this device',
     removeSaved: 'Remove saved item',
     jump: 'Back to Zhihu',
-    foot: 'Keys stay in server environment variables. Copy .env.example to .env before using live APIs.',
-    debug: 'API console',
+    footCopy: '© 2026 BayPass',
+    foot: 'Guidance only — always confirm with the accepting office before you act.',
+    footNav: 'Footer links',
+    footZhihu: 'Zhihu',
+    footTop: 'Back to top',
     emptySaved: 'Nothing saved. The list stays in this browser.',
     loadingHot: 'Loading the hot list…',
     loadingJump: 'Matching Zhihu threads…',
@@ -564,8 +573,11 @@ function renderChrome() {
   $('hot-title').textContent = s.hot;
   $('saved-title').textContent = s.saved;
   $('jump-title').textContent = s.jump;
+  $('foot-copy').textContent = s.footCopy;
   $('foot-note').textContent = s.foot;
-  $('debug-link').textContent = s.debug;
+  $('foot-nav').setAttribute('aria-label', s.footNav);
+  $('foot-zhihu').textContent = s.footZhihu;
+  $('foot-top').textContent = s.footTop;
 
   const pillars = $('pillars');
   clear(pillars);
