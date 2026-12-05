@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BayPass API console</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <div>
+        <h1>接口调试</h1>
+        <p>产品路线在首页。这里只看健康、额度和检索，方便没有界面时核对降级。</p>
+      </div>
+      <a href="/">回到双城通</a>
+    </header>
+    <section class="card">
+      <div class="row">
+        <button class="primary" id="health" type="button">健康检查</button>
+        <button class="ghost" id="quota" type="button">额度</button>
+        <button class="ghost" id="oauth" type="button">OAuth 状态</button>
+        <button class="ghost" id="hot" type="button">湾区热榜</button>
+      </div>
+      <div class="row">
+        <input id="q" placeholder="查询词" style="flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 12px">
+        <button class="ghost" id="search" type="button">知乎搜索</button>
+        <button class="ghost" id="global" type="button">官网搜索</button>
+      </div>
+      <pre id="out" style="white-space:pre-wrap;font-size:13px"></pre>
+    </section>
+  </div>
+  <script>
+    const out = document.getElementById('out');
+    async function show(url) {
+      out.textContent = '…';
+      const response = await fetch(url);
+      const text = await response.text();
+      out.textContent = response.status + '\n' + text;
+    }
+    document.getElementById('health').onclick = () => show('/api/health');
+    document.getElementById('quota').onclick = () => show('/api/quota');
+    document.getElementById('oauth').onclick = () => show('/api/oauth/status');
+    document.getElementById('hot').onclick = () => show('/api/hot-bay');
+    document.getElementById('search').onclick = () => show('/api/search?q=' + encodeURIComponent(document.getElementById('q').value || '回乡证'));
+    document.getElementById('global').onclick = () => show('/api/global?q=' + encodeURIComponent(document.getElementById('q').value || '回乡证'));
+  </script>
+</body>
+</html>

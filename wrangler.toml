@@ -1,0 +1,16 @@
+name = "baypass"
+main = "deploy/cloudflare/worker.js"
+compatibility_date = "2025-11-15"
+workers_dev = true
+
+# Do not put Access Secret, App Key, or LLM keys in this file or in [vars].
+# After this Worker is live, inject them privately with:
+#   wrangler secret put ZHIHU_ACCESS_SECRET
+#   wrangler secret put LLM_API_KEY
+#   wrangler secret put LLM_BASE_URL
+#   wrangler secret put LLM_MODEL
+#   wrangler secret put ZHIHU_APP_ID
+#   wrangler secret put ZHIHU_APP_KEY
+#   wrangler secret put ZHIHU_OAUTH_REDIRECT_URI
+# The Worker reads those bindings through createHandler({ env }), not process.env
+# and not a committed .env file. Empty or unset bindings keep labeled sample mode.

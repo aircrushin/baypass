@@ -1,0 +1,110 @@
+archived meta.updatedAt 2026-11-22T04:30:49.127560Z
+live meta.updatedAt 2026-12-04T16:16:27.199306Z
+archived revision 2026-11-05-benefits-token-mobile
+live revision 2026-11-05-benefits-token-mobile
+diff count 9
+
+CHANGED $.awards.benefits[2].description
+  OLD: 12 月 5 日 10:00 线上开幕式，随后有疑问可与知乎技术专家进行 1V1 交流。
+  NEW: 有问题联系小助手，小助手会为大家对接技术老师
+
+CHANGED $.awards.note
+  OLD: *校内合作奖为合作院校单校提交有效作品数 25 份以上可享。可与主奖项、赛道奖叠加获得
+说明：1）创建队伍队长为本校学生归为该校作品 2）有效作品：符合赛事规则及主题要求可运行的作品
+*最佳社区人气奖评选规则：黑客松活动广场 12.05-12.19 作品 & 想法点赞量 + 使用量 + 评论量产出
+  NEW: *校内合作奖为合作院校单校提交有效作品数 25 份以上可享。可与主奖项、赛道奖叠加获得
+说明：1）创建队伍队长为本校学生归为该校作品 2）有效作品：符合赛事规则及主题要求可运行的作品
+*最佳社区人气奖评选规则：黑客松活动广场 12.05-12.19 作品点赞量 + 使用量 + 评论量产出
+
+LEN $.faqs
+  OLD: 10
+  NEW: 11
+
+CHANGED $.faqs[2].answer
+  OLD: 按照黑客松活动广场 12.05-12.19 作品 & 想法点赞量 + 使用量 + 评论量产出进行评选。
+  NEW: 按照黑客松活动广场 12.05-12.19 作品点赞量 + 使用量 + 评论量产出进行评选。
+
+CHANGED $.faqs[3].answer
+  OLD: 参赛作品须为团队独立创作，已获奖或已公开发布的项目不得参赛。作品不得直接搬运、抄袭、外包代做或一稿多投，并建议留存 AI 交互记录、设计底稿和开发日志等创作过程材料。
+
+鼓励大家围绕赛事主题和真实需求充分发挥创意，做出具有 AI 场景价值、创新性和完成度的作品。
+比赛不要求重复造轮子，开源组件可以合规使用，公开创意方向可以参考；但不得搬运完整项目或仅做表面修改，作品的核心功能与主要���新必须由团队独立形成，并如实披露参考和引用情况。
+  NEW: 参赛作品须为团队独立创作，已获奖或已公开发布的项目不得参赛。作品不得直接搬运、抄袭、外包代做或一稿多投，并建议留存 AI 交互记录、设计底稿和开发日志等创作过程材料。
+
+鼓励大家围绕赛事主题和真实需求充分发挥创意，做出具有 AI 场景价值、创新性和完成度的作品。
+比赛不要求重复造轮子，开源组件可以合规使用，公开创意方向可以参考；但不得搬运完整项目或仅做表面修改，作品的核心功能与主要创新必须由团队独立形成，并如实披露参考和引用情况。
+
+CHANGED $.meta.updatedAt
+  OLD: 2026-11-22T04:30:49.127560Z
+  NEW: 2026-12-04T16:16:27.199306Z
+
+CHANGED $.phases[0].body
+  OLD: 先报名后组队！填写线上问卷完成报名，添加官方助手并加入社群。支持单人或团队参赛，每队 1—5 人，允许跨校、跨专业组队。
+报名于 12 月 4 日 23:59 关闭，组队于 12 月 7 日 10:00 关闭。
+  NEW: 先报名后组队！填写线上问卷完成报名，添加官方助手并加入社群。支持单人或团队参赛，每队 1—5 人，允许跨校、跨专业组队。
+点击组队入口后，需要登录报名的知乎账号，才可以看到【创建队伍】
+报名于 12 月 4 日 23:59 关闭，组队于 12 月 7 日 10:00 关闭。
+
+CHANGED $.phases[0].bullets[4]
+  OLD: 单人参赛也需要组建队伍，后续才可以提交作品
+  NEW: 单人参赛同样需要在系统内创建队伍（队伍仅自己 1 人），不建队就没有作品提交入口，无法上传作品
+
+CHANGED $.support.apiNote
+  OLD: 线上开幕式当天（12 月 5 日 10:00）设有 API 使用讲解环节。
+  NEW: 
+
+======= HOME TITLE/SCRIPTS/LINKS =======
+<title[^>]*>.*?</title> count 1
+  <title>知乎黑客松 S3 · 湾区共创季</title>
+<script[^>]*> count 1
+  <script type="module" src="/app.js?v=55">
+src="[^"]+" count 10
+  src="/assets/zhihu-hackathon-logo.png"
+  src="/assets/zhihu-hackathon-logo.png"
+  src="/assets/zhihu-hackathon-logo-dark-bg.svg"
+  src="/assets/official-assistant-qr.png"
+  src="/assets/zhihu-hackathon-logo.png"
+  src="/assets/kanshan-support-guide.png"
+  src="/assets/kanshan-support-token.png"
+  src="/assets/liu-kanshan.png"
+  src="/assets/official-assistant-qr.png"
+  src="/app.js?v=55"
+href="[^"]+" count 26
+  href="/assets/zhihu-hackathon-logo.png"
+  href="/styles.css?v=69"
+  href="/theme.css?v=6"
+  href="#main"
+  href="/"
+  href="#intro"
+  href="#journey"
+  href="#tracks"
+  href="#guides"
+  href="#campus"
+  href="#awards"
+  href="#faq"
+  href="https://www.zhihu.com/hackathon/register?activity_code=zhihu_hackathon_2026_p3"
+  href="#journey"
+  href="#tracks"
+  href="#guides"
+  href="#campus"
+  href="#awards"
+  href="#faq"
+  href="https://www.zhihu.com/hackathon/register?activity_code=zhihu_hackathon_2026_p3"
+  href="#intro"
+  href="#intro"
+  href="https://rcnmkynuc7as.feishu.cn/wiki/WrJswoU8EiFbkzkzSuWcl9iDnom"
+  href="https://kstation-token.event.zhihu.com/"
+  href="/assets/kanshan-three-views.zip"
+  href="https://developer-cdn.zhihu.com/zhihu-cli/releases/stable/skill/zhihu-cli-skill.zip"
+https?://[^\"\'\s)]+ count 5
+  https://www.zhihu.com/hackathon/register?activity_code=zhihu_hackathon_2026_p3
+  https://www.zhihu.com/hackathon/register?activity_code=zhihu_hackathon_2026_p3
+  https://rcnmkynuc7as.feishu.cn/wiki/WrJswoU8EiFbkzkzSuWcl9iDnom
+  https://kstation-token.event.zhihu.com/
+  https://developer-cdn.zhihu.com/zhihu-cli/releases/stable/skill/zhihu-cli-skill.zip
+
+======= KSTATION urls/title =======
+title ['<title>知乎黑客松 S3 × 看山工作台</title>']
+url count 1
+  http://www.w3.org/2000/svg
+visible text excerpt:  知乎黑客松 S3 × 看山工作台 知乎 黑客松 S3 × 看山工作台 知乎黑客松 S3 · 创作支持 你的任务， 一爪搞定 把黑客松里的想法，带到看山工作台。 登录知乎账号，登记领取本季 Token 额度。 开通后，用同一账号登录工作台。 0 1 登录知乎 0 2 完成登记 0 3 同号使用 登录并领取看山工作台 Token 额度 本季提供价值 800 美元的 Token 算力支持。 使用知乎账号完成登记，预计在 24 小时以内发放。 正在确认登记状态… 下载看山工作台 可直接下载并安装。登记后预计 24 小时内开通授权，开通后再用同一知乎账号登录。 选择电脑版本 选择电脑版本 macOS · Apple 芯片 macOS · Intel 芯片 Windows · 64 位 v1.1.6 · macOS / Windows 

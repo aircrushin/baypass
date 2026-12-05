@@ -1,0 +1,15 @@
+{
+  "name": "baypass",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "双城通 BayPass — sourced roadmaps for Greater Bay Area cross-border matters.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "smoke": "node scripts/smoke.js"
+  }
+}
