@@ -141,5 +141,6 @@ export function monthsAgoUnix(months, now = Date.now()) {
 export function officialFilter(hosts, sinceUnix) {
   const list = hosts.length ? hosts : OFFICIAL_SEARCH_HOSTS;
   const hostExpr = list.map((host) => `host=="${host}"`).join(' OR ');
+  if (sinceUnix == null) return `(${hostExpr})`;
   return `(${hostExpr}) AND publish_time>=${sinceUnix}`;
 }

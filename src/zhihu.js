@@ -121,7 +121,18 @@ export function createZhihu({ config, cache = createCache(), fetchImpl = globalT
           SearchDB: 'all',
           Filter: officialFilter(hosts, since),
         });
-        parts.push(...(data?.Items || []).map((item) => asSource(item, 'official')).filter(Boolean));
+        let found = (data?.Items || []).map((item) => asSource(item, 'official')).filter(Boolean);
+        if (!found.length) {
+          await sleep(300);
+          const broad = await request('/api/v1/content/global_search', {
+            Query: query,
+            Count: count,
+            SearchDB: 'all',
+            Filter: officialFilter(hosts, null),
+          });
+          found = (broad?.Items || []).map((item) => asSource(item, 'official')).filter(Boolean);
+        }
+        parts.push(...found);
       } catch (error) {
         if (error.kind === 'auth') throw error;
         if (error.kind === 'quota') {
