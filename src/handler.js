@@ -243,7 +243,8 @@ export function createHandler(overrides = {}) {
         sendJson(res, 503, status);
         return;
       }
-      const code = url.searchParams.get('code');
+      // Live Zhihu redirects with authorization_code; standard OAuth uses code.
+      const code = url.searchParams.get('authorization_code') || url.searchParams.get('code');
       const state = url.searchParams.get('state');
       if (!code) {
         sendJson(res, 400, { error: 'missing_code', message: '授权回调里没有 code。' });
