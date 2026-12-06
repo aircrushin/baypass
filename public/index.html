@@ -3,40 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f2ea">
+  <meta name="theme-color" content="#ffffff">
   <title>双城通 BayPass</title>
   <link rel="icon" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/app.css">
 </head>
-<body>
+<body data-view="home">
   <a class="skip-link" href="#main" id="skip-link">跳到主要内容</a>
-  <div class="page-accent" aria-hidden="true"></div>
 
-  <header class="masthead">
-    <div class="masthead-inner">
-      <div class="brand">
-        <div class="mark" aria-hidden="true">
-          <svg viewBox="0 0 64 64" fill="none">
-            <path d="M11 43.5C18.5 26 24.5 20.5 32 20.5C39.5 20.5 45.5 26 53 43.5" stroke="#F2E9D8" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M18.5 46.5C23 36.5 27.2 33 32 33C36.8 33 41 36.5 45.5 46.5" stroke="#D95A36" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="11" y1="48.5" x2="53" y2="48.5" stroke="#F2E9D8" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="32" cy="20.5" r="2.2" fill="#D95A36"/>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="brand-btn" id="brand-home" type="button">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M12 43C19 25.5 24.8 20 32 20C39.2 20 45 25.5 52 43" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round"/>
+              <path d="M19.5 46C23.8 36 27.6 32.5 32 32.5C36.4 32.5 40.2 36 44.5 46" stroke="#3B82F6" stroke-width="3.8" stroke-linecap="round"/>
+              <circle cx="32" cy="20" r="2.6" fill="#3B82F6"/>
+            </svg>
+          </span>
+          <span class="brand-name" id="title">双城通</span>
+          <span class="brand-sub" id="wordmark" translate="no">BayPass</span>
+        </button>
+        <button class="nav-btn new-matter-btn" id="new-matter" type="button" hidden>
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 4.5v11M4.5 10h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
           </svg>
-        </div>
-        <div class="brand-copy">
-          <div class="brand-row">
-            <h1 id="title">双城通</h1>
-            <span class="wordmark" id="wordmark" translate="no">BayPass</span>
-            <span class="jurisdiction" translate="no">HK · GD · MO</span>
-          </div>
-        </div>
+          <span id="new-matter-label">新事务</span>
+        </button>
       </div>
-      <div class="masthead-controls">
+
+      <div class="topbar-right">
+        <button class="nav-btn" id="saved-drawer-trigger" type="button" hidden aria-haspopup="dialog" aria-controls="saved-drawer">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5.5 3.5h9a1 1 0 0 1 1 1v12l-5.5-3.2-5.5 3.2v-12a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/>
+          </svg>
+          <span id="saved-nav-label">清单</span>
+          <span class="nav-count" id="saved-nav-count" hidden>0</span>
+        </button>
         <div class="oauth-slot" id="oauth-slot" hidden></div>
-        <a href="/debug.html" class="mode-pill" id="mode-pill" hidden>
+        <a href="/debug.html" class="mode-indicator" id="mode-pill" hidden>
           <span class="mode-dot" aria-hidden="true"></span>
           <span id="mode-label"></span>
         </a>
@@ -45,146 +54,172 @@
     </div>
   </header>
 
-  <div class="shell">
-    <section class="hero-strip" aria-label="Overview">
-      <div class="hero-lead">
-        <p class="eyebrow" id="eyebrow">大湾区跨境事务溯源指南</p>
-        <p class="tagline" id="tagline">把一件湾区的事，拆成有出处的步骤。</p>
+  <main id="main" class="workspace">
+    <!-- View 1: Calm centered search home -->
+    <section class="home-stage" id="home-stage" aria-labelledby="tagline">
+      <div class="home-head">
+        <h1 class="home-title" id="tagline">把一件湾区的事，拆成有出处的步骤</h1>
+        <p class="home-subtitle" id="subtitle">每条结论绑定粤港澳官网或知乎原文，标注 18 个月时效与两地口径差异。</p>
       </div>
-      <dl class="pillars" id="pillars"></dl>
+
+      <div class="search-box" id="search-box">
+        <label class="sr-only" for="matter" id="matter-label">这件事</label>
+        <textarea id="matter" name="matter" autocomplete="off" maxlength="2000" rows="3"></textarea>
+
+        <div class="search-toolbar">
+          <div class="search-controls">
+            <div class="picker" id="identity-picker">
+              <button class="picker-trigger" id="identity-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                <span class="picker-icon" id="identity-trigger-icon" aria-hidden="true"></span>
+                <span class="picker-prefix" id="identity-prefix">身份</span>
+                <span class="picker-value" id="identity-value"></span>
+                <svg class="picker-caret" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="m4.5 6.5 3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="picker-menu" id="identities" role="radiogroup" hidden></div>
+            </div>
+
+            <div class="picker" id="corridor-picker">
+              <button class="picker-trigger" id="corridor-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                <svg class="icon-sm picker-route-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4 14.5h3.5a2.5 2.5 0 0 0 0-5h-1a2.5 2.5 0 0 1 0-5H15" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/>
+                  <path d="m12.8 2.5 2.5 2-2.5 2" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="picker-value" id="corridor-value"></span>
+                <svg class="picker-caret" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="m4.5 6.5 3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="picker-menu" id="corridors" role="radiogroup" hidden></div>
+            </div>
+          </div>
+
+          <div class="search-actions">
+            <span class="char-count" id="char-count" hidden aria-live="off">0 / 2000</span>
+            <button class="icon-btn" id="clear-matter" type="button" hidden aria-label="清空">
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M6 6l8 8M14 6l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <button class="ghost-btn" id="save" type="button">
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5.5 3.5h9a1 1 0 0 1 1 1v12l-5.5-3.2-5.5 3.2v-12a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/>
+              </svg>
+              <span id="save-label">保存</span>
+            </button>
+            <button class="primary-btn" id="go" type="button">
+              <span id="go-label">生成路线</span>
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 15.5v-11m0 0-4.2 4.2M10 4.5l4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-error" id="home-error" role="alert" hidden></div>
+
+      <div class="examples-row">
+        <span class="examples-caption" id="examples-label">试试：</span>
+        <div class="examples-list" id="examples"></div>
+      </div>
+
+      <!-- Lightweight discovery tabs — visible on home, automatically collapsed when result appears -->
+      <section class="discovery" id="discovery" aria-label="发现与清单">
+        <div class="discovery-tabs" role="tablist" id="discovery-tabs">
+          <button class="tab-btn" type="button" role="tab" id="tab-hot" aria-selected="true" aria-controls="panel-hot">
+            <span id="hot-title">湾区正在被问到</span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-saved" aria-selected="false" aria-controls="panel-saved">
+            <span id="saved-title">本机清单</span>
+            <span class="tab-count" id="saved-count" hidden>0</span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-jump" aria-selected="false" aria-controls="panel-jump">
+            <span id="jump-title">知乎相关讨论</span>
+          </button>
+        </div>
+
+        <div class="discovery-panel" role="tabpanel" id="panel-hot" aria-labelledby="tab-hot">
+          <div class="feed-list" id="hot"></div>
+        </div>
+        <div class="discovery-panel" role="tabpanel" id="panel-saved" aria-labelledby="tab-saved" hidden>
+          <div class="feed-list" id="saved"></div>
+        </div>
+        <div class="discovery-panel" role="tabpanel" id="panel-jump" aria-labelledby="tab-jump" hidden>
+          <div class="feed-list" id="jump"></div>
+        </div>
+      </section>
     </section>
 
-    <div class="layout">
-      <main id="main">
-        <section class="card composer" aria-labelledby="form-title">
-          <div class="card-head">
-            <div>
-              <span class="kicker" id="form-kicker">STEP 01 · 事务建档</span>
-              <h2 id="form-title">你是谁，要办什么</h2>
-            </div>
-          </div>
-
-          <div class="field-group">
-            <span class="field-label" id="identity-label">选择你的身份</span>
-            <div class="identity" id="identities" role="radiogroup" aria-labelledby="identity-label"></div>
-          </div>
-
-          <div class="field-group">
-            <span class="field-label" id="corridor-label">双城路径（可选）</span>
-            <div class="corridor" id="corridors" role="radiogroup" aria-labelledby="corridor-label"></div>
-          </div>
-
-          <div class="field-group">
-            <div class="label-row">
-              <label class="field-label" id="matter-label" for="matter">这件事</label>
-              <span class="char-count" id="char-count" aria-live="off">0 / 2000</span>
-            </div>
-            <div class="textarea-well">
-              <textarea id="matter" name="matter" autocomplete="off" maxlength="2000" rows="4"></textarea>
-              <div class="textarea-bar">
-                <span class="kbd-hint" id="kbd-hint">Ctrl + Enter 生成</span>
-                <button class="text-btn" id="clear-matter" type="button" hidden>清空</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="examples-block">
-            <span class="examples-label" id="examples-label">常见示例</span>
-            <div class="examples" id="examples"></div>
-          </div>
-
-          <div class="composer-actions">
-            <button class="primary" id="go" type="button">
-              <span class="btn-label" id="go-label">生成路线</span>
-              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M4.5 10h11m0 0-4.2-4.2M15.5 10l-4.2 4.2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <button class="ghost" id="save" type="button">
-              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M5.5 3.5h9a1 1 0 0 1 1 1v12l-5.5-3.2-5.5 3.2v-12a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-              </svg>
-              <span class="btn-label" id="save-label">保存到本机</span>
-            </button>
-          </div>
-        </section>
-
-        <section class="card dossier" id="result" aria-live="polite" aria-labelledby="result-title">
-          <div class="card-head dossier-head">
-            <div>
-              <span class="kicker" id="result-kicker">STEP 02 · 溯源路线</span>
-              <h2 id="result-title">路线</h2>
-            </div>
-            <div class="dossier-actions" id="result-actions" hidden></div>
-          </div>
-          <div id="result-body">
-            <div class="idle-stage" id="idle-stage">
-              <p class="idle-copy" id="idle">选一个身份，写下过关、证件、入学、开户或报税这类具体的事。</p>
-              <ol class="idle-flow" id="idle-flow"></ol>
-            </div>
-          </div>
-        </section>
-
-        <section class="card ask-panel" id="ask-box" hidden aria-labelledby="ask-title">
-          <div class="card-head">
-            <div>
-              <span class="kicker" id="ask-kicker">STEP 03 · 核对追问</span>
-              <h2 id="ask-title">就这条路线追问</h2>
-            </div>
-          </div>
-          <p class="ask-sub" id="ask-sub"></p>
-          <div class="ask">
-            <label class="sr-only" for="ask-input" id="ask-input-label">追问内容</label>
-            <input id="ask-input" name="followup" type="text" autocomplete="off" maxlength="500">
-            <div class="ask-buttons">
-              <button class="secondary" id="ask-go" type="button">用已有来源回答</button>
-              <button class="ghost" id="ask-deep" type="button">直答一次</button>
-            </div>
-          </div>
-          <div id="ask-out" aria-live="polite"></div>
-        </section>
-      </main>
-
-      <aside class="side" aria-label="Context and tools">
-        <section class="rail-section">
-          <div class="rail-head">
-            <span class="rail-kicker">01</span>
-            <h2 id="hot-title">湾区正在被问到</h2>
-          </div>
-          <div class="hot" id="hot"></div>
-        </section>
-
-        <section class="rail-section">
-          <div class="rail-head">
-            <span class="rail-kicker">02</span>
-            <h2 id="saved-title">本机清单</h2>
-            <span class="rail-count" id="saved-count" hidden>0</span>
-          </div>
-          <div class="saved" id="saved"></div>
-        </section>
-
-        <section class="rail-section">
-          <div class="rail-head">
-            <span class="rail-kicker">03</span>
-            <h2 id="jump-title">回到知乎</h2>
-          </div>
-          <div class="sources" id="jump"></div>
-        </section>
-      </aside>
-    </div>
-
-    <footer class="foot">
-      <div class="foot-meta">
-        <span id="foot-copy">© 2026 双城通 BayPass</span>
-        <span class="foot-sep" aria-hidden="true">·</span>
-        <span id="foot-note">指引仅供参考，办理前请以受理机关最新口径为准。</span>
+    <!-- View 2: Focused reading dossier -->
+    <section class="result-stage" id="result-stage" hidden aria-live="polite" aria-labelledby="result-title">
+      <div class="query-bar">
+        <div class="query-bar-left">
+          <button class="back-btn" id="back-home" type="button">
+            <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M12.5 5.5 8 10l4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="back-label">修改事务</span>
+          </button>
+          <div class="query-context" id="query-context"></div>
+        </div>
+        <div class="result-actions" id="result-actions" hidden></div>
       </div>
+
+      <article class="dossier" id="result">
+        <h1 class="doc-title" id="result-title"></h1>
+        <p class="doc-query" id="result-query" hidden></p>
+        <div id="result-body"></div>
+      </article>
+
+      <section class="followup-section" id="ask-box" hidden aria-labelledby="ask-title">
+        <div class="followup-head">
+          <h2 id="ask-title">就这条路线继续追问</h2>
+          <p class="followup-sub" id="ask-sub"></p>
+        </div>
+        <div class="followup-box">
+          <label class="sr-only" for="ask-input" id="ask-input-label">追问内容</label>
+          <input id="ask-input" name="followup" type="text" autocomplete="off" maxlength="500">
+          <div class="followup-actions">
+            <button class="ghost-btn" id="ask-deep" type="button">直答一次</button>
+            <button class="primary-btn btn-sm" id="ask-go" type="button">用已有来源回答</button>
+          </div>
+        </div>
+        <div id="ask-out" aria-live="polite"></div>
+      </section>
+
+      <section class="result-zhihu" id="result-zhihu" hidden aria-labelledby="result-zhihu-title">
+        <h3 class="section-label" id="result-zhihu-title">回到知乎</h3>
+        <div class="feed-list" id="jump-result"></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Slide-over Saved Drawer (for quick switching while reading a roadmap) -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="saved-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <h2 id="drawer-title">本机清单</h2>
+      <button class="icon-btn" id="drawer-close" type="button" aria-label="关闭">
+        <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M6 6l8 8M14 6l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-saved"></div>
+  </aside>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <span class="foot-note" id="foot-note">指引仅供参考，办理前请以受理机关最新口径为准。</span>
       <nav class="foot-links" id="foot-nav" aria-label="页脚链接">
         <a href="https://www.zhihu.com/" target="_blank" rel="noopener noreferrer" id="foot-zhihu">知乎</a>
-        <a href="#main" id="foot-top">回到顶部</a>
+        <a href="/debug.html" id="foot-debug">接口调试</a>
       </nav>
-    </footer>
-  </div>
+    </div>
+  </footer>
+
   <script src="/app.js" type="module"></script>
 </body>
 </html>

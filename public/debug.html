@@ -3,77 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f2ea">
+  <meta name="theme-color" content="#ffffff">
   <title>接口调试 · 双城通 BayPass</title>
   <link rel="icon" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/app.css">
 </head>
-<body>
-  <div class="page-accent" aria-hidden="true"></div>
-  <header class="masthead">
-    <div class="masthead-inner">
-      <div class="brand">
-        <div class="mark" aria-hidden="true">
-          <svg viewBox="0 0 64 64" fill="none">
-            <path d="M11 43.5C18.5 26 24.5 20.5 32 20.5C39.5 20.5 45.5 26 53 43.5" stroke="#F2E9D8" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M18.5 46.5C23 36.5 27.2 33 32 33C36.8 33 41 36.5 45.5 46.5" stroke="#D95A36" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="11" y1="48.5" x2="53" y2="48.5" stroke="#F2E9D8" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="32" cy="20.5" r="2.2" fill="#D95A36"/>
-          </svg>
-        </div>
-        <div class="brand-copy">
-          <div class="brand-row">
-            <h1>接口调试台</h1>
-            <span class="wordmark" translate="no">API Console</span>
-          </div>
-        </div>
+<body data-view="debug">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="brand-btn" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M12 43C19 25.5 24.8 20 32 20C39.2 20 45 25.5 52 43" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round"/>
+              <path d="M19.5 46C23.8 36 27.6 32.5 32 32.5C36.4 32.5 40.2 36 44.5 46" stroke="#3B82F6" stroke-width="3.8" stroke-linecap="round"/>
+              <circle cx="32" cy="20" r="2.6" fill="#3B82F6"/>
+            </svg>
+          </span>
+          <span class="brand-name">接口调试台</span>
+          <span class="brand-sub" translate="no">API Console</span>
+        </a>
       </div>
-      <div class="masthead-controls">
-        <a class="ghost" href="/">← 回到双城通</a>
+      <div class="topbar-right">
+        <a class="nav-btn" href="/">返回双城通</a>
       </div>
     </div>
   </header>
 
-  <div class="shell">
-    <section class="hero-strip">
-      <div class="hero-lead">
-        <p class="eyebrow" translate="no">DIAGNOSTICS &amp; FALLBACK INSPECTOR</p>
-        <p class="tagline">产品路线在首页。这里核对服务健康、实时/示例降级状态、配额与检索端点。</p>
-      </div>
-    </section>
-
-    <section class="card debug-card">
-      <div class="card-head">
+  <main class="workspace">
+    <section class="debug-stage">
+      <div class="debug-head">
         <div>
-          <span class="kicker" translate="no">ENDPOINTS</span>
-          <h2>快速探针</h2>
+          <h1>服务健康与检索探针</h1>
+          <p>核对服务健康状态、实时/示例降级模式、调用额度与底层检索端点。</p>
         </div>
         <div class="debug-meta" id="meta" hidden>
-          <span class="badge" id="status-badge"></span>
+          <span class="status-pill" id="status-badge"></span>
           <span class="mono-meta" id="endpoint-label" translate="no"></span>
           <span class="mono-meta" id="latency-label" translate="no"></span>
         </div>
       </div>
-      <div class="composer-actions" style="margin-top:0">
-        <button class="primary" id="health" type="button">健康检查</button>
-        <button class="secondary" id="quota" type="button">额度查询</button>
-        <button class="ghost" id="oauth" type="button">OAuth 状态</button>
-        <button class="ghost" id="hot" type="button">湾区热榜</button>
-      </div>
-      <div class="ask" style="margin-top:16px">
-        <label class="sr-only" for="q">查询词</label>
-        <input id="q" type="text" autocomplete="off" placeholder="输入查询词，例如：回乡证…">
-        <div class="ask-buttons">
-          <button class="secondary" id="search" type="button">知乎搜索</button>
-          <button class="ghost" id="global" type="button">官网搜索</button>
+
+      <div class="debug-controls">
+        <div class="debug-btn-row">
+          <button class="primary-btn btn-sm" id="health" type="button">健康检查</button>
+          <button class="ghost-btn" id="quota" type="button">额度查询</button>
+          <button class="ghost-btn" id="oauth" type="button">OAuth 状态</button>
+          <button class="ghost-btn" id="hot" type="button">湾区热榜</button>
+        </div>
+        <div class="followup-box">
+          <label class="sr-only" for="q">查询词</label>
+          <input id="q" type="text" autocomplete="off" placeholder="输入查询词，例如：回乡证…">
+          <div class="followup-actions">
+            <button class="ghost-btn" id="global" type="button">官网搜索</button>
+            <button class="primary-btn btn-sm" id="search" type="button">知乎搜索</button>
+          </div>
         </div>
       </div>
+
       <pre class="console-out" id="out">点击上方按钮查看接口返回…</pre>
     </section>
-  </div>
+  </main>
+
   <script>
     const out = document.getElementById('out');
     const meta = document.getElementById('meta');
@@ -89,7 +83,7 @@
         const text = await response.text();
         meta.hidden = false;
         statusBadge.textContent = 'HTTP ' + response.status;
-        statusBadge.className = 'badge ' + (response.ok ? 'fresh' : 'stale');
+        statusBadge.className = 'status-pill ' + (response.ok ? 'is-fresh' : 'is-stale');
         endpointLabel.textContent = url;
         latencyLabel.textContent = elapsed + ' ms';
         try {
@@ -100,7 +94,7 @@
       } catch (err) {
         meta.hidden = false;
         statusBadge.textContent = 'ERR';
-        statusBadge.className = 'badge stale';
+        statusBadge.className = 'status-pill is-stale';
         endpointLabel.textContent = url;
         latencyLabel.textContent = '—';
         out.textContent = String(err);

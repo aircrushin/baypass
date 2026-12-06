@@ -3,127 +3,101 @@ const STR = {
     html: 'zh-Hans',
     skip: '跳到主要内容',
     title: '双城通',
-    eyebrow: '大湾区跨境事务溯源指南',
-    tagline: '把一件湾区的事，拆成有出处的步骤。',
-    pillars: [
-      ['0 编造', '每句结论绑定本次检索来源'],
-      ['18 个月', '标注来源时效与跨部门对照'],
-      ['三地官网', '覆盖粤港澳官网白名单与知乎'],
-    ],
-    formKicker: 'STEP 01 · 事务建档',
-    form: '你是谁，要办什么',
-    identityLabel: '选择你的身份',
-    corridorLabel: '双城路径（缩小辖区白名单，更快更准）',
+    tagline: '把一件湾区的事，拆成有出处的步骤',
+    subtitle: '每条结论绑定粤港澳官网或知乎原文，标注 18 个月时效与两地口径差异。',
+    newMatter: '新事务',
+    savedNav: '清单',
+    backLabel: '修改事务',
+    identityPrefix: '身份',
     corridors: [
-      ['auto', '自动识别'],
+      ['auto', '自动识别路径'],
       ['hk-gd', '香港 → 广东 / 深圳'],
       ['gd-hk', '内地 → 香港'],
       ['mo-gd', '澳门 → 广东 / 横琴'],
       ['hk-mo', '香港 ⇄ 澳门'],
     ],
-    matter: '这件事',
-    placeholder: '例如：人在香港，想给港澳居民来往内地通行证续签…',
-    kbdHint: 'Ctrl + Enter 快速生成',
+    matter: '描述要办的事',
+    placeholder: '描述你想办的具体跨境事务，例如：人在香港，想给港澳居民来往内地通行证续签…',
     clear: '清空',
-    examplesLabel: '常见示例（点击填入）',
+    examplesLabel: '试试：',
     go: '生成路线',
-    goWorking: '正在核验…',
-    agentTitle: 'Agent 正在构建你的路线',
-    agentEyebrow: 'AGENT RUN · 溯源工作流',
-    agentDone: '路线已完成',
-    agentDoneDetail: (steps, sources) => `已完成 ${steps} 个办理步骤，核验 ${sources} 条来源。`,
-    agentTools: { intake: 'context', decompose: 'reasoning', search: 'retrieval', synthesize: 'drafting', validate: 'citation check' },
-    agentStages: {
-      intake: ['读取上下文', '先确认身份、路径和事项边界'],
-      decompose: ['拆解问题', '把一件事拆成可逐条核对的小问题'],
-      search: ['检索来源', '在官网白名单与知乎之间建立证据链'],
-      synthesize: ['组织回答', '把来源压缩成可以照着走的步骤'],
-      validate: ['核验引用', '丢掉没有出处的句子，标出仍需对照的口径'],
-    },
-    save: '保存到本机',
+    goWorking: '核验中…',
+    save: '保存',
     savedBtn: '已保存',
-    resultKicker: 'STEP 02 · 溯源路线',
     result: '路线',
-    idle: '选一个身份，写下过关、证件、入学、开户或报税这类具体的事。',
-    idleFlow: [
-      ['01 / 拆解', '拆成 3–6 个具体子问题', '把模糊的跨境诉求转为可核对的官方检索项。'],
-      ['02 / 检索', '查三地官网白名单与知乎', '优先定位受理机关页面与近 18 个月的实务讨论。'],
-      ['03 / 核验', '丢弃无出处句子并标冲突', '两地口径不同时并排对照，不擅自替机关折中。'],
-    ],
-    askKicker: 'STEP 03 · 核对追问',
-    askTitle: '就这条路线追问',
-    askSub: '默认只基于上方已检索来源核对；「直答一次」会消耗一次知乎直答调用并标明为模型文本。',
+    sourcesShelf: '参考来源',
+    allSourcesBtn: (n) => `全部 ${n} 条来源`,
+    askTitle: '继续追问',
+    askSub: '默认只基于上方已核验来源回答；「直答一次」会调用知乎直答并标明为模型文本。',
     askPh: '还想核对哪一句？例如：材料以哪一页为准…',
     ask: '用已有来源回答',
     deep: '直答一次',
     asking: '正在核对来源…',
     askingDeep: '正在调用知乎直答…',
-    hot: '湾区正在被问到',
+    hot: '湾区热问',
+    hotTry: '查路线',
     saved: '本机清单',
     removeSaved: '删除此记录',
     jump: '回到知乎',
-    footCopy: '© 2026 双城通 BayPass',
-    foot: '指引仅供参考，办理前请以受理机关最新口径为准。',
+    foot: '双城通 BayPass · 指引仅供参考，办理前请以受理机关最新口径为准。',
     footNav: '页脚链接',
     footZhihu: '知乎',
-    footTop: '回到顶部',
-    emptySaved: '还没有保存。清单只存在这台浏览器里。',
-    loadingHot: '正在读热榜…',
-    loadingJump: '正在匹配知乎问题…',
-    modeLive: '实时检索模式',
-    modeSample: '示例模式（未配密钥）',
-    modePartial: '部分接入模式',
-    copyBtn: '复制路线',
+    footDebug: '接口调试',
+    emptySaved: '还没有保存记录。清单仅保存在当前浏览器中。',
+    loadingHot: '正在读取湾区热榜…',
+    loadingJump: '正在匹配相关知乎讨论…',
+    modeLive: '实时检索',
+    modeSample: '示例模式',
+    modePartial: '部分接入',
+    copyBtn: '复制',
     copiedBtn: '已复制',
-    shareBtn: '分享链接',
+    shareBtn: '分享',
     sharedBtn: '已复制链接',
     printBtn: '打印',
     oauthLogin: '知乎登录',
     oauthLogout: '退出',
     materialsBoardTitle: '行前材料核对清单',
-    zhihuRealityTitle: '知乎社区实操参考',
-    loadAnswersBtn: '展开高赞回答摘要',
-    loadingAnswers: '读取回答中…',
+    zhihuRealityTitle: '知乎社区参考',
+    loadAnswersBtn: '展开高赞回答',
+    loadingAnswers: '读取中…',
     noAnswers: '暂无可展示的回答摘要。',
     votes: (n) => `${n >= 1000 ? `${(n / 1000).toFixed(1)}k` : n} 赞同`,
     staleAlertTitle: '发现早于 18 个月的知乎旧帖，建议以最新官网口径为准',
-    staleAlertDesc: '以下社区来源发布时间已超过 18 个月，办理前请优先核对同一步骤中的官方受理机关页面：',
+    staleAlertDesc: '以下社区来源发布时间已超过 18 个月，办理前请优先核对同一步骤中的官方页面：',
     discussOnZhihu: '去知乎核对或补充讨论',
     jurisdictions: { hk: '香港 HK', gd: '广东 GD', mo: '澳门 MO', cn: '国家部委' },
-    progressLabel: (done, total) => `进度 ${done} / ${total}`,
+    progressLabel: (done, total) => `已完成 ${done} / ${total}`,
     toggleStepLabel: (n) => `标记第 ${n} 步完成状态`,
     phaseLabels: [
-      ['decompose', '问题拆解'],
-      ['search', '官网与知乎检索'],
-      ['synthesize', '步骤整理'],
-      ['validate', '溯源核验'],
+      ['decompose', '拆解问题'],
+      ['search', '检索来源'],
+      ['synthesize', '整理步骤'],
+      ['validate', '核验引用'],
     ],
     phases: {
-      decompose: '正在把这件事拆成几个小问题',
-      search: '正在查官网白名单和知乎',
-      synthesize: '正在把来源整理成步骤',
-      validate: '正在丢掉没有出处的句子',
+      decompose: '正在把这件事拆成可核对的子问题…',
+      search: '正在检索粤港澳官网白名单与知乎…',
+      synthesize: '正在将检索来源整理为办理步骤…',
+      validate: '正在核验每条引用并拦截无出处句子…',
     },
-    subqFound: (n) => `已拆解 ${n} 个核对子问题`,
-    sourcesFound: (n) => `已命中 ${n} 条候选来源，正在核验引用…`,
+    subqFound: (n) => `已拆解 ${n} 个子问题`,
+    sourcesFound: (n) => `已检索 ${n} 条候选来源`,
     materials: '材料',
     cost: '费用',
     time: '时间',
-    basis: '依据',
     dropped: '已拦截无出处句子',
-    droppedHint: '点击查看被溯源校验丢弃的句子',
+    droppedHint: '展开查看校验记录',
     sources: '已核验来源',
     fresh: '18 个月内',
     stale: '早于 18 个月',
     unknown: '页面未给日期',
-    conflict: '说法要对照',
+    conflict: '口径对照',
     positionLabel: (i) => `口径 ${String.fromCharCode(65 + i)}`,
     viewSource: '查看原文',
     official: '官网',
     zhihu: '知乎',
-    savedOk: '已记在这台浏览器。',
-    need: '先选择身份，并写下一件具体的事。',
-    working: '正在整理…',
+    need: '请先输入一件具体的跨境事务。',
+    working: '正在处理…',
     noSteps: '没有可展示的步骤。',
     identities: [
       ['hk-resident', '香港居民'],
@@ -143,127 +117,101 @@ const STR = {
     html: 'zh-Hant',
     skip: '跳到主要內容',
     title: '雙城通',
-    eyebrow: '大灣區跨境事務溯源指南',
-    tagline: '把一件灣區的事，拆成有出處的步驟。',
-    pillars: [
-      ['0 編造', '每句結論綁定本次檢索來源'],
-      ['18 個月', '標註來源時效與跨部門對照'],
-      ['三地官網', '涵蓋粵港澳官網白名單與知乎'],
-    ],
-    formKicker: 'STEP 01 · 事務建檔',
-    form: '你是誰，要辦什麼',
-    identityLabel: '選擇你的身份',
-    corridorLabel: '雙城路徑（縮小轄區白名單，更快更準）',
+    tagline: '把一件灣區的事，拆成有出處的步驟',
+    subtitle: '每條結論綁定粵港澳官網或知乎原文，標註 18 個月時效與兩地口徑差異。',
+    newMatter: '新事務',
+    savedNav: '清單',
+    backLabel: '修改事務',
+    identityPrefix: '身份',
     corridors: [
-      ['auto', '自動識別'],
+      ['auto', '自動識別路徑'],
       ['hk-gd', '香港 → 廣東 / 深圳'],
       ['gd-hk', '內地 → 香港'],
       ['mo-gd', '澳門 → 廣東 / 橫琴'],
       ['hk-mo', '香港 ⇄ 澳門'],
     ],
-    matter: '這件事',
-    placeholder: '例如：人在香港，想給港澳居民來往內地通行證續簽…',
-    kbdHint: 'Ctrl + Enter 快速生成',
+    matter: '描述要辦的事',
+    placeholder: '描述你想辦的具體跨境事務，例如：人在香港，想給港澳居民來往內地通行證續簽…',
     clear: '清空',
-    examplesLabel: '常見示例（點擊填入）',
+    examplesLabel: '試試：',
     go: '生成路線',
-    goWorking: '正在核驗…',
-    agentTitle: 'Agent 正在建立你的路線',
-    agentEyebrow: 'AGENT RUN · 溯源工作流',
-    agentDone: '路線已完成',
-    agentDoneDetail: (steps, sources) => `已完成 ${steps} 個辦理步驟，核驗 ${sources} 條來源。`,
-    agentTools: { intake: 'context', decompose: 'reasoning', search: 'retrieval', synthesize: 'drafting', validate: 'citation check' },
-    agentStages: {
-      intake: ['讀取上下文', '先確認身份、路徑和事項邊界'],
-      decompose: ['拆解問題', '把一件事拆成可逐條核對的小問題'],
-      search: ['檢索來源', '在官網白名單與知乎之間建立證據鏈'],
-      synthesize: ['組織回答', '把來源壓縮成可以照著走的步驟'],
-      validate: ['核驗引用', '丟掉沒有出處的句子，標出仍需對照的口徑'],
-    },
-    save: '儲存到本機',
+    goWorking: '核驗中…',
+    save: '儲存',
     savedBtn: '已儲存',
-    resultKicker: 'STEP 02 · 溯源路線',
     result: '路線',
-    idle: '選一個身份，寫下過關、證件、入學、開戶或報稅這類具體的事。',
-    idleFlow: [
-      ['01 / 拆解', '拆成 3–6 個具體子問題', '把模糊的跨境訴求轉為可核對的官方檢索項。'],
-      ['02 / 檢索', '查三地官網白名單與知乎', '優先定位受理機關頁面與近 18 個月的實務討論。'],
-      ['03 / 核驗', '丟棄無出處句子並標衝突', '兩地口徑不同時並排對照，不擅自替機關折中。'],
-    ],
-    askKicker: 'STEP 03 · 核對追問',
-    askTitle: '就這條路線追問',
-    askSub: '預設只根據上方已檢索來源核對；「直答一次」會消耗一次知乎直答呼叫並標明為模型文字。',
+    sourcesShelf: '參考來源',
+    allSourcesBtn: (n) => `全部 ${n} 條來源`,
+    askTitle: '繼續追問',
+    askSub: '預設只根據上方已核驗來源回答；「直答一次」會呼叫知乎直答並標明為模型文字。',
     askPh: '還想核對哪一句？例如：材料以哪一頁為準…',
     ask: '用已有來源回答',
     deep: '直答一次',
     asking: '正在核對來源…',
     askingDeep: '正在呼叫知乎直答…',
-    hot: '灣區正在被問到',
+    hot: '灣區熱問',
+    hotTry: '查路線',
     saved: '本機清單',
     removeSaved: '刪除此紀錄',
     jump: '回到知乎',
-    footCopy: '© 2026 雙城通 BayPass',
-    foot: '指引僅供參考，辦理前請以受理機關最新口徑為準。',
+    foot: '雙城通 BayPass · 指引僅供參考，辦理前請以受理機關最新口徑為準。',
     footNav: '頁腳連結',
     footZhihu: '知乎',
-    footTop: '回到頂部',
-    emptySaved: '還沒有儲存。清單只存在這台瀏覽器裡。',
-    loadingHot: '正在讀熱榜…',
-    loadingJump: '正在匹配知乎問題…',
-    modeLive: '即時檢索模式',
-    modeSample: '示例模式（未配金鑰）',
-    modePartial: '部分接入模式',
-    copyBtn: '複製路線',
+    footDebug: '介面偵錯',
+    emptySaved: '還沒有儲存紀錄。清單僅儲存在目前瀏覽器中。',
+    loadingHot: '正在讀取灣區熱榜…',
+    loadingJump: '正在比對相關知乎討論…',
+    modeLive: '即時檢索',
+    modeSample: '示例模式',
+    modePartial: '部分接入',
+    copyBtn: '複製',
     copiedBtn: '已複製',
-    shareBtn: '分享連結',
+    shareBtn: '分享',
     sharedBtn: '已複製連結',
     printBtn: '列印',
     oauthLogin: '知乎登入',
     oauthLogout: '登出',
     materialsBoardTitle: '行前材料核對清單',
-    zhihuRealityTitle: '知乎社群實操參考',
-    loadAnswersBtn: '展開高讚回答摘要',
-    loadingAnswers: '讀取回答中…',
+    zhihuRealityTitle: '知乎社群參考',
+    loadAnswersBtn: '展開高讚回答',
+    loadingAnswers: '讀取中…',
     noAnswers: '暫無可展示的回答摘要。',
     votes: (n) => `${n >= 1000 ? `${(n / 1000).toFixed(1)}k` : n} 贊同`,
     staleAlertTitle: '發現早於 18 個月的知乎舊帖，建議以最新官網口徑為準',
-    staleAlertDesc: '以下社群來源發佈時間已超過 18 個月，辦理前請優先核對同一步驟中的官方受理機關頁面：',
+    staleAlertDesc: '以下社群來源發佈時間已超過 18 個月，辦理前請優先核對同一步驟中的官方頁面：',
     discussOnZhihu: '去知乎核對或補充討論',
     jurisdictions: { hk: '香港 HK', gd: '廣東 GD', mo: '澳門 MO', cn: '國家部委' },
-    progressLabel: (done, total) => `進度 ${done} / ${total}`,
+    progressLabel: (done, total) => `已完成 ${done} / ${total}`,
     toggleStepLabel: (n) => `標記第 ${n} 步完成狀態`,
     phaseLabels: [
-      ['decompose', '問題拆解'],
-      ['search', '官網與知乎檢索'],
-      ['synthesize', '步驟整理'],
-      ['validate', '溯源核驗'],
+      ['decompose', '拆解問題'],
+      ['search', '檢索來源'],
+      ['synthesize', '整理步驟'],
+      ['validate', '核驗引用'],
     ],
     phases: {
-      decompose: '正在把這件事拆成幾個小問題',
-      search: '正在查官網白名單和知乎',
-      synthesize: '正在把來源整理成步驟',
-      validate: '正在丟掉沒有出處的句子',
+      decompose: '正在把這件事拆成可核對的子問題…',
+      search: '正在檢索粵港澳官網白名單與知乎…',
+      synthesize: '正在將檢索來源整理為辦理步驟…',
+      validate: '正在核驗每條引用並攔截無出處句子…',
     },
-    subqFound: (n) => `已拆解 ${n} 個核對子問題`,
-    sourcesFound: (n) => `已命中 ${n} 條候選來源，正在核驗引用…`,
+    subqFound: (n) => `已拆解 ${n} 個子問題`,
+    sourcesFound: (n) => `已檢索 ${n} 條候選來源`,
     materials: '材料',
     cost: '費用',
     time: '時間',
-    basis: '依據',
     dropped: '已攔截無出處句子',
-    droppedHint: '點擊查看被溯源校驗丟棄的句子',
+    droppedHint: '展開查看校驗紀錄',
     sources: '已核驗來源',
     fresh: '18 個月內',
     stale: '早於 18 個月',
     unknown: '頁面未給日期',
-    conflict: '說法要對照',
+    conflict: '口徑對照',
     positionLabel: (i) => `口徑 ${String.fromCharCode(65 + i)}`,
     viewSource: '查看原文',
     official: '官網',
     zhihu: '知乎',
-    savedOk: '已記在這台瀏覽器。',
-    need: '先選擇身份，並寫下一件具體的事。',
-    working: '正在整理…',
+    need: '請先輸入一件具體的跨境事務。',
+    working: '正在處理…',
     noSteps: '沒有可展示的步驟。',
     identities: [
       ['hk-resident', '香港居民'],
@@ -283,126 +231,100 @@ const STR = {
     html: 'en',
     skip: 'Skip to main content',
     title: 'BayPass',
-    eyebrow: 'Sourced Greater Bay Area Cross-Border Dossier',
-    tagline: 'Turn one Greater Bay Area matter into steps that cite a source.',
-    pillars: [
-      ['0 Invented', 'Every sentence binds to a retrieved URL'],
-      ['18 Months', 'Freshness window & desk cross-checks'],
-      ['HK · GD · MO', 'Whitelisted official portals & Zhihu'],
-    ],
-    formKicker: 'STEP 01 · MATTER INTAKE',
-    form: 'Who you are, and the matter',
-    identityLabel: 'Select your role',
-    corridorLabel: 'Cross-border corridor (focuses official portals)',
+    tagline: 'Turn a Greater Bay Area errand into sourced steps',
+    subtitle: 'Every claim cites a whitelisted HK, Guangdong, Macao portal or Zhihu thread, with freshness and desk cross-checks.',
+    newMatter: 'New matter',
+    savedNav: 'Saved',
+    backLabel: 'Edit query',
+    identityPrefix: 'Role',
     corridors: [
-      ['auto', 'Auto-detect'],
+      ['auto', 'Auto corridor'],
       ['hk-gd', 'HK → GD / SZ'],
       ['gd-hk', 'Mainland → HK'],
       ['mo-gd', 'MO → GD / Hengqin'],
       ['hk-mo', 'HK ⇄ Macao'],
     ],
-    matter: 'The matter',
-    placeholder: 'Example: I live in Hong Kong and need to renew a Mainland Travel Permit…',
-    kbdHint: 'Ctrl + Enter to build',
+    matter: 'Describe the matter',
+    placeholder: 'Describe a concrete cross-border errand, e.g. I live in Hong Kong and need to renew a Mainland Travel Permit…',
     clear: 'Clear',
-    examplesLabel: 'Common scenarios',
-    go: 'Build the roadmap',
+    examplesLabel: 'Try:',
+    go: 'Build roadmap',
     goWorking: 'Verifying…',
-    agentTitle: 'Agent is building your roadmap',
-    agentEyebrow: 'AGENT RUN · SOURCED WORKFLOW',
-    agentDone: 'Roadmap complete',
-    agentDoneDetail: (steps, sources) => `${steps} steps assembled from ${sources} verified sources.`,
-    agentTools: { intake: 'context', decompose: 'reasoning', search: 'retrieval', synthesize: 'drafting', validate: 'citation check' },
-    agentStages: {
-      intake: ['Read context', 'Confirm identity, corridor, and the matter boundary'],
-      decompose: ['Decompose', 'Turn one errand into checkable questions'],
-      search: ['Retrieve sources', 'Build an evidence chain across official desks and Zhihu'],
-      synthesize: ['Draft answer', 'Compress sources into steps you can follow'],
-      validate: ['Verify citations', 'Drop unsourced claims and flag desk conflicts'],
-    },
-    save: 'Save on this device',
+    save: 'Save',
     savedBtn: 'Saved',
-    resultKicker: 'STEP 02 · SOURCED ROADMAP',
     result: 'Roadmap',
-    idle: 'Pick an identity and describe a concrete crossing, permit, school, account, or tax matter.',
-    idleFlow: [
-      ['01 / Split', 'Decompose into 3–6 sub-questions', 'Turns a broad cross-border errand into checkable desk queries.'],
-      ['02 / Search', 'Query official portals & Zhihu', 'Checks whitelisted HK, Guangdong, Macao domains and Zhihu discussions.'],
-      ['03 / Verify', 'Drop unsourced claims & flag conflicts', 'Side-by-side desk comparisons when rules diverge across borders.'],
-    ],
-    askKicker: 'STEP 03 · FOLLOW-UP CHECK',
-    askTitle: 'Ask about this roadmap',
-    askSub: 'Defaults to answering strictly from sources retrieved above. “One Zhida call” invokes Zhihu Zhida and labels model output.',
-    askPh: 'Which sentence or requirement should be checked?…',
+    sourcesShelf: 'Sources',
+    allSourcesBtn: (n) => `All ${n} sources`,
+    askTitle: 'Follow-up',
+    askSub: 'Answers strictly from verified sources above by default. “One Zhida call” queries Zhihu Zhida and labels model output.',
+    askPh: 'Ask a follow-up about a specific requirement or desk…',
     ask: 'Answer from sources',
     deep: 'One Zhida call',
     asking: 'Checking sources…',
     askingDeep: 'Querying Zhida…',
-    hot: 'What the Bay is asking',
-    saved: 'On this device',
+    hot: 'Bay Area trending',
+    hotTry: 'Plan',
+    saved: 'Saved on device',
     removeSaved: 'Remove saved item',
-    jump: 'Back to Zhihu',
-    footCopy: '© 2026 BayPass',
-    foot: 'Guidance only — always confirm with the accepting office before you act.',
+    jump: 'On Zhihu',
+    foot: 'BayPass · Guidance only — confirm with the accepting office before you act.',
     footNav: 'Footer links',
     footZhihu: 'Zhihu',
-    footTop: 'Back to top',
-    emptySaved: 'Nothing saved. The list stays in this browser.',
-    loadingHot: 'Loading the hot list…',
-    loadingJump: 'Matching Zhihu threads…',
-    modeLive: 'Live Verified Mode',
-    modeSample: 'Sample Mode (No Keys)',
-    modePartial: 'Partial Mode',
-    copyBtn: 'Copy Markdown',
+    footDebug: 'API console',
+    emptySaved: 'Nothing saved yet. Items stay in this browser only.',
+    loadingHot: 'Loading Bay Area topics…',
+    loadingJump: 'Matching Zhihu discussions…',
+    modeLive: 'Live',
+    modeSample: 'Sample',
+    modePartial: 'Partial',
+    copyBtn: 'Copy',
     copiedBtn: 'Copied',
-    shareBtn: 'Share Link',
-    sharedBtn: 'Link Copied',
+    shareBtn: 'Share',
+    sharedBtn: 'Link copied',
     printBtn: 'Print',
-    oauthLogin: 'Sign in with Zhihu',
+    oauthLogin: 'Zhihu sign in',
     oauthLogout: 'Sign out',
-    materialsBoardTitle: 'Pre-Departure Materials Checklist',
-    zhihuRealityTitle: 'Zhihu Community Notes',
+    materialsBoardTitle: 'Pre-departure materials checklist',
+    zhihuRealityTitle: 'Zhihu notes',
     loadAnswersBtn: 'Load top answers',
-    loadingAnswers: 'Loading answers…',
+    loadingAnswers: 'Loading…',
     noAnswers: 'No answer summaries returned.',
     votes: (n) => `${n >= 1000 ? `${(n / 1000).toFixed(1)}k` : n} upvotes`,
     staleAlertTitle: 'Zhihu posts older than 18 months detected',
-    staleAlertDesc: 'Cross-check these older community threads against the official desk pages above before acting:',
+    staleAlertDesc: 'Verify these older community threads against the official desk pages above before acting:',
     discussOnZhihu: 'Discuss on Zhihu',
-    jurisdictions: { hk: 'HK Desk', gd: 'GD Desk', mo: 'MO Desk', cn: 'National' },
-    progressLabel: (done, total) => `Done ${done} / ${total}`,
+    jurisdictions: { hk: 'HK', gd: 'GD', mo: 'MO', cn: 'National' },
+    progressLabel: (done, total) => `${done} / ${total} done`,
     toggleStepLabel: (n) => `Toggle step ${n} completion`,
     phaseLabels: [
       ['decompose', 'Decompose'],
-      ['search', 'Search Desks'],
-      ['synthesize', 'Draft Steps'],
-      ['validate', 'Verify Citations'],
+      ['search', 'Retrieve'],
+      ['synthesize', 'Draft steps'],
+      ['validate', 'Verify'],
     ],
     phases: {
-      decompose: 'Splitting the matter into questions',
-      search: 'Searching official domains and Zhihu',
-      synthesize: 'Turning sources into steps',
-      validate: 'Dropping sentences without a source',
+      decompose: 'Splitting the matter into checkable questions…',
+      search: 'Searching official portals and Zhihu…',
+      synthesize: 'Drafting grounded steps from retrieved sources…',
+      validate: 'Checking citations and dropping unsourced claims…',
     },
-    subqFound: (n) => `Split into ${n} verification questions`,
-    sourcesFound: (n) => `Retrieved ${n} candidate sources, validating citations…`,
+    subqFound: (n) => `${n} sub-questions`,
+    sourcesFound: (n) => `${n} candidate sources retrieved`,
     materials: 'Materials',
     cost: 'Cost',
     time: 'Time',
-    basis: 'Basis',
     dropped: 'Unsourced claims dropped',
-    droppedHint: 'Inspect sentences removed by citation check',
+    droppedHint: 'Inspect verification log',
     sources: 'Verified sources',
     fresh: 'Within 18 months',
     stale: 'Older than 18 months',
-    unknown: 'No date on the page',
+    unknown: 'No date on page',
     conflict: 'Cross-check',
     positionLabel: (i) => `Position ${String.fromCharCode(65 + i)}`,
     viewSource: 'Open page',
     official: 'Official',
     zhihu: 'Zhihu',
-    savedOk: 'Saved in this browser.',
-    need: 'Pick an identity and describe one concrete matter.',
+    need: 'Describe one concrete cross-border matter first.',
     working: 'Working…',
     noSteps: 'There are no steps to show.',
     identities: [
@@ -414,9 +336,9 @@ const STR = {
       ['company-admin', 'Company admin'],
     ],
     examples: [
-      ['hk-resident', 'hk-gd', 'Permit Renewal', 'I live in Hong Kong and need to renew a Mainland Travel Permit.'],
-      ['sz-worker', 'hk-gd', 'Shenzhen Social Ins.', 'A Hong Kong person working in Shenzhen wants the right desk for social insurance.'],
-      ['mo-resident', 'hk-mo', 'Macao Vehicle Desks', 'A Macao vehicle, and which of Transport Department, DSAT, and Guangdong actually applies.'],
+      ['hk-resident', 'hk-gd', 'Permit renewal', 'I live in Hong Kong and need to renew a Mainland Travel Permit.'],
+      ['sz-worker', 'hk-gd', 'Shenzhen social ins.', 'A Hong Kong person working in Shenzhen wants the right desk for social insurance.'],
+      ['mo-resident', 'hk-mo', 'Macao vehicle desks', 'A Macao vehicle, and which of Transport Department, DSAT, and Guangdong actually applies.'],
     ],
   },
 };
@@ -428,8 +350,8 @@ const ICONS = {
   'mo-resident': '<path d="M3.5 16h13M5.5 16V9.5c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 16v-3.2a2 2 0 1 1 4 0V16" stroke="currentColor" stroke-width="1.5"/>',
   'cross-border-family': '<path d="M3.5 9.5 10 4l6.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 8.5V16h9V8.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
   'company-admin': '<path d="M4.5 16.5V4.5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v12M12.5 8.5h3a1 1 0 0 1 1 1v7M2.5 16.5h15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M7.5 7h2M7.5 10h2M7.5 13h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
-  arrowUpRight: '<path d="M6 14 14 6M7.5 6H14v6.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>',
-  check: '<path d="M4.5 10.5 8.2 14.2 15.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  arrowUpRight: '<path d="M6 14 14 6M7.5 6H14v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  check: '<path d="M4.5 10.5 8.2 14.2 15.5 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
   copy: '<rect x="7" y="7" width="9" height="9" rx="1.8" stroke="currentColor" stroke-width="1.5"/><path d="M5 13H4.5A1.5 1.5 0 0 1 3 11.5v-7A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5V5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
   print: '<path d="M6 7V3.8h8V7M5 13.5H3.8a1.3 1.3 0 0 1-1.3-1.3V9a1.8 1.8 0 0 1 1.8-1.8h11.4A1.8 1.8 0 0 1 17.5 9v3.2a1.3 1.3 0 0 1-1.3 1.3H15" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="6" y="11.2" width="8" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>',
   info: '<circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.2v4.3M10 6.7h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
@@ -440,10 +362,11 @@ const ICONS = {
   share: '<circle cx="14.5" cy="5" r="2.2" stroke="currentColor" stroke-width="1.5"/><circle cx="5.5" cy="10" r="2.2" stroke="currentColor" stroke-width="1.5"/><circle cx="14.5" cy="15" r="2.2" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 9l5-3M7.5 11l5 3" stroke="currentColor" stroke-width="1.5"/>',
   checklist: '<path d="M4.5 6.5 6.2 8.2 9 5.2M11 7h5M4.5 13.5 6.2 15.2 9 12.2M11 14h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
   user: '<circle cx="10" cy="7.2" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 16c.8-2.6 2.8-4 5.5-4s4.7 1.4 5.5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  bookmark: '<path d="M5.5 3.5h9a1 1 0 0 1 1 1v12l-5.5-3.2-5.5 3.2v-12a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/>',
   route: '<path d="M4 14.5h3.5a2.5 2.5 0 0 0 0-5h-1a2.5 2.5 0 0 1 0-5H15" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/><path d="m12.8 2.5 2.5 2-2.5 2" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>',
 };
 
-function svgIcon(name, cls = '') {
+function svgIcon(name, cls = 'icon-sm') {
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
   svg.setAttribute('viewBox', '0 0 20 20');
@@ -459,6 +382,8 @@ let locale = localStorage.getItem('baypass.locale') || 'zh-Hans';
 if (!STR[locale]) locale = 'zh-Hans';
 let identity = localStorage.getItem('baypass.identity') || 'hk-resident';
 let corridor = localStorage.getItem('baypass.corridor') || 'auto';
+let activeView = 'home';
+let activeTab = 'hot';
 let planId = null;
 let lastRoadmap = null;
 let healthState = null;
@@ -466,6 +391,8 @@ let oauthState = null;
 let checkedSteps = new Set();
 let saveTimer = null;
 let activePipeline = null;
+let lastQuestionItems = [];
+let lastQuestionNote = '';
 
 function t() { return STR[locale]; }
 
@@ -484,10 +411,89 @@ function el(tag, attrs = {}, children = []) {
 
 function clear(node) { node.replaceChildren(); }
 
+function closePickers() {
+  $('identities').hidden = true;
+  $('corridors').hidden = true;
+  $('identity-trigger').setAttribute('aria-expanded', 'false');
+  $('corridor-trigger').setAttribute('aria-expanded', 'false');
+}
+
+function togglePicker(which) {
+  const isIdentity = which === 'identity';
+  const menu = $(isIdentity ? 'identities' : 'corridors');
+  const trigger = $(isIdentity ? 'identity-trigger' : 'corridor-trigger');
+  const wasOpen = !menu.hidden;
+  closePickers();
+  if (!wasOpen) {
+    menu.hidden = false;
+    trigger.setAttribute('aria-expanded', 'true');
+    const selected = menu.querySelector('[aria-checked="true"]') || menu.querySelector('[role="radio"]');
+    if (selected) selected.focus();
+  }
+}
+
+function openDrawer() {
+  renderSaved();
+  $('drawer-backdrop').hidden = false;
+  $('saved-drawer').hidden = false;
+  $('drawer-close').focus();
+}
+
+function closeDrawer() {
+  $('drawer-backdrop').hidden = true;
+  $('saved-drawer').hidden = true;
+}
+
+function setView(view) {
+  activeView = view;
+  document.body.dataset.view = view;
+  const isResult = view === 'result';
+  $('home-stage').hidden = isResult;
+  $('result-stage').hidden = !isResult;
+  $('new-matter').hidden = !isResult;
+  $('saved-drawer-trigger').hidden = !isResult;
+  closePickers();
+  closeDrawer();
+  if (isResult) {
+    renderQueryContext();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+}
+
+function setHomeError(msg) {
+  const box = $('home-error');
+  if (!msg) {
+    box.hidden = true;
+    box.textContent = '';
+  } else {
+    box.hidden = false;
+    box.textContent = msg;
+  }
+}
+
+function autoGrowTextarea() {
+  const ta = $('matter');
+  ta.style.height = 'auto';
+  ta.style.height = `${Math.min(Math.max(ta.scrollHeight, 92), 260)}px`;
+}
+
 function updateCharCount() {
   const len = $('matter').value.length;
-  $('char-count').textContent = `${len} / 2000`;
+  const counter = $('char-count');
+  counter.textContent = `${len} / 2000`;
+  counter.hidden = len < 1400;
   $('clear-matter').hidden = len === 0;
+  if (len > 0) setHomeError('');
+  autoGrowTextarea();
+}
+
+function setActiveTab(tabName) {
+  activeTab = tabName;
+  for (const name of ['hot', 'saved', 'jump']) {
+    const selected = name === tabName;
+    $(`tab-${name}`).setAttribute('aria-selected', String(selected));
+    $(`panel-${name}`).hidden = !selected;
+  }
 }
 
 function renderModePill() {
@@ -497,7 +503,7 @@ function renderModePill() {
   const liveBoth = healthState.zhihu === 'live' && healthState.llm === 'live';
   const mockBoth = healthState.zhihu === 'mock' && healthState.llm === 'mock';
   pill.hidden = false;
-  pill.className = `mode-pill ${liveBoth ? 'live' : 'sample'}`;
+  pill.className = `mode-indicator ${liveBoth ? 'live' : 'sample'}`;
   $('mode-label').textContent = liveBoth ? s.modeLive : (mockBoth ? s.modeSample : s.modePartial);
 }
 
@@ -513,7 +519,7 @@ function renderOAuthSlot() {
   slot.hidden = false;
   if (!oauthState.loggedIn || !oauthState.user) {
     slot.append(el('a', { class: 'oauth-btn', href: '/oauth/zhihu/start' }, [
-      svgIcon('user', 'btn-icon'),
+      svgIcon('user'),
       el('span', {}, [s.oauthLogin]),
     ]));
     return;
@@ -545,24 +551,16 @@ function renderOAuthSlot() {
   ]));
 }
 
-function renderIdle() {
+function renderQueryContext() {
   const s = t();
-  const root = resultBody();
-  clear(root);
-  $('result-actions').hidden = true;
-  $('ask-box').hidden = true;
-  const flow = el('ol', { class: 'idle-flow', id: 'idle-flow' });
-  for (const [num, title, desc] of s.idleFlow) {
-    flow.append(el('li', { class: 'idle-step' }, [
-      el('span', { class: 'idle-step-num' }, [num]),
-      el('strong', {}, [title]),
-      el('span', {}, [desc]),
-    ]));
+  const ctx = $('query-context');
+  clear(ctx);
+  const idLabel = s.identities.find(([id]) => id === identity)?.[1] || identity;
+  const corLabel = s.corridors.find(([id]) => id === corridor)?.[1] || corridor;
+  ctx.append(el('span', { class: 'context-tag' }, [idLabel]));
+  if (corridor && corridor !== 'auto') {
+    ctx.append(el('span', { class: 'context-tag' }, [corLabel]));
   }
-  root.append(el('div', { class: 'idle-stage', id: 'idle-stage' }, [
-    el('p', { class: 'idle-copy', id: 'idle' }, [s.idle]),
-    flow,
-  ]));
 }
 
 function bindRadioGroupNav(container) {
@@ -587,22 +585,18 @@ function renderChrome() {
   $('title').textContent = s.title;
   const wordmark = $('wordmark');
   if (wordmark) wordmark.hidden = locale === 'en';
-  $('eyebrow').textContent = s.eyebrow;
+  $('new-matter-label').textContent = s.newMatter;
+  $('saved-nav-label').textContent = s.savedNav;
+  $('back-label').textContent = s.backLabel;
   $('tagline').textContent = s.tagline;
-  $('form-kicker').textContent = s.formKicker;
-  $('form-title').textContent = s.form;
-  $('identity-label').textContent = s.identityLabel;
-  $('corridor-label').textContent = s.corridorLabel;
+  $('subtitle').textContent = s.subtitle;
+  $('identity-prefix').textContent = s.identityPrefix;
   $('matter-label').textContent = s.matter;
   $('matter').placeholder = s.placeholder;
-  $('kbd-hint').textContent = s.kbdHint;
-  $('clear-matter').textContent = s.clear;
+  $('clear-matter').setAttribute('aria-label', s.clear);
   $('examples-label').textContent = s.examplesLabel;
   $('go-label').textContent = $('go').disabled ? s.goWorking : s.go;
   $('save-label').textContent = s.save;
-  $('result-kicker').textContent = s.resultKicker;
-  if (!lastRoadmap) $('result-title').textContent = s.result;
-  $('ask-kicker').textContent = s.askKicker;
   $('ask-title').textContent = s.askTitle;
   $('ask-sub').textContent = s.askSub;
   $('ask-input').placeholder = s.askPh;
@@ -610,27 +604,35 @@ function renderChrome() {
   $('ask-deep').textContent = s.deep;
   $('hot-title').textContent = s.hot;
   $('saved-title').textContent = s.saved;
+  $('drawer-title').textContent = s.saved;
   $('jump-title').textContent = s.jump;
-  $('foot-copy').textContent = s.footCopy;
+  $('result-zhihu-title').textContent = s.jump;
   $('foot-note').textContent = s.foot;
   $('foot-nav').setAttribute('aria-label', s.footNav);
   $('foot-zhihu').textContent = s.footZhihu;
-  $('foot-top').textContent = s.footTop;
+  $('foot-debug').textContent = s.footDebug;
 
-  const pillars = $('pillars');
-  clear(pillars);
-  for (const [k, v] of s.pillars) {
-    pillars.append(el('div', { class: 'pillar' }, [el('dt', {}, [k]), el('dd', {}, [v])]));
-  }
+  // Update picker trigger labels
+  const currentId = s.identities.find(([id]) => id === identity) || s.identities[0];
+  identity = currentId[0];
+  $('identity-value').textContent = currentId[1];
+  const iconWrap = $('identity-trigger-icon');
+  clear(iconWrap);
+  iconWrap.append(svgIcon(identity, ''));
 
+  const currentCor = s.corridors.find(([id]) => id === corridor) || s.corridors[0];
+  corridor = currentCor[0];
+  $('corridor-value').textContent = currentCor[1];
+
+  if (activeView === 'result') renderQueryContext();
   if (!lastRoadmap && activePipeline) renderPipeline(activePipeline);
-  else if (!lastRoadmap && $('idle-stage')) renderIdle();
   renderModePill();
   renderOAuthSlot();
 
+  // Locales
   const locales = $('locales');
   clear(locales);
-  for (const [code, label] of [['zh-Hans', '简体'], ['zh-Hant', '繁體'], ['en', 'English']]) {
+  for (const [code, label] of [['zh-Hans', '简'], ['zh-Hant', '繁'], ['en', 'EN']]) {
     const selected = code === locale;
     locales.append(el('button', {
       type: 'button',
@@ -643,57 +645,73 @@ function renderChrome() {
         renderChrome();
         renderSaved();
         loadHot();
-        if (lastRoadmap) submit();
+        if (activeView === 'result' && lastRoadmap) submit();
         else loadQuestions($('matter').value);
       },
     }, [label]));
   }
   bindRadioGroupNav(locales);
 
+  // Identity menu
   const identities = $('identities');
   clear(identities);
   for (const [id, label] of s.identities) {
     const selected = id === identity;
     identities.append(el('button', {
       type: 'button',
-      class: 'identity-btn',
+      class: 'picker-option',
       role: 'radio',
       'aria-checked': String(selected),
       tabindex: selected ? '0' : '-1',
       onclick: () => {
         identity = id;
         localStorage.setItem('baypass.identity', id);
+        closePickers();
         renderChrome();
+        $('identity-trigger').focus();
       },
-    }, [svgIcon(id), el('span', {}, [label])]));
+    }, [
+      svgIcon(id, ''),
+      el('span', {}, [label]),
+      selected ? svgIcon('check', 'picker-option-check') : null,
+    ].filter(Boolean)));
   }
   bindRadioGroupNav(identities);
 
+  // Corridor menu
   const corridors = $('corridors');
   clear(corridors);
   for (const [id, label] of s.corridors) {
     const selected = id === corridor;
     corridors.append(el('button', {
       type: 'button',
-      class: 'corridor-btn',
+      class: 'picker-option',
       role: 'radio',
       'aria-checked': String(selected),
       tabindex: selected ? '0' : '-1',
       onclick: () => {
         corridor = id;
         localStorage.setItem('baypass.corridor', id);
+        closePickers();
         renderChrome();
+        $('corridor-trigger').focus();
       },
-    }, [svgIcon('route'), el('span', {}, [label])]));
+    }, [
+      svgIcon('route', ''),
+      el('span', {}, [label]),
+      selected ? svgIcon('check', 'picker-option-check') : null,
+    ].filter(Boolean)));
   }
   bindRadioGroupNav(corridors);
 
+  // Quick example chips
   const examples = $('examples');
   clear(examples);
   for (const [id, routeId, shortTitle, text] of s.examples) {
     examples.append(el('button', {
       type: 'button',
-      class: 'example',
+      class: 'example-chip',
+      title: text,
       onclick: () => {
         identity = id;
         corridor = routeId;
@@ -704,48 +722,45 @@ function renderChrome() {
         renderChrome();
         $('matter').focus();
       },
-    }, [
-      el('span', { class: 'example-tag' }, [shortTitle]),
-      el('span', { class: 'example-text' }, [text]),
-    ]));
+    }, [shortTitle]));
   }
 }
 
-function badge(kind, label, iconName = null) {
+function statusPill(kind, label, iconName = null) {
   const children = [];
-  if (iconName) children.push(svgIcon(iconName));
+  if (iconName) children.push(svgIcon(iconName, ''));
   children.push(label);
-  return el('span', { class: `badge ${kind}` }, children);
+  return el('span', { class: `status-pill is-${kind}` }, children);
 }
 
 function linkCard(source, index) {
   const isZhihu = source.kind === 'zhihu';
   const s = t();
   const a = el('a', {
-    class: 'source',
+    class: 'source-item',
     id: index != null ? `source-${index}` : null,
     href: source.url,
     target: '_blank',
     rel: 'noopener noreferrer',
   });
-  const top = el('div', { class: 'source-top' }, [
-    index != null ? el('span', { class: `source-idx ${isZhihu ? 'zhihu' : ''}` }, [`[${index}]`]) : null,
+  a.append(el('div', { class: 'source-top' }, [
+    index != null ? el('span', { class: `source-idx${isZhihu ? ' zhihu' : ''}` }, [`${index}`]) : null,
     el('strong', {}, [source.title || source.url]),
-    svgIcon('arrowUpRight', 'source-arrow'),
+    svgIcon('arrowUpRight'),
+  ].filter(Boolean)));
+
+  const metaParts = [isZhihu ? s.zhihu : s.official];
+  if (source.host) metaParts.push(source.host);
+  if (source.author) metaParts.push(source.author);
+  if (typeof source.voteUpCount === 'number' && source.voteUpCount > 0) metaParts.push(s.votes(source.voteUpCount));
+
+  const metaRow = el('div', { class: 'source-meta-row' }, [
+    el('span', {}, [metaParts.join(' · ')]),
+    (source.freshness === 'fresh' || source.freshness === 'stale')
+      ? statusPill(source.freshness, s[source.freshness])
+      : null,
   ].filter(Boolean));
-  a.append(top);
-  const stats = [];
-  if (source.author) stats.push(el('span', { class: 'source-stat-pill' }, [source.author]));
-  if (typeof source.voteUpCount === 'number' && source.voteUpCount > 0) {
-    stats.push(el('span', { class: 'source-stat-pill' }, [s.votes(source.voteUpCount)]));
-  }
-  if (source.freshness === 'fresh' || source.freshness === 'stale') {
-    stats.push(el('span', { class: `badge ${source.freshness}` }, [s[source.freshness]]));
-  }
-  if (stats.length) a.append(el('div', { class: 'source-stats' }, stats));
-  a.append(el('small', {}, [
-    `${isZhihu ? s.zhihu : s.official} · ${source.host || ''}`,
-  ]));
+  a.append(metaRow);
   return a;
 }
 
@@ -762,7 +777,7 @@ function roadmapToMarkdown(roadmap) {
   const s = t();
   const lines = [`# ${roadmap.title || s.result}`, ''];
   for (const step of roadmap.steps || []) {
-    lines.push(`## ${String(step.order).padStart(2, '0')}. ${step.title}`);
+    lines.push(`## ${step.order}. ${step.title}`);
     for (const c of step.claims || []) lines.push(`- ${c.text} (${c.sourceUrl})`);
     if (step.materials?.length) lines.push(`- ${s.materials}: ${step.materials.map((m) => m.name).join(' / ')}`);
     if (step.cost) lines.push(`- ${s.cost}: ${step.cost.text}`);
@@ -780,74 +795,54 @@ function roadmapToMarkdown(roadmap) {
 
 function renderPipeline(state) {
   const s = t();
-  const root = resultBody();
-  clear(root);
+  activePipeline = state;
+  setView('result');
   $('result-actions').hidden = true;
   $('ask-box').hidden = true;
-  activePipeline = state;
-  $('result-title').textContent = s.agentTitle;
+  $('result-zhihu').hidden = true;
+  $('result-title').textContent = state.matter || s.result;
+  $('result-query').hidden = true;
 
-  const stageOrder = ['intake', 'decompose', 'search', 'synthesize', 'validate'];
-  const phaseIndex = { decompose: 1, search: 2, synthesize: 3, validate: 4 };
-  const activeIdx = phaseIndex[state.phase] || 1;
-  const identityLabel = s.identities.find(([id]) => id === identity)?.[1] || identity;
-  const corridorLabel = s.corridors.find(([id]) => id === corridor)?.[1] || corridor;
-  const stageList = el('ol', { class: 'agent-thread' });
+  const root = $('result-body');
+  clear(root);
 
-  stageOrder.forEach((key, idx) => {
+  const phaseIndex = { decompose: 0, search: 1, synthesize: 2, validate: 3 };
+  const activeIdx = phaseIndex[state.phase] ?? 0;
+
+  const stepList = el('ol', { class: 'trace-steps' });
+  s.phaseLabels.forEach(([key, label], idx) => {
     const done = idx < activeIdx;
     const active = idx === activeIdx;
-    const [label, description] = s.agentStages[key];
-    const marker = done ? svgIcon('check', 'agent-marker-icon') : (active ? el('span', { class: 'agent-pulse' }) : el('span', { class: 'agent-queue' }));
-    const stage = el('li', { class: `agent-stage${done ? ' is-done' : ''}${active ? ' is-active' : ''}` }, [
-      el('div', { class: 'agent-stage-marker' }, [marker]),
-      el('div', { class: 'agent-stage-body' }, [
-        el('div', { class: 'agent-stage-top' }, [
-          el('span', { class: 'agent-stage-label' }, [label]),
-          el('span', { class: 'agent-tool' }, [s.agentTools[key]]),
-        ]),
-        el('p', { class: 'agent-stage-desc' }, [description]),
-      ]),
-    ]);
-
-    const body = stage.querySelector('.agent-stage-body');
-    if (key === 'intake') {
-      body.append(el('div', { class: 'agent-output agent-context-output' }, [
-        el('span', {}, [identityLabel]),
-        el('span', {}, [corridorLabel]),
-      ]));
-    }
-    if (key === 'decompose' && state.subquestions.length) {
-      body.append(el('div', { class: 'agent-output' }, [
-        el('span', { class: 'agent-output-label' }, [s.subqFound(state.subquestions.length)]),
-        el('div', { class: 'agent-chip-row' }, state.subquestions.map((item) => el('span', { class: 'subq-chip' }, [item.question]))),
-      ]));
-    }
-    if (key === 'search' && state.sourceCount > 0) {
-      const sources = (state.sourceItems || []).slice(0, 3);
-      body.append(el('div', { class: 'agent-output' }, [
-        el('span', { class: 'agent-output-label' }, [s.sourcesFound(state.sourceCount)]),
-        sources.length ? el('div', { class: 'agent-retrieval-list' }, sources.map((item) => el('span', { class: 'agent-retrieval-item' }, [
-          el('span', { class: 'agent-retrieval-dot' }),
-          el('span', {}, [item.host || item.title || item.url]),
-        ]))) : null,
-      ].filter(Boolean)));
-    }
-    stageList.append(stage);
+    stepList.append(el('li', { class: `trace-step${done ? ' is-done' : ''}${active ? ' is-active' : ''}` }, [
+      done ? svgIcon('check') : el('span', { class: 'trace-dot' }),
+      el('span', {}, [label]),
+    ]));
   });
 
-  const wrap = el('div', { class: 'agent-run' }, [
-    el('div', { class: 'agent-run-head' }, [
-      el('div', { class: 'agent-orb', 'aria-hidden': 'true' }, [el('span')]),
-      el('div', { class: 'agent-run-copy' }, [
-        el('span', { class: 'agent-eyebrow' }, [s.agentEyebrow]),
-        el('strong', {}, [s.phases[state.phase] || s.working]),
-      ]),
-      el('span', { class: 'agent-live' }, [el('span', { class: 'agent-live-dot' }), 'LIVE']),
+  const panel = el('div', { class: 'trace-panel' }, [
+    el('div', { class: 'trace-status' }, [
+      el('span', { class: 'trace-spinner', 'aria-hidden': 'true' }),
+      el('span', {}, [s.phases[state.phase] || s.working]),
     ]),
-    stageList,
+    stepList,
   ]);
-  root.append(wrap);
+
+  if (state.subquestions.length) {
+    panel.append(el('div', { class: 'trace-detail' }, [
+      el('span', { class: 'trace-detail-label' }, [s.subqFound(state.subquestions.length)]),
+      el('div', { class: 'trace-chips' }, state.subquestions.map((item) => el('span', { class: 'trace-chip' }, [item.question]))),
+    ]));
+  }
+
+  if (state.sourceCount > 0) {
+    const hosts = [...new Set((state.sourceItems || []).map((item) => item.host || item.title).filter(Boolean))].slice(0, 6);
+    panel.append(el('div', { class: 'trace-detail' }, [
+      el('span', { class: 'trace-detail-label' }, [s.sourcesFound(state.sourceCount)]),
+      hosts.length ? el('div', { class: 'trace-chips' }, hosts.map((h) => el('span', { class: 'trace-chip' }, [h]))) : null,
+    ].filter(Boolean)));
+  }
+
+  root.append(panel);
 }
 
 function renderRoadmap(roadmap) {
@@ -856,30 +851,48 @@ function renderRoadmap(roadmap) {
   planId = roadmap.id || planId;
   checkedSteps = new Set();
   const s = t();
-  $('result-title').textContent = roadmap.title || s.result;
+  setView('result');
 
+  $('result-title').textContent = roadmap.title || s.result;
+  const rawMatter = (roadmap.matter || $('matter').value || '').trim();
+  const queryEl = $('result-query');
+  if (rawMatter && rawMatter !== roadmap.title) {
+    queryEl.textContent = rawMatter;
+    queryEl.hidden = false;
+  } else {
+    queryEl.hidden = true;
+  }
+
+  // Action buttons in query bar
   const actions = $('result-actions');
   clear(actions);
+  const saveResultBtn = el('button', {
+    type: 'button',
+    class: 'ghost-btn btn-sm',
+    onclick: () => {
+      saveLocal(saveResultBtn);
+    },
+  }, [svgIcon('bookmark'), el('span', {}, [s.save])]);
   const copyBtn = el('button', {
     type: 'button',
-    class: 'ghost btn-sm',
+    class: 'ghost-btn btn-sm',
     onclick: async () => {
       try {
         await navigator.clipboard.writeText(roadmapToMarkdown(roadmap));
         copyBtn.classList.add('is-done');
-        copyBtn.replaceChildren(svgIcon('check', 'btn-icon'), el('span', {}, [s.copiedBtn]));
+        copyBtn.replaceChildren(svgIcon('check'), el('span', {}, [s.copiedBtn]));
         setTimeout(() => {
           copyBtn.classList.remove('is-done');
-          copyBtn.replaceChildren(svgIcon('copy', 'btn-icon'), el('span', {}, [s.copyBtn]));
+          copyBtn.replaceChildren(svgIcon('copy'), el('span', {}, [s.copyBtn]));
         }, 1800);
       } catch {
-        // ignore clipboard unavailability
+        // ignore
       }
     },
-  }, [svgIcon('copy', 'btn-icon'), el('span', {}, [s.copyBtn])]);
+  }, [svgIcon('copy'), el('span', {}, [s.copyBtn])]);
   const shareBtn = el('button', {
     type: 'button',
-    class: 'ghost btn-sm',
+    class: 'ghost-btn btn-sm',
     onclick: async () => {
       const url = new URL(window.location.href);
       url.search = '';
@@ -890,69 +903,94 @@ function renderRoadmap(roadmap) {
       try {
         await navigator.clipboard.writeText(url.toString());
         shareBtn.classList.add('is-done');
-        shareBtn.replaceChildren(svgIcon('check', 'btn-icon'), el('span', {}, [s.sharedBtn]));
+        shareBtn.replaceChildren(svgIcon('check'), el('span', {}, [s.sharedBtn]));
         setTimeout(() => {
           shareBtn.classList.remove('is-done');
-          shareBtn.replaceChildren(svgIcon('share', 'btn-icon'), el('span', {}, [s.shareBtn]));
+          shareBtn.replaceChildren(svgIcon('share'), el('span', {}, [s.shareBtn]));
         }, 1800);
       } catch {
         // ignore
       }
     },
-  }, [svgIcon('share', 'btn-icon'), el('span', {}, [s.shareBtn])]);
+  }, [svgIcon('share'), el('span', {}, [s.shareBtn])]);
   const printBtn = el('button', {
     type: 'button',
-    class: 'ghost btn-sm',
+    class: 'ghost-btn btn-sm',
     onclick: () => window.print(),
-  }, [svgIcon('print', 'btn-icon'), el('span', {}, [s.printBtn])]);
-  actions.append(shareBtn, copyBtn, printBtn);
+  }, [svgIcon('print'), el('span', {}, [s.printBtn])]);
+  actions.append(saveResultBtn, shareBtn, copyBtn, printBtn);
   actions.hidden = false;
 
-  const root = resultBody();
+  const root = $('result-body');
   clear(root);
 
-  root.append(el('div', { class: 'agent-handoff' }, [
-    el('div', { class: 'agent-handoff-mark' }, [svgIcon('check', 'btn-icon')]),
-    el('div', {}, [
-      el('span', { class: 'agent-eyebrow' }, [s.agentDone]),
-      el('p', {}, [s.agentDoneDetail((roadmap.steps || []).length, (roadmap.sources || []).length)]),
-    ]),
-  ]));
+  const sources = roadmap.sources || [];
+  const sourceIndex = new Map();
+  sources.forEach((src, i) => sourceIndex.set(src.url, { index: i + 1, source: src }));
+  const officialCount = sources.filter((src) => src.kind === 'official').length;
+  const zhihuCount = sources.filter((src) => src.kind === 'zhihu').length;
+  const fresh = roadmap.freshness || {};
+  const totalSteps = (roadmap.steps || []).length;
+  const progressNode = totalSteps > 0
+    ? el('span', { class: 'progress-text', id: 'step-progress' }, [s.progressLabel(0, totalSteps)])
+    : null;
+
+  // Compact metadata strip
+  const metaPills = el('div', { class: 'doc-meta-pills' }, [
+    statusPill(fresh.status || 'unknown', s[fresh.status] || s.unknown, 'clock'),
+    officialCount > 0 ? statusPill('official', `${s.official} ${officialCount}`, 'shield') : null,
+    zhihuCount > 0 ? statusPill('zhihu', `${s.zhihu} ${zhihuCount}`) : null,
+    (roadmap.conflicts?.length || 0) > 0
+      ? statusPill('conflict', `${s.conflict} ${roadmap.conflicts.length}`, 'conflict')
+      : null,
+  ].filter(Boolean));
+  root.append(el('div', { class: 'doc-meta' }, [metaPills, progressNode].filter(Boolean)));
 
   if (roadmap.degradedMessage) {
-    root.append(el('div', { class: 'banner' }, [
+    root.append(el('div', { class: 'notice' }, [
       svgIcon('info'),
       el('span', {}, [roadmap.degradedMessage]),
     ]));
   }
 
-  const sourceIndex = new Map();
-  (roadmap.sources || []).forEach((src, i) => sourceIndex.set(src.url, { index: i + 1, source: src }));
-  const officialCount = (roadmap.sources || []).filter((src) => src.kind === 'official').length;
-  const zhihuCount = (roadmap.sources || []).filter((src) => src.kind === 'zhihu').length;
-  const fresh = roadmap.freshness || {};
-  const totalSteps = (roadmap.steps || []).length;
-  const progressNode = totalSteps > 0
-    ? el('span', { class: 'progress-pill', id: 'step-progress' }, [s.progressLabel(0, totalSteps)])
-    : null;
+  // Perplexity-style horizontal source shelf
+  if (sources.length) {
+    const shelf = el('section', { class: 'source-shelf', 'aria-label': s.sourcesShelf });
+    shelf.append(el('h2', { class: 'section-label' }, [s.sourcesShelf]));
+    const grid = el('div', { class: 'shelf-grid' });
+    const showCount = sources.length > 4 ? 3 : sources.length;
+    sources.slice(0, showCount).forEach((src, i) => {
+      const isZhihu = src.kind === 'zhihu';
+      grid.append(el('a', {
+        class: 'shelf-card',
+        href: src.url,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+      }, [
+        el('span', { class: 'shelf-card-title' }, [src.title || src.url]),
+        el('span', { class: 'shelf-card-foot' }, [
+          el('span', { class: 'shelf-host' }, [src.host || (isZhihu ? s.zhihu : s.official)]),
+          el('span', { class: `shelf-idx${isZhihu ? ' is-zhihu' : ''}` }, [`[${i + 1}]`]),
+        ]),
+      ]));
+    });
+    if (sources.length > 4) {
+      grid.append(el('button', {
+        type: 'button',
+        class: 'shelf-more',
+        onclick: () => {
+          const dir = $('sources-directory');
+          if (dir) dir.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        },
+      }, [
+        el('span', {}, [s.allSourcesBtn(sources.length)]),
+      ]));
+    }
+    shelf.append(grid);
+    root.append(shelf);
+  }
 
-  const telemetryBadges = el('div', { class: 'telemetry-badges' }, [
-    badge(fresh.status || 'unknown', s[fresh.status] || s.unknown, 'clock'),
-    officialCount > 0 ? badge('official', `${s.official} ${officialCount}`, 'shield') : null,
-    zhihuCount > 0 ? badge('zhihu', `${s.zhihu} ${zhihuCount}`) : null,
-    badge(
-      (roadmap.conflicts?.length || 0) > 0 ? 'conflict' : 'unknown',
-      `${s.conflict} ${roadmap.conflicts?.length || 0}`,
-      (roadmap.conflicts?.length || 0) > 0 ? 'conflict' : null,
-    ),
-  ].filter(Boolean));
-
-  root.append(el('div', { class: 'telemetry' }, [
-    telemetryBadges,
-    progressNode,
-  ].filter(Boolean)));
-
-  // Aggregated pre-departure materials checklist across all steps
+  // Collapsible pre-departure materials checklist
   const allMaterials = [];
   const seenMat = new Set();
   for (const step of roadmap.steps || []) {
@@ -967,15 +1005,15 @@ function renderRoadmap(roadmap) {
     const storageKey = `baypass.mat.${(roadmap.title || '').slice(0, 60)}`;
     let checkedMap = {};
     try { checkedMap = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch { checkedMap = {}; }
-    const board = el('div', { class: 'materials-board' });
-    const matCount = el('span', { class: 'progress-pill' }, []);
+    const panel = el('details', { class: 'materials-panel', open: '' });
+    const matCount = el('span', { class: 'progress-text' }, []);
     const updateMatCount = () => {
       const done = allMaterials.filter((m) => checkedMap[m.name]).length;
       matCount.textContent = `${done} / ${allMaterials.length}`;
     };
     updateMatCount();
-    board.append(el('div', { class: 'materials-board-head' }, [
-      el('span', { class: 'materials-board-title' }, [svgIcon('checklist'), el('span', {}, [s.materialsBoardTitle])]),
+    panel.append(el('summary', {}, [
+      el('span', { class: 'materials-summary-left' }, [svgIcon('checklist'), el('span', {}, [s.materialsBoardTitle])]),
       matCount,
     ]));
     const mList = el('ul', { class: 'materials-list' });
@@ -994,24 +1032,25 @@ function renderRoadmap(roadmap) {
       li.append(
         el('label', { class: 'materials-check-label' }, [cb, el('span', {}, [mat.name])]),
         hit ? el('a', {
-          class: 'cite-ref',
+          class: `cite-ref${hit.source.kind === 'zhihu' ? ' zhihu' : ''}`,
           href: `#source-${hit.index}`,
           onclick: (e) => { e.preventDefault(); pingSource(hit.index); },
-        }, [`[${hit.index}]`]) : null,
+        }, [`${hit.index}`]) : null,
       );
       mList.append(li);
     }
-    board.append(mList);
-    root.append(board);
+    panel.append(mList);
+    root.append(panel);
   }
 
+  // Step-by-step roadmap
   if (!totalSteps) {
-    root.append(el('p', { class: 'empty' }, [roadmap.degradedMessage || s.noSteps]));
+    root.append(el('p', { class: 'feed-empty' }, [roadmap.degradedMessage || s.noSteps]));
   } else {
-    const timeline = el('div', { class: 'timeline' });
-    roadmap.steps.forEach((step, idx) => {
-      const orderStr = String(step.order).padStart(2, '0');
-      const article = el('article', { class: 'step', style: `--i: ${Math.min(idx, 6)}` });
+    const list = el('div', { class: 'roadmap-list' });
+    roadmap.steps.forEach((step) => {
+      const orderStr = String(step.order);
+      const article = el('article', { class: 'step' });
       const toggleBtn = el('button', {
         type: 'button',
         class: 'step-toggle',
@@ -1023,7 +1062,7 @@ function renderRoadmap(roadmap) {
           else checkedSteps.delete(step.order);
           article.classList.toggle('is-checked', done);
           toggleBtn.setAttribute('aria-pressed', String(done));
-          toggleBtn.replaceChildren(done ? svgIcon('check', 'btn-icon') : document.createTextNode(orderStr));
+          toggleBtn.replaceChildren(done ? svgIcon('check') : document.createTextNode(orderStr));
           if (progressNode) progressNode.textContent = s.progressLabel(checkedSteps.size, totalSteps);
         },
       }, [orderStr]);
@@ -1055,7 +1094,7 @@ function renderRoadmap(roadmap) {
                 event.preventDefault();
                 pingSource(hit.index);
               },
-            }, [`[${hit.index}]`]));
+            }, [`${hit.index}`]));
           }
           ul.append(li);
         }
@@ -1086,19 +1125,19 @@ function renderRoadmap(roadmap) {
         body.append(facts);
       }
 
-      // Surface Zhihu community reality notes (author, upvotes, snippet, optional live answer expansion)
+      // Zhihu community notes
       const zhihuNotes = (step.basis || []).filter(
         (item) => item.kind === 'zhihu' && (item.author || (typeof item.voteUpCount === 'number' && item.voteUpCount > 0) || (item.snippet && item.snippet !== item.title)),
       );
       if (zhihuNotes.length) {
         const notesWrap = el('div', { class: 'zhihu-notes' });
         for (const item of zhihuNotes.slice(0, 2)) {
-          const metaNodes = [el('span', {}, [s.zhihuRealityTitle])];
-          if (item.author) metaNodes.push(el('span', { class: 'source-stat-pill' }, [item.author]));
+          const metaNodes = [el('span', { class: 'zhihu-note-tag' }, [s.zhihuRealityTitle])];
+          if (item.author) metaNodes.push(el('span', {}, [item.author]));
           if (typeof item.voteUpCount === 'number' && item.voteUpCount > 0) {
-            metaNodes.push(el('span', { class: 'source-stat-pill' }, [s.votes(item.voteUpCount)]));
+            metaNodes.push(el('span', {}, [s.votes(item.voteUpCount)]));
           }
-          if (item.freshness === 'stale') metaNodes.push(badge('stale', s.stale));
+          if (item.freshness === 'stale') metaNodes.push(statusPill('stale', s.stale));
 
           const noteCard = el('div', { class: 'zhihu-note' });
           const head = el('div', { class: 'zhihu-note-head' }, [el('div', { class: 'zhihu-note-meta' }, metaNodes)]);
@@ -1107,7 +1146,7 @@ function renderRoadmap(roadmap) {
           if (isQuestionUrl) {
             const loadBtn = el('button', {
               type: 'button',
-              class: 'text-btn',
+              class: 'text-link-btn',
               onclick: async () => {
                 loadBtn.disabled = true;
                 loadBtn.textContent = s.loadingAnswers;
@@ -1120,11 +1159,11 @@ function renderRoadmap(roadmap) {
                   const resp = await fetch(`/api/answers?questionUrl=${encodeURIComponent(item.url)}`);
                   const data = await resp.json();
                   clear(answersBox);
-                  const list = (data.items || []).slice(0, 3);
-                  if (!list.length) {
-                    answersBox.append(el('span', { class: 'rail-note' }, [data.degradedMessage || s.noAnswers]));
+                  const items = (data.items || []).slice(0, 3);
+                  if (!items.length) {
+                    answersBox.append(el('span', { class: 'feed-note' }, [data.degradedMessage || s.noAnswers]));
                   } else {
-                    for (const ans of list) {
+                    for (const ans of items) {
                       answersBox.append(el('a', {
                         class: 'zhihu-answer-row',
                         href: ans.url,
@@ -1134,7 +1173,7 @@ function renderRoadmap(roadmap) {
                     }
                   }
                 } catch {
-                  answersBox.append(el('span', { class: 'rail-note' }, [s.noAnswers]));
+                  answersBox.append(el('span', { class: 'feed-note' }, [s.noAnswers]));
                 } finally {
                   loadBtn.disabled = false;
                   loadBtn.textContent = s.loadAnswersBtn;
@@ -1150,55 +1189,55 @@ function renderRoadmap(roadmap) {
         body.append(notesWrap);
       }
 
-      const basis = el('div', { class: 'meta' });
+      const links = el('div', { class: 'step-links' });
       for (const item of step.basis || []) {
         const isZhihu = item.kind === 'zhihu';
-        basis.append(el('a', {
-          class: `chip${isZhihu ? ' is-zhihu' : ''}`,
+        links.append(el('a', {
+          class: `source-chip${isZhihu ? ' is-zhihu' : ''}`,
           href: item.url,
           target: '_blank',
           rel: 'noopener noreferrer',
         }, [
-          el('span', { class: 'chip-kind' }, [isZhihu ? s.zhihu : s.official]),
+          el('span', { class: 'source-chip-kind' }, [isZhihu ? s.zhihu : s.official]),
           el('span', {}, [item.host || item.title]),
-          svgIcon('arrowUpRight'),
+          svgIcon('arrowUpRight', ''),
         ]));
       }
-      body.append(basis);
+      body.append(links);
       article.append(rail, body);
-      timeline.append(article);
+      list.append(article);
     });
-    root.append(timeline);
+    root.append(list);
   }
 
+  // Conflicts
   if (roadmap.conflicts?.length) {
-    const conflictsWrap = el('div', { class: 'conflicts-block' });
+    const conflictsWrap = el('section', { class: 'conflicts-section' });
     for (const conflict of roadmap.conflicts) {
-      const box = el('div', { class: 'conflict' });
+      const box = el('div', { class: 'conflict-box' });
       box.append(el('div', { class: 'conflict-head' }, [
-        badge('conflict', s.conflict, 'conflict'),
+        statusPill('conflict', s.conflict, 'conflict'),
         el('h3', {}, [conflict.topic]),
       ]));
       if (conflict.note) box.append(el('p', { class: 'conflict-note' }, [conflict.note]));
       const grid = el('div', { class: 'conflict-grid' });
       (conflict.positions || []).forEach((position, idx) => {
         const hit = sourceIndex.get(position.sourceUrl);
-        const card = el('div', { class: 'conflict-card' }, [
+        grid.append(el('div', { class: 'conflict-card' }, [
           el('div', {}, [
             el('span', { class: 'conflict-side-label' }, [s.positionLabel(idx)]),
             el('p', {}, [position.text]),
           ]),
           position.sourceUrl ? el('a', {
-            class: 'chip',
+            class: 'source-chip',
             href: position.sourceUrl,
             target: '_blank',
             rel: 'noopener noreferrer',
           }, [
             el('span', {}, [hit?.source?.host || s.viewSource]),
-            svgIcon('arrowUpRight'),
+            svgIcon('arrowUpRight', ''),
           ]) : null,
-        ].filter(Boolean));
-        grid.append(card);
+        ].filter(Boolean)));
       });
       box.append(grid);
       conflictsWrap.append(box);
@@ -1206,32 +1245,34 @@ function renderRoadmap(roadmap) {
     root.append(conflictsWrap);
   }
 
+  // Stale warnings
   if (roadmap.staleWarnings?.length) {
-    const staleBox = el('div', { class: 'stale-alert' });
+    const staleBox = el('div', { class: 'stale-panel' });
     staleBox.append(el('h3', {}, [s.staleAlertTitle]));
     staleBox.append(el('p', {}, [s.staleAlertDesc]));
-    const chips = el('div', { class: 'meta' });
+    const chips = el('div', { class: 'step-links' });
     for (const warn of roadmap.staleWarnings) {
       chips.append(el('a', {
-        class: 'chip is-zhihu',
+        class: 'source-chip is-zhihu',
         href: warn.url,
         target: '_blank',
         rel: 'noopener noreferrer',
       }, [
-        el('span', { class: 'chip-kind' }, [s.stale]),
+        el('span', { class: 'source-chip-kind' }, [s.stale]),
         el('span', {}, [warn.title]),
-        svgIcon('arrowUpRight'),
+        svgIcon('arrowUpRight', ''),
       ]));
     }
     staleBox.append(chips);
     root.append(staleBox);
   }
 
+  // Dropped claims audit
   if (roadmap.droppedClaims?.length) {
     const details = el('details', { class: 'audit-drawer' });
     details.append(el('summary', {}, [
-      el('span', {}, [`${s.dropped} · ${roadmap.droppedClaims.length}`]),
-      el('span', { class: 'mono-meta' }, [s.droppedHint]),
+      el('span', {}, [`${s.dropped} (${roadmap.droppedClaims.length})`]),
+      el('span', { class: 'audit-hint' }, [s.droppedHint]),
     ]));
     const ul = el('ul', { class: 'audit-list' });
     for (const item of roadmap.droppedClaims.slice(0, 10)) {
@@ -1244,41 +1285,44 @@ function renderRoadmap(roadmap) {
     root.append(details);
   }
 
-  const sourcesSection = el('div', { class: 'sources-section' });
-  sourcesSection.append(el('h3', {}, [
+  // Verified sources directory
+  const sourcesDir = el('section', { class: 'sources-directory', id: 'sources-directory' });
+  sourcesDir.append(el('h2', { class: 'section-label' }, [
     el('span', {}, [s.sources]),
-    el('span', { class: 'rail-count' }, [String((roadmap.sources || []).length)]),
+    el('span', { class: 'tab-count' }, [String(sources.length)]),
   ]));
-  const list = el('div', { class: 'sources-grid' });
-  (roadmap.sources || []).forEach((source, i) => list.append(linkCard(source, i + 1)));
-  sourcesSection.append(list);
-  root.append(sourcesSection);
+  const grid = el('div', { class: 'sources-grid' });
+  sources.forEach((source, i) => grid.append(linkCard(source, i + 1)));
+  sourcesDir.append(grid);
+  root.append(sourcesDir);
 
+  // Disclaimer + discuss on Zhihu
   const discussUrl = `https://www.zhihu.com/search?type=content&q=${encodeURIComponent(roadmap.matter || roadmap.title || '大湾区')}`;
-  const loopBar = el('div', { class: 'loop-bar' }, [
+  root.append(el('div', { class: 'loop-row' }, [
     roadmap.disclaimer ? el('p', { class: 'disclaimer' }, [roadmap.disclaimer]) : el('span'),
     el('a', {
-      class: 'ghost btn-sm',
+      class: 'ghost-btn btn-sm',
       href: discussUrl,
       target: '_blank',
       rel: 'noopener noreferrer',
-    }, [el('span', {}, [s.discussOnZhihu]), svgIcon('arrowUpRight', 'btn-icon')]),
-  ]);
-  root.append(loopBar);
+    }, [el('span', {}, [s.discussOnZhihu]), svgIcon('arrowUpRight')]),
+  ]));
+
   $('ask-box').hidden = false;
   clear($('ask-out'));
-}
-
-function resultBody() {
-  return $('result-body');
+  renderResultZhihu();
 }
 
 function setError(text) {
   activePipeline = null;
-  const root = resultBody();
+  if (activeView === 'home') {
+    setHomeError(text);
+    return;
+  }
+  const root = $('result-body');
   clear(root);
   $('result-actions').hidden = true;
-  root.append(el('div', { class: 'banner error' }, [
+  root.append(el('div', { class: 'notice is-error' }, [
     svgIcon('conflict'),
     el('span', {}, [text]),
   ]));
@@ -1310,14 +1354,16 @@ async function readSse(response, onEvent) {
 async function submit() {
   const matter = $('matter').value.trim();
   if (!identity || !matter) {
-    setError(t().need);
+    setHomeError(t().need);
+    if (activeView !== 'home') setView('home');
     $('matter').focus();
     return;
   }
+  setHomeError('');
   $('go').disabled = true;
   $('go-label').textContent = t().goWorking;
   lastRoadmap = null;
-  const pipeline = { phase: 'decompose', subquestions: [], sourceCount: 0, sourceItems: [] };
+  const pipeline = { phase: 'decompose', matter, subquestions: [], sourceCount: 0, sourceItems: [] };
   const runStartedAt = performance.now();
   let pendingRoadmap = null;
   renderPipeline(pipeline);
@@ -1350,7 +1396,7 @@ async function submit() {
       if (event === 'error') setError(data.message || t().need);
     });
     if (pendingRoadmap) {
-      const remaining = 720 - (performance.now() - runStartedAt);
+      const remaining = 420 - (performance.now() - runStartedAt);
       if (remaining > 0) await new Promise((resolve) => setTimeout(resolve, remaining));
       renderRoadmap(pendingRoadmap);
     }
@@ -1379,15 +1425,11 @@ function loadSaved() {
   catch { return []; }
 }
 
-function renderSaved() {
-  const root = $('saved');
-  const countEl = $('saved-count');
-  clear(root);
+function buildSavedList(container) {
+  clear(container);
   const items = loadSaved();
-  countEl.hidden = items.length === 0;
-  countEl.textContent = String(items.length);
   if (!items.length) {
-    root.append(el('p', { class: 'empty' }, [t().emptySaved]));
+    container.append(el('p', { class: 'feed-empty' }, [t().emptySaved]));
     return;
   }
   for (const item of items) {
@@ -1399,6 +1441,8 @@ function renderSaved() {
         $('matter').value = item.matter;
         updateCharCount();
         renderChrome();
+        closeDrawer();
+        submit();
       },
     }, [
       el('span', { class: 'saved-id' }, [item.label]),
@@ -1414,13 +1458,27 @@ function renderSaved() {
         renderSaved();
       },
     }, [svgIcon('x')]);
-    root.append(el('div', { class: 'saved-row' }, [loadBtn, delBtn]));
+    container.append(el('div', { class: 'saved-row' }, [loadBtn, delBtn]));
   }
 }
 
-function saveLocal() {
-  const matter = $('matter').value.trim();
+function renderSaved() {
+  const items = loadSaved();
+  const count = items.length;
+  for (const id of ['saved-count', 'saved-nav-count']) {
+    const badgeEl = $(id);
+    if (!badgeEl) continue;
+    badgeEl.hidden = count === 0;
+    badgeEl.textContent = String(count);
+  }
+  buildSavedList($('saved'));
+  buildSavedList($('drawer-saved'));
+}
+
+function saveLocal(buttonEl = $('save')) {
+  const matter = (lastRoadmap?.matter || $('matter').value || '').trim();
   if (!matter) {
+    setHomeError(t().need);
     $('matter').focus();
     return;
   }
@@ -1429,14 +1487,16 @@ function saveLocal() {
   const items = [{ id: Date.now(), identity, label, matter, at: new Date().toISOString() }, ...prev].slice(0, 12);
   localStorage.setItem('baypass.saved', JSON.stringify(items));
   renderSaved();
-  const saveBtn = $('save');
-  saveBtn.classList.add('is-done');
-  $('save-label').textContent = t().savedBtn;
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
-    saveBtn.classList.remove('is-done');
-    $('save-label').textContent = t().save;
-  }, 1600);
+  if (buttonEl) {
+    buttonEl.classList.add('is-done');
+    const labelSpan = buttonEl.querySelector('span');
+    if (labelSpan) labelSpan.textContent = t().savedBtn;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      buttonEl.classList.remove('is-done');
+      if (labelSpan) labelSpan.textContent = t().save;
+    }, 1600);
+  }
 }
 
 let hotGen = 0;
@@ -1449,7 +1509,7 @@ async function loadHealth() {
     healthState = await response.json();
     renderModePill();
   } catch {
-    // optional telemetry
+    // optional
   }
 }
 
@@ -1460,7 +1520,7 @@ async function loadOAuth() {
     oauthState = await response.json();
     renderOAuthSlot();
   } catch {
-    // optional oauth
+    // optional
   }
 }
 
@@ -1468,60 +1528,85 @@ async function loadHot() {
   const gen = ++hotGen;
   const root = $('hot');
   clear(root);
-  root.append(el('p', { class: 'empty' }, [t().loadingHot]));
+  root.append(el('p', { class: 'feed-empty' }, [t().loadingHot]));
   try {
     const response = await fetch(`/api/hot-bay?locale=${encodeURIComponent(locale)}`);
     const payload = await response.json();
     if (gen !== hotGen) return;
     clear(root);
-    if (payload.degradedMessage) root.append(el('p', { class: 'rail-note' }, [payload.degradedMessage]));
-    if (payload.message && !payload.items) root.append(el('p', { class: 'banner' }, [payload.message]));
-    (payload.items || []).forEach((item, idx) => {
-      root.append(el('a', {
-        class: 'hot-item',
-        href: item.url,
-        target: '_blank',
-        rel: 'noopener noreferrer',
-      }, [
-        el('span', { class: 'hot-rank' }, [String(idx + 1).padStart(2, '0')]),
-        el('span', {}, [
-          el('span', { class: 'hot-title' }, [item.title]),
-          el('small', {}, [item.host || 'zhihu.com']),
+    if (payload.degradedMessage) root.append(el('p', { class: 'feed-note' }, [payload.degradedMessage]));
+    const s = t();
+    (payload.items || []).forEach((item) => {
+      const row = el('div', { class: 'feed-row' }, [
+        el('a', {
+          class: 'feed-row-main',
+          href: item.url,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+        }, [
+          el('span', { class: 'feed-row-title' }, [item.title]),
         ]),
-        svgIcon('arrowUpRight', 'source-arrow'),
-      ]));
+        el('div', { class: 'feed-row-meta' }, [
+          el('span', { class: 'feed-row-host' }, [item.host || 'zhihu.com']),
+          el('button', {
+            type: 'button',
+            class: 'feed-row-action',
+            onclick: () => {
+              $('matter').value = item.title;
+              updateCharCount();
+              submit();
+            },
+          }, [s.hotTry]),
+        ]),
+      ]);
+      root.append(row);
     });
   } catch {
     if (gen !== hotGen) return;
     clear(root);
-    root.append(el('p', { class: 'empty' }, [t().loadingHot]));
+    root.append(el('p', { class: 'feed-empty' }, [t().loadingHot]));
   }
+}
+
+function renderQuestionList(container, items, note) {
+  clear(container);
+  if (note) container.append(el('p', { class: 'feed-note' }, [note]));
+  for (const item of items) {
+    container.append(el('a', {
+      class: 'feed-row',
+      href: item.url,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+    }, [
+      el('span', { class: 'feed-row-title' }, [item.title]),
+      el('span', { class: 'feed-row-meta' }, [svgIcon('arrowUpRight')]),
+    ]));
+  }
+}
+
+function renderResultZhihu() {
+  const section = $('result-zhihu');
+  if (!lastRoadmap || !lastQuestionItems.length) {
+    section.hidden = true;
+    return;
+  }
+  section.hidden = false;
+  renderQuestionList($('jump-result'), lastQuestionItems.slice(0, 4), lastQuestionNote);
 }
 
 async function loadQuestions(query) {
   const gen = ++questionGen;
   const root = $('jump');
   clear(root);
-  root.append(el('p', { class: 'empty' }, [t().loadingJump]));
+  root.append(el('p', { class: 'feed-empty' }, [t().loadingJump]));
   try {
     const response = await fetch(`/api/questions?locale=${encodeURIComponent(locale)}&q=${encodeURIComponent(query || $('matter').value || '大湾区')}`);
     const payload = await response.json();
     if (gen !== questionGen) return;
-    clear(root);
-    if (payload.degradedMessage) root.append(el('p', { class: 'rail-note' }, [payload.degradedMessage]));
-    for (const item of payload.items || []) {
-      root.append(el('a', {
-        class: 'source',
-        href: item.url,
-        target: '_blank',
-        rel: 'noopener noreferrer',
-      }, [
-        el('div', { class: 'source-top' }, [
-          el('strong', {}, [item.title]),
-          svgIcon('arrowUpRight', 'source-arrow'),
-        ]),
-      ]));
-    }
+    lastQuestionItems = payload.items || [];
+    lastQuestionNote = payload.degradedMessage || '';
+    renderQuestionList(root, lastQuestionItems, lastQuestionNote);
+    renderResultZhihu();
   } catch {
     if (gen !== questionGen) return;
     clear(root);
@@ -1538,7 +1623,12 @@ async function ask(deep) {
   }
   $('ask-go').disabled = true;
   $('ask-deep').disabled = true;
-  out.append(el('p', { class: 'status', style: 'margin-top:14px;margin-bottom:0' }, [deep ? t().askingDeep : t().asking]));
+  out.append(el('div', { class: 'trace-panel' }, [
+    el('div', { class: 'trace-status', style: 'margin-bottom:0' }, [
+      el('span', { class: 'trace-spinner', 'aria-hidden': 'true' }),
+      el('span', {}, [deep ? t().askingDeep : t().asking]),
+    ]),
+  ]));
   try {
     const compactRoadmap = lastRoadmap
       ? {
@@ -1556,7 +1646,7 @@ async function ask(deep) {
     const payload = await response.json();
     clear(out);
     if (!response.ok) {
-      out.append(el('div', { class: 'banner error', style: 'margin-top:14px;margin-bottom:0' }, [
+      out.append(el('div', { class: 'notice is-error', style: 'margin-top:14px;margin-bottom:0' }, [
         svgIcon('conflict'),
         el('span', {}, [payload.message || t().need]),
       ]));
@@ -1564,7 +1654,7 @@ async function ask(deep) {
     }
     const box = el('div', { class: 'ask-answer' });
     if (payload.degradedMessage) {
-      box.append(el('div', { class: 'banner' }, [svgIcon('info'), el('span', {}, [payload.degradedMessage])]));
+      box.append(el('div', { class: 'notice' }, [svgIcon('info'), el('span', {}, [payload.degradedMessage])]));
     }
     if (payload.answer) box.append(el('p', { class: 'ask-answer-text' }, [payload.answer]));
     if (payload.citations?.length) {
@@ -1577,13 +1667,13 @@ async function ask(deep) {
           try { label = new URL(url).hostname; } catch { /* keep url */ }
         }
         cites.append(el('a', {
-          class: `chip${hit?.kind === 'zhihu' ? ' is-zhihu' : ''}`,
+          class: `source-chip${hit?.kind === 'zhihu' ? ' is-zhihu' : ''}`,
           href: url,
           target: '_blank',
           rel: 'noopener noreferrer',
         }, [
           el('span', {}, [label]),
-          svgIcon('arrowUpRight'),
+          svgIcon('arrowUpRight', ''),
         ]));
       }
       box.append(cites);
@@ -1591,7 +1681,7 @@ async function ask(deep) {
     out.append(box);
   } catch {
     clear(out);
-    out.append(el('div', { class: 'banner error', style: 'margin-top:14px;margin-bottom:0' }, [
+    out.append(el('div', { class: 'notice is-error', style: 'margin-top:14px;margin-bottom:0' }, [
       svgIcon('conflict'),
       el('span', {}, [t().need]),
     ]));
@@ -1601,22 +1691,82 @@ async function ask(deep) {
   }
 }
 
+// Event bindings
 $('go').addEventListener('click', submit);
-$('save').addEventListener('click', saveLocal);
+$('save').addEventListener('click', () => saveLocal($('save')));
 $('clear-matter').addEventListener('click', () => {
   $('matter').value = '';
   updateCharCount();
   $('matter').focus();
 });
 $('matter').addEventListener('input', updateCharCount);
+$('matter').addEventListener('keydown', (event) => {
+  if (event.isComposing || event.keyCode === 229) return;
+  if (event.key === 'Enter' && (!event.shiftKey || event.metaKey || event.ctrlKey)) {
+    event.preventDefault();
+    submit();
+  }
+});
+
+$('identity-trigger').addEventListener('click', (e) => {
+  e.stopPropagation();
+  togglePicker('identity');
+});
+$('corridor-trigger').addEventListener('click', (e) => {
+  e.stopPropagation();
+  togglePicker('corridor');
+});
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.picker')) closePickers();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closePickers();
+    closeDrawer();
+  }
+});
+
+$('brand-home').addEventListener('click', () => {
+  setView('home');
+  $('matter').focus();
+});
+$('new-matter').addEventListener('click', () => {
+  $('matter').value = '';
+  lastRoadmap = null;
+  updateCharCount();
+  setView('home');
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('matter');
+    window.history.replaceState({}, '', url.toString());
+  } catch {
+    // ignore
+  }
+  $('matter').focus();
+});
+$('back-home').addEventListener('click', () => {
+  setView('home');
+  $('matter').focus();
+});
+
+$('saved-drawer-trigger').addEventListener('click', openDrawer);
+$('drawer-close').addEventListener('click', closeDrawer);
+$('drawer-backdrop').addEventListener('click', closeDrawer);
+
+for (const tabName of ['hot', 'saved', 'jump']) {
+  $(`tab-${tabName}`).addEventListener('click', () => setActiveTab(tabName));
+}
+
 $('ask-go').addEventListener('click', () => ask(false));
 $('ask-deep').addEventListener('click', () => ask(true));
 $('ask-input').addEventListener('keydown', (event) => {
+  if (event.isComposing || event.keyCode === 229) return;
   if (event.key === 'Enter') ask(false);
 });
-$('matter').addEventListener('keydown', (event) => {
-  if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') submit();
-});
+
+window.addEventListener('scroll', () => {
+  document.body.classList.toggle('is-scrolled', window.scrollY > 8);
+}, { passive: true });
 
 renderChrome();
 updateCharCount();
