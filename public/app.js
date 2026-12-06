@@ -28,6 +28,18 @@ const STR = {
     examplesLabel: '常见示例（点击填入）',
     go: '生成路线',
     goWorking: '正在核验…',
+    agentTitle: 'Agent 正在构建你的路线',
+    agentEyebrow: 'AGENT RUN · 溯源工作流',
+    agentDone: '路线已完成',
+    agentDoneDetail: (steps, sources) => `已完成 ${steps} 个办理步骤，核验 ${sources} 条来源。`,
+    agentTools: { intake: 'context', decompose: 'reasoning', search: 'retrieval', synthesize: 'drafting', validate: 'citation check' },
+    agentStages: {
+      intake: ['读取上下文', '先确认身份、路径和事项边界'],
+      decompose: ['拆解问题', '把一件事拆成可逐条核对的小问题'],
+      search: ['检索来源', '在官网白名单与知乎之间建立证据链'],
+      synthesize: ['组织回答', '把来源压缩成可以照着走的步骤'],
+      validate: ['核验引用', '丢掉没有出处的句子，标出仍需对照的口径'],
+    },
     save: '保存到本机',
     savedBtn: '已保存',
     resultKicker: 'STEP 02 · 溯源路线',
@@ -156,6 +168,18 @@ const STR = {
     examplesLabel: '常見示例（點擊填入）',
     go: '生成路線',
     goWorking: '正在核驗…',
+    agentTitle: 'Agent 正在建立你的路線',
+    agentEyebrow: 'AGENT RUN · 溯源工作流',
+    agentDone: '路線已完成',
+    agentDoneDetail: (steps, sources) => `已完成 ${steps} 個辦理步驟，核驗 ${sources} 條來源。`,
+    agentTools: { intake: 'context', decompose: 'reasoning', search: 'retrieval', synthesize: 'drafting', validate: 'citation check' },
+    agentStages: {
+      intake: ['讀取上下文', '先確認身份、路徑和事項邊界'],
+      decompose: ['拆解問題', '把一件事拆成可逐條核對的小問題'],
+      search: ['檢索來源', '在官網白名單與知乎之間建立證據鏈'],
+      synthesize: ['組織回答', '把來源壓縮成可以照著走的步驟'],
+      validate: ['核驗引用', '丟掉沒有出處的句子，標出仍需對照的口徑'],
+    },
     save: '儲存到本機',
     savedBtn: '已儲存',
     resultKicker: 'STEP 02 · 溯源路線',
@@ -284,6 +308,18 @@ const STR = {
     examplesLabel: 'Common scenarios',
     go: 'Build the roadmap',
     goWorking: 'Verifying…',
+    agentTitle: 'Agent is building your roadmap',
+    agentEyebrow: 'AGENT RUN · SOURCED WORKFLOW',
+    agentDone: 'Roadmap complete',
+    agentDoneDetail: (steps, sources) => `${steps} steps assembled from ${sources} verified sources.`,
+    agentTools: { intake: 'context', decompose: 'reasoning', search: 'retrieval', synthesize: 'drafting', validate: 'citation check' },
+    agentStages: {
+      intake: ['Read context', 'Confirm identity, corridor, and the matter boundary'],
+      decompose: ['Decompose', 'Turn one errand into checkable questions'],
+      search: ['Retrieve sources', 'Build an evidence chain across official desks and Zhihu'],
+      synthesize: ['Draft answer', 'Compress sources into steps you can follow'],
+      validate: ['Verify citations', 'Drop unsourced claims and flag desk conflicts'],
+    },
     save: 'Save on this device',
     savedBtn: 'Saved',
     resultKicker: 'STEP 02 · SOURCED ROADMAP',
@@ -429,6 +465,7 @@ let healthState = null;
 let oauthState = null;
 let checkedSteps = new Set();
 let saveTimer = null;
+let activePipeline = null;
 
 function t() { return STR[locale]; }
 
@@ -513,6 +550,7 @@ function renderIdle() {
   const root = resultBody();
   clear(root);
   $('result-actions').hidden = true;
+  $('ask-box').hidden = true;
   const flow = el('ol', { class: 'idle-flow', id: 'idle-flow' });
   for (const [num, title, desc] of s.idleFlow) {
     flow.append(el('li', { class: 'idle-step' }, [
@@ -585,7 +623,8 @@ function renderChrome() {
     pillars.append(el('div', { class: 'pillar' }, [el('dt', {}, [k]), el('dd', {}, [v])]));
   }
 
-  if (!lastRoadmap && $('idle-stage')) renderIdle();
+  if (!lastRoadmap && activePipeline) renderPipeline(activePipeline);
+  else if (!lastRoadmap && $('idle-stage')) renderIdle();
   renderModePill();
   renderOAuthSlot();
 
@@ -744,43 +783,75 @@ function renderPipeline(state) {
   const root = resultBody();
   clear(root);
   $('result-actions').hidden = true;
+  $('ask-box').hidden = true;
+  activePipeline = state;
+  $('result-title').textContent = s.agentTitle;
 
-  const order = ['decompose', 'search', 'synthesize', 'validate'];
-  const activeIdx = Math.max(0, order.indexOf(state.phase));
-  const list = el('ol', { class: 'pipeline-steps' });
+  const stageOrder = ['intake', 'decompose', 'search', 'synthesize', 'validate'];
+  const phaseIndex = { decompose: 1, search: 2, synthesize: 3, validate: 4 };
+  const activeIdx = phaseIndex[state.phase] || 1;
+  const identityLabel = s.identities.find(([id]) => id === identity)?.[1] || identity;
+  const corridorLabel = s.corridors.find(([id]) => id === corridor)?.[1] || corridor;
+  const stageList = el('ol', { class: 'agent-thread' });
 
-  s.phaseLabels.forEach(([key, label], idx) => {
+  stageOrder.forEach((key, idx) => {
     const done = idx < activeIdx;
     const active = idx === activeIdx;
-    const cls = `pipeline-step${done ? ' is-done' : ''}${active ? ' is-active' : ''}`;
-    const rightMark = done
-      ? svgIcon('check', 'btn-icon')
-      : (active ? el('span', { class: 'pulse-dot', 'aria-hidden': 'true' }) : null);
-    list.append(el('li', { class: cls }, [
-      el('div', { class: 'pipeline-idx' }, [el('span', {}, [`0${idx + 1}`]), rightMark].filter(Boolean)),
-      el('strong', {}, [label]),
-    ]));
+    const [label, description] = s.agentStages[key];
+    const marker = done ? svgIcon('check', 'agent-marker-icon') : (active ? el('span', { class: 'agent-pulse' }) : el('span', { class: 'agent-queue' }));
+    const stage = el('li', { class: `agent-stage${done ? ' is-done' : ''}${active ? ' is-active' : ''}` }, [
+      el('div', { class: 'agent-stage-marker' }, [marker]),
+      el('div', { class: 'agent-stage-body' }, [
+        el('div', { class: 'agent-stage-top' }, [
+          el('span', { class: 'agent-stage-label' }, [label]),
+          el('span', { class: 'agent-tool' }, [s.agentTools[key]]),
+        ]),
+        el('p', { class: 'agent-stage-desc' }, [description]),
+      ]),
+    ]);
+
+    const body = stage.querySelector('.agent-stage-body');
+    if (key === 'intake') {
+      body.append(el('div', { class: 'agent-output agent-context-output' }, [
+        el('span', {}, [identityLabel]),
+        el('span', {}, [corridorLabel]),
+      ]));
+    }
+    if (key === 'decompose' && state.subquestions.length) {
+      body.append(el('div', { class: 'agent-output' }, [
+        el('span', { class: 'agent-output-label' }, [s.subqFound(state.subquestions.length)]),
+        el('div', { class: 'agent-chip-row' }, state.subquestions.map((item) => el('span', { class: 'subq-chip' }, [item.question]))),
+      ]));
+    }
+    if (key === 'search' && state.sourceCount > 0) {
+      const sources = (state.sourceItems || []).slice(0, 3);
+      body.append(el('div', { class: 'agent-output' }, [
+        el('span', { class: 'agent-output-label' }, [s.sourcesFound(state.sourceCount)]),
+        sources.length ? el('div', { class: 'agent-retrieval-list' }, sources.map((item) => el('span', { class: 'agent-retrieval-item' }, [
+          el('span', { class: 'agent-retrieval-dot' }),
+          el('span', {}, [item.host || item.title || item.url]),
+        ]))) : null,
+      ].filter(Boolean)));
+    }
+    stageList.append(stage);
   });
 
-  const wrap = el('div', { class: 'pipeline' }, [
-    list,
-    el('p', { class: 'pipeline-live-caption' }, [s.phases[state.phase] || s.working]),
+  const wrap = el('div', { class: 'agent-run' }, [
+    el('div', { class: 'agent-run-head' }, [
+      el('div', { class: 'agent-orb', 'aria-hidden': 'true' }, [el('span')]),
+      el('div', { class: 'agent-run-copy' }, [
+        el('span', { class: 'agent-eyebrow' }, [s.agentEyebrow]),
+        el('strong', {}, [s.phases[state.phase] || s.working]),
+      ]),
+      el('span', { class: 'agent-live' }, [el('span', { class: 'agent-live-dot' }), 'LIVE']),
+    ]),
+    stageList,
   ]);
-
-  if (state.subquestions.length) {
-    const chips = el('div', { class: 'pipeline-subqs' });
-    for (const item of state.subquestions) {
-      chips.append(el('span', { class: 'subq-chip' }, [item.question]));
-    }
-    wrap.append(chips);
-  }
-  if (state.sourceCount > 0) {
-    wrap.append(el('p', { class: 'rail-note' }, [s.sourcesFound(state.sourceCount)]));
-  }
   root.append(wrap);
 }
 
 function renderRoadmap(roadmap) {
+  activePipeline = null;
   lastRoadmap = roadmap;
   planId = roadmap.id || planId;
   checkedSteps = new Set();
@@ -839,6 +910,14 @@ function renderRoadmap(roadmap) {
 
   const root = resultBody();
   clear(root);
+
+  root.append(el('div', { class: 'agent-handoff' }, [
+    el('div', { class: 'agent-handoff-mark' }, [svgIcon('check', 'btn-icon')]),
+    el('div', {}, [
+      el('span', { class: 'agent-eyebrow' }, [s.agentDone]),
+      el('p', {}, [s.agentDoneDetail((roadmap.steps || []).length, (roadmap.sources || []).length)]),
+    ]),
+  ]));
 
   if (roadmap.degradedMessage) {
     root.append(el('div', { class: 'banner' }, [
@@ -1195,6 +1274,7 @@ function resultBody() {
 }
 
 function setError(text) {
+  activePipeline = null;
   const root = resultBody();
   clear(root);
   $('result-actions').hidden = true;
@@ -1236,7 +1316,10 @@ async function submit() {
   }
   $('go').disabled = true;
   $('go-label').textContent = t().goWorking;
-  const pipeline = { phase: 'decompose', subquestions: [], sourceCount: 0 };
+  lastRoadmap = null;
+  const pipeline = { phase: 'decompose', subquestions: [], sourceCount: 0, sourceItems: [] };
+  const runStartedAt = performance.now();
+  let pendingRoadmap = null;
   renderPipeline(pipeline);
   try {
     const response = await fetch('/api/plan', {
@@ -1260,11 +1343,17 @@ async function submit() {
       }
       if (event === 'sources' && typeof data?.count === 'number') {
         pipeline.sourceCount = data.count;
+        pipeline.sourceItems = Array.isArray(data.items) ? data.items : [];
         renderPipeline(pipeline);
       }
-      if (event === 'roadmap') renderRoadmap(data);
+      if (event === 'roadmap') pendingRoadmap = data;
       if (event === 'error') setError(data.message || t().need);
     });
+    if (pendingRoadmap) {
+      const remaining = 720 - (performance.now() - runStartedAt);
+      if (remaining > 0) await new Promise((resolve) => setTimeout(resolve, remaining));
+      renderRoadmap(pendingRoadmap);
+    }
     loadQuestions(matter);
     try {
       const url = new URL(window.location.href);
