@@ -453,6 +453,69 @@ test('OAuth start, state check, lossless uid profile, session cookie and logout'
   }
 });
 
+test('Zhihu callback accepts code or authorization_code and rejects neither', async () => {
+  const exchanged = [];
+  const oauthFetch = async (url, init) => {
+    if (String(url).includes('/access_token')) {
+      exchanged.push(new URLSearchParams(init?.body).get('code'));
+      return new Response(JSON.stringify({
+        access_token: 'placeholder-access-token',
+        token_type: 'Bearer',
+        expires_in: 3600,
+      }), { status: 200 });
+    }
+    if (String(url).includes('/user')) {
+      return new Response('{"uid":"100000000000000001","fullname":"placeholder-user"}', { status: 200 });
+    }
+    return new Response('not found', { status: 404 });
+  };
+  const server = createApp({
+    env: {
+      ZHIHU_APP_ID: 'app-test-1',
+      ZHIHU_APP_KEY: 'super-secret-app-key-123456',
+      ZHIHU_OAUTH_REDIRECT_URI: 'http://127.0.0.1:9000/oauth/zhihu/callback',
+    },
+    oauthFetch,
+  });
+  const port = await listen(server);
+  try {
+    const startRes = await fetch(`http://127.0.0.1:${port}/oauth/zhihu/start`, { redirect: 'manual' });
+    assert.equal(startRes.status, 302);
+    const state = new URL(startRes.headers.get('location')).searchParams.get('state');
+    const stateCookie = startRes.headers.get('set-cookie').split(';')[0];
+    const callback = (query) => fetch(`http://127.0.0.1:${port}/oauth/zhihu/callback?${query}`, {
+      headers: { cookie: stateCookie },
+      redirect: 'manual',
+    });
+
+    const missing = await callback(`state=${encodeURIComponent(state)}`);
+    assert.equal(missing.status, 400);
+    assert.deepEqual(await missing.json(), { error: 'missing_code', message: '授权回调里没有 code。' });
+    assert.deepEqual(exchanged, []);
+
+    const viaCode = await callback(`code=placeholder-code&state=${encodeURIComponent(state)}`);
+    assert.equal(viaCode.status, 302);
+    assert.equal(viaCode.headers.get('location'), '/?oauth=ok');
+
+    const viaAuthorizationCode = await callback(
+      `authorization_code=placeholder-authorization-code&state=${encodeURIComponent(state)}`,
+    );
+    assert.equal(viaAuthorizationCode.status, 302);
+    assert.equal(viaAuthorizationCode.headers.get('location'), '/?oauth=ok');
+    assert.deepEqual(exchanged, ['placeholder-code', 'placeholder-authorization-code']);
+
+    const badState = await callback('authorization_code=placeholder-authorization-code&state=wrong');
+    assert.equal(badState.status, 400);
+    assert.deepEqual(await badState.json(), {
+      error: 'invalid_state',
+      message: 'OAuth state 校验未通过，请回到首页重新点击知乎登录。',
+    });
+    assert.deepEqual(exchanged, ['placeholder-code', 'placeholder-authorization-code']);
+  } finally {
+    await close(server);
+  }
+});
+
 test('/api/ask works statelessly when client sends compact roadmap fallback', async () => {
   const server = createApp({ env: {} });
   const port = await listen(server);
