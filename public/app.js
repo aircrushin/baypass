@@ -7,6 +7,7 @@ const STR = {
     subtitle: '每条结论绑定粤港澳官网或知乎原文，标注 18 个月时效与两地口径差异。',
     newMatter: '新事务',
     savedNav: '清单',
+    guideNav: '使用指南',
     backLabel: '修改事务',
     identityPrefix: '身份',
     corridors: [
@@ -41,6 +42,7 @@ const STR = {
     jump: '回到知乎',
     foot: '双城通 BayPass · 指引仅供参考，办理前请以受理机关最新口径为准。',
     footNav: '页脚链接',
+    footGuide: '产品介绍',
     footZhihu: '知乎',
     footDebug: '接口调试',
     emptySaved: '还没有保存记录。清单仅保存在当前浏览器中。',
@@ -112,6 +114,90 @@ const STR = {
       ['sz-worker', 'hk-gd', '深港社保入口', '香港人在深圳上班，想了解社保该看哪个政务入口。'],
       ['mo-resident', 'hk-mo', '澳门牌三地管辖', '澳门牌想搞清楚和香港运输署、广东办事网各管什么。'],
     ],
+    onboard: {
+      badge: '新手引导',
+      title: '第一次用双城通？30 秒看懂怎么查',
+      dismiss: '不再显示',
+      desc: '专为粤港澳大湾区跨境办事打造：输入你要办的事，系统会对照三地官网与知乎实操，整理出每一步都有链接出处的办事路线图。',
+      steps: [
+        ['01', '选身份与路径', '在输入框下方选好身份与往返方向，自动锁定对应官方入口。'],
+        ['02', '写下具体事务', '像问朋友一样描述问题，或直接点上方示例词试查。'],
+        ['03', '按图核对追问', '拿到可勾选的步骤与材料清单，点编号直达原文或继续追问。'],
+      ],
+      tryDemo: '试跑示例（回乡证续签）',
+      openGuide: '查看完整产品介绍与适用场景',
+    },
+    guide: {
+      backToHome: '返回查路线',
+      topbarLabel: '产品介绍与使用指南',
+      eyebrow: '粤港澳大湾区跨境办事 · 可核验路线图',
+      heroTitle: '不知道去哪办、怕攻略过时？把一件湾区的事，拆成有出处的步骤',
+      heroLead: '双城通 BayPass 面向往返香港、澳门与广东的居民、通勤在职人士、在读学生、跨境家庭及企业经办人。你不用再翻几十个零散网页或真假难辨的旧帖——写下具体事务，系统会检索官方白名单与知乎实操，生成可勾选、可溯源的办事路线图。',
+      startBtn: '立即开始查路线',
+      demoBtn: '一键体验示例路线',
+      coverageLabel: '覆盖来源：',
+      coverageTags: [
+        ['hk', '香港 HK · gov.hk / immd.gov.hk'],
+        ['gd', '广东 GD · gdzwfw.gov.cn / sz.gov.cn'],
+        ['mo', '澳门 MO · gov.mo / dsat.gov.mo'],
+        ['cn', '国家部委 · nia.gov.cn'],
+      ],
+      howTitle: '三步上手：怎么用双城通？',
+      howSub: '不需要懂专业术语，按实际情况填写，几秒内就能拿到结构化路线。',
+      howSteps: [
+        ['01', '选好你的身份与跨境方向', '在首页输入框左下角选择身份（香港居民、深圳在职、澳门居民等）与路径（如香港 → 广东/深圳），系统会优先检索对应司法辖区的官方政务站。'],
+        ['02', '写清一件具体要办的事', '例如「人在香港，想给回乡证续签」或「港人在深圳上班如何查社保」。没头绪时，直接点输入框下方的快捷示例或「湾区热问」即可试跑。'],
+        ['03', '勾选进度、核对原文与追问', '结果页提供行前材料核对表与分步清单，点击句子后的 [1] 编号直达来源原文；有遗漏可在底部继续追问，默认仅基于已核验来源回答。'],
+      ],
+      anatomyTitle: '路线图长什么样？为什么比普通搜索更省心',
+      anatomySub: '所有结论都经过出处校验与时效标注，不替你猜政策，也不编造费用和办理时长。',
+      anatomy: {
+        caption: '结果页结构示意（静态预览）',
+        title: '港澳居民来往内地通行证（回乡证）续签',
+        pills: [
+          ['fresh', '18 个月内', 'clock'],
+          ['official', '官网 3', 'shield'],
+          ['zhihu', '知乎 1', null],
+          ['conflict', '口径对照 1', 'conflict'],
+        ],
+        stepNum: '1',
+        stepTitle: '确认受理窗口并在线预约',
+        stepJurisdiction: ['hk', '香港 HK'],
+        claimText: '换领或续签通行证需先通过指定受理机构预约时段，并核对最新相片与原证件要求。',
+        citeNum: '1',
+        materialsKey: '材料',
+        materialsVal: '现持回乡证、香港居民身份证、预约确认回执',
+        conflictCallout: '口径对照：不同窗口规定有差异时，并排列出双方原文',
+        auditCallout: '已拦截无出处句子 (2) · 未检索到依据的结论自动丢弃',
+      },
+      pillars: [
+        ['shield', '句句有出处，无依据自动拦截', '服务端会逐条检查模型整理的结论是否匹配本次检索到的 URL；没有来源支撑的句子会被自动过滤，并记录在校验日志里，不凭空编造费用和时限。'],
+        ['clock', '18 个月时效标尺，防踩旧帖坑', '自动识别页面发布时间，标注「18 个月内」「早于 18 个月」或「页面未给日期」。一旦知乎经验帖早于 18 个月，会自动提醒优先以官网为准。'],
+        ['conflict', '两地口径不同？并排给你核对', '跨境办事常涉及两地不同部门分工。遇到不同窗口口径差异时，系统不会强行合并或拍板，而是并排呈现双方原文链接由你核实。'],
+        ['chat', '基于来源追问 + 知乎直答', '对路线中的某一步还有疑问，可以直接在结果页底部追问：默认只从当前已核验来源中作答；需要补充背景时也可点「直答一次」并明确标注模型文本。'],
+      ],
+      scenariosTitle: '常见跨境场景，点一下直接试跑',
+      scenariosSub: '不知道怎么提问？挑一个贴近你情况的场景，点击立即查看完整路线图。',
+      scenarioAction: '点击生成路线',
+      scenarios: [
+        ['证件签注', 'hk-resident', 'hk-gd', '回乡证续签与换领', '人在香港，想给港澳居民来往内地通行证续签。'],
+        ['就业社保', 'sz-worker', 'hk-gd', '港人在深圳上班查社保', '香港人在深圳上班，想了解社保该看哪个政务入口。'],
+        ['跨境用车', 'mo-resident', 'hk-mo', '澳门牌与三地交通分工', '澳门牌想搞清楚和香港运输署、广东办事网各管什么。'],
+        ['在读求学', 'gd-student', 'gd-hk', '广东在读与跨境升学核对', '在广东读书的学生，想了解去香港交流或升学需要核对哪些出入境与教育政务入口。'],
+        ['跨境家庭', 'cross-border-family', 'hk-gd', '深港婚姻登记与家事入口', '跨境家庭想确认在香港和深圳办理婚姻登记或证明认证分别要看哪个官方页面。'],
+        ['企业经办', 'company-admin', 'mo-gd', '横琴与广东跨境政务入口', '澳门企业经办想在横琴办理登记与税务，应该先核对哪些广东及澳门官方入口。'],
+      ],
+      faqTitle: '新手常见疑问',
+      faqSub: '关于数据来源、运行模式与隐私的透明说明。',
+      faqs: [
+        ['双城通是官方受理机关吗？', '不是。双城通以第一人称帮你检索并整理粤港澳公开政务页面与知乎实操讨论，本身不代表任何受理机关。所有指引仅供参考，正式办理前请务必点击出处链接，以受理窗口最新公告为准。'],
+        ['右上角的「实时检索」和「示例模式」有什么区别？', '当服务配置了知乎检索与模型密钥时，会显示「实时检索」，实时查询最新公开网页与知乎内容；未配置密钥时会以「示例模式」运行，使用内置公开政府页面演示完整路线图功能，并诚实标明当前为示例，不会伪造实时数据。'],
+        ['我保存的「本机清单」和材料勾选会上传吗？', '不会。你在网站里保存的事务清单、语言偏好与行前材料勾选进度全部只存储在你当前浏览器的本地存储（localStorage）中，刷新页面不丢失，也不会同步或上传到第三方。'],
+      ],
+      bottomTitle: '准备好查你要办的事了吗？',
+      bottomSub: '回到首页输入你的跨境事务，几秒生成可核验路线图。',
+      bottomBtn: '回到首页开始查询',
+    },
   },
   'zh-Hant': {
     html: 'zh-Hant',
@@ -121,6 +207,7 @@ const STR = {
     subtitle: '每條結論綁定粵港澳官網或知乎原文，標註 18 個月時效與兩地口徑差異。',
     newMatter: '新事務',
     savedNav: '清單',
+    guideNav: '使用指南',
     backLabel: '修改事務',
     identityPrefix: '身份',
     corridors: [
@@ -155,6 +242,7 @@ const STR = {
     jump: '回到知乎',
     foot: '雙城通 BayPass · 指引僅供參考，辦理前請以受理機關最新口徑為準。',
     footNav: '頁腳連結',
+    footGuide: '產品介紹',
     footZhihu: '知乎',
     footDebug: '介面偵錯',
     emptySaved: '還沒有儲存紀錄。清單僅儲存在目前瀏覽器中。',
@@ -226,6 +314,90 @@ const STR = {
       ['sz-worker', 'hk-gd', '深港社保入口', '香港人在深圳上班，想了解社保該看哪個政務入口。'],
       ['mo-resident', 'hk-mo', '澳門牌三地管轄', '澳門牌想搞清楚和香港運輸署、廣東辦事網各管什麼。'],
     ],
+    onboard: {
+      badge: '新手引導',
+      title: '第一次用雙城通？30 秒看懂怎麼查',
+      dismiss: '不再顯示',
+      desc: '專為粵港澳大灣區跨境辦事打造：輸入你要辦的事，系統會對照三地官網與知乎實操，整理出每一步都有連結出處的辦事路線圖。',
+      steps: [
+        ['01', '選身份與路徑', '在輸入框下方選好身份與往返方向，自動鎖定對應官方入口。'],
+        ['02', '寫下具體事務', '像問朋友一樣描述問題，或直接點上方示例詞試查。'],
+        ['03', '按圖核對追問', '拿到可勾選的步驟與材料清單，點編號直達原文或繼續追問。'],
+      ],
+      tryDemo: '試跑示例（回鄉證續簽）',
+      openGuide: '查看完整產品介紹與適用場景',
+    },
+    guide: {
+      backToHome: '返回查路線',
+      topbarLabel: '產品介紹與使用指南',
+      eyebrow: '粵港澳大灣區跨境辦事 · 可核驗路線圖',
+      heroTitle: '不知道去哪辦、怕攻略過時？把一件灣區的事，拆成有出處的步驟',
+      heroLead: '雙城通 BayPass 面向往返香港、澳門與廣東的居民、通勤在職人士、在讀學生、跨境家庭及企業經辦人。你不用再翻幾十個零散網頁或真假難辨的舊帖——寫下具體事務，系統會檢索官方白名單與知乎實操，生成可勾選、可溯源的辦事路線圖。',
+      startBtn: '立即開始查路線',
+      demoBtn: '一鍵體驗示例路線',
+      coverageLabel: '覆蓋來源：',
+      coverageTags: [
+        ['hk', '香港 HK · gov.hk / immd.gov.hk'],
+        ['gd', '廣東 GD · gdzwfw.gov.cn / sz.gov.cn'],
+        ['mo', '澳門 MO · gov.mo / dsat.gov.mo'],
+        ['cn', '國家部委 · nia.gov.cn'],
+      ],
+      howTitle: '三步上手：怎麼用雙城通？',
+      howSub: '不需要懂專業術語，按實際情況填寫，幾秒內就能拿到結構化路線。',
+      howSteps: [
+        ['01', '選好你的身份與跨境方向', '在首頁輸入框左下角選擇身份（香港居民、深圳在職、澳門居民等）與路徑（如香港 → 廣東/深圳），系統會優先檢索對應司法轄區的官方政務站。'],
+        ['02', '寫清一件具體要辦的事', '例如「人在香港，想給回鄉證續簽」或「港人在深圳上班如何查社保」。沒頭緒時，直接點輸入框下方的快捷示例或「灣區熱問」即可試跑。'],
+        ['03', '勾選進度、核對原文與追問', '結果頁提供行前材料核對表與分步清單，點擊句子後的 [1] 編號直達來源原文；有遺漏可在底部繼續追問，預設僅根據已核驗來源回答。'],
+      ],
+      anatomyTitle: '路線圖長什麼樣？為什麼比普通搜尋更省心',
+      anatomySub: '所有結論都經過出處校驗與時效標註，不替你猜政策，也不編造費用和辦理時長。',
+      anatomy: {
+        caption: '結果頁結構示意（靜態預覽）',
+        title: '港澳居民來往內地通行證（回鄉證）續簽',
+        pills: [
+          ['fresh', '18 個月內', 'clock'],
+          ['official', '官網 3', 'shield'],
+          ['zhihu', '知乎 1', null],
+          ['conflict', '口徑對照 1', 'conflict'],
+        ],
+        stepNum: '1',
+        stepTitle: '確認受理視窗並線上預約',
+        stepJurisdiction: ['hk', '香港 HK'],
+        claimText: '換領或續簽通行證需先透過指定受理機構預約時段，並核對最新相片與原證件要求。',
+        citeNum: '1',
+        materialsKey: '材料',
+        materialsVal: '現持回鄉證、香港居民身份證、預約確認回執',
+        conflictCallout: '口徑對照：不同視窗規定有差異時，並排列出雙方原文',
+        auditCallout: '已攔截無出處句子 (2) · 未檢索到依據的結論自動丟棄',
+      },
+      pillars: [
+        ['shield', '句句有出處，無依據自動攔截', '服務端會逐條檢查模型整理的結論是否符合本次檢索到的 URL；沒有來源支撐的句子會被自動過濾，並記錄在校驗紀錄裡，不憑空編造費用和時限。'],
+        ['clock', '18 個月時效標尺，防踩舊帖坑', '自動識別頁面發佈時間，標註「18 個月內」「早於 18 個月」或「頁面未給日期」。一旦知乎經驗帖早於 18 個月，會自動提醒優先以官網為準。'],
+        ['conflict', '兩地口徑不同？並排給你核對', '跨境辦事常涉及兩地不同部門分工。遇到不同視窗口徑差異時，系統不會強行合併或拍板，而是並排呈現雙方原文連結由你核實。'],
+        ['chat', '基於來源追問 + 知乎直答', '對路線中的某一步還有疑問，可以直接在結果頁底部追問：預設只從目前已核驗來源中作答；需要補充背景時也可點「直答一次」並明確標註模型文字。'],
+      ],
+      scenariosTitle: '常見跨境場景，點一下直接試跑',
+      scenariosSub: '不知道怎麼提問？挑一個貼近你情況的場景，點擊立即查看完整路線圖。',
+      scenarioAction: '點擊生成路線',
+      scenarios: [
+        ['證件簽註', 'hk-resident', 'hk-gd', '回鄉證續簽與換領', '人在香港，想給港澳居民來往內地通行證續簽。'],
+        ['就業社保', 'sz-worker', 'hk-gd', '港人在深圳上班查社保', '香港人在深圳上班，想了解社保該看哪個政務入口。'],
+        ['跨境用車', 'mo-resident', 'hk-mo', '澳門牌與三地交通分工', '澳門牌想搞清楚和香港運輸署、廣東辦事網各管什麼。'],
+        ['在讀求學', 'gd-student', 'gd-hk', '廣東在讀與跨境升學核對', '在廣東讀書的學生，想了解去香港交流或升學需要核對哪些出入境與教育政務入口。'],
+        ['跨境家庭', 'cross-border-family', 'hk-gd', '深港婚姻登記與家事入口', '跨境家庭想確認在香港和深圳辦理婚姻登記或證明認證分別要看哪個官方頁面。'],
+        ['企業經辦', 'company-admin', 'mo-gd', '橫琴與廣東跨境政務入口', '澳門企業經辦想在橫琴辦理登記與稅務，應該先核對哪些廣東及澳門官方入口。'],
+      ],
+      faqTitle: '新手常見疑問',
+      faqSub: '關於資料來源、執行模式與隱私的透明說明。',
+      faqs: [
+        ['雙城通是官方受理機關嗎？', '不是。雙城通以第一人稱幫你檢索並整理粵港澳公開政務頁面與知乎實操討論，本身不代表任何受理機關。所有指引僅供參考，正式辦理前請務必點擊出處連結，以受理視窗最新公告為準。'],
+        ['右上角的「即時檢索」和「示例模式」有什麼區別？', '當服務設定了知乎檢索與模型金鑰時，會顯示「即時檢索」，即時查詢最新公開網頁與知乎內容；未設定金鑰時會以「示例模式」執行，使用內置公開政府頁面演示完整路線圖功能，並誠實標明目前為示例，不會偽造即時資料。'],
+        ['我儲存的「本機清單」和材料勾選會上傳嗎？', '不會。你在網站裡儲存的事務清單、語言偏好與行前材料勾選進度全部只儲存在你目前瀏覽器的本地儲存（localStorage）中，重新整理頁面不遺失，也不會同步或上傳到第三方。'],
+      ],
+      bottomTitle: '準備好查你要辦的事了嗎？',
+      bottomSub: '回到首頁輸入你的跨境事務，幾秒生成可核驗路線圖。',
+      bottomBtn: '回到首頁開始查詢',
+    },
   },
   en: {
     html: 'en',
@@ -235,6 +407,7 @@ const STR = {
     subtitle: 'Every claim cites a whitelisted HK, Guangdong, Macao portal or Zhihu thread, with freshness and desk cross-checks.',
     newMatter: 'New matter',
     savedNav: 'Saved',
+    guideNav: 'Guide',
     backLabel: 'Edit query',
     identityPrefix: 'Role',
     corridors: [
@@ -269,6 +442,7 @@ const STR = {
     jump: 'On Zhihu',
     foot: 'BayPass · Guidance only — confirm with the accepting office before you act.',
     footNav: 'Footer links',
+    footGuide: 'About & Guide',
     footZhihu: 'Zhihu',
     footDebug: 'API console',
     emptySaved: 'Nothing saved yet. Items stay in this browser only.',
@@ -340,6 +514,90 @@ const STR = {
       ['sz-worker', 'hk-gd', 'Shenzhen social ins.', 'A Hong Kong person working in Shenzhen wants the right desk for social insurance.'],
       ['mo-resident', 'hk-mo', 'Macao vehicle desks', 'A Macao vehicle, and which of Transport Department, DSAT, and Guangdong actually applies.'],
     ],
+    onboard: {
+      badge: 'Quick start',
+      title: 'First time on BayPass? How it works in 30s',
+      dismiss: 'Dismiss',
+      desc: 'Built for real Greater Bay Area cross-border errands: describe what you need to do, and BayPass pulls whitelisted HK, Guangdong & Macao portals plus Zhihu notes into a sourced step-by-step roadmap.',
+      steps: [
+        ['01', 'Pick role & corridor', 'Select your residency role and travel corridor below the input to target the right desks.'],
+        ['02', 'Describe the errand', 'Write a concrete task in plain language, or click one of the example chips above.'],
+        ['03', 'Verify & follow up', 'Check off steps and materials, click [1] citations to inspect originals, or ask follow-ups.'],
+      ],
+      tryDemo: 'Try an example (Permit renewal)',
+      openGuide: 'Read full introduction & scenarios',
+    },
+    guide: {
+      backToHome: 'Back to search',
+      topbarLabel: 'Product Introduction & User Guide',
+      eyebrow: 'Greater Bay Area Cross-Border Errands · Sourced Roadmaps',
+      heroTitle: 'Unsure which office applies or whether old forum posts still hold? Turn any Bay Area errand into sourced steps',
+      heroLead: 'BayPass helps Hong Kong, Macao, and Mainland residents, commuters, students, cross-border families, and company admins navigate real bureaucracy without piecing together dozens of scattered portals. Describe your errand and get a checkable roadmap where every surviving claim links to a retrieved page.',
+      startBtn: 'Start planning now',
+      demoBtn: 'Run live example roadmap',
+      coverageLabel: 'Sources covered:',
+      coverageTags: [
+        ['hk', 'Hong Kong · gov.hk / immd.gov.hk'],
+        ['gd', 'Guangdong · gdzwfw.gov.cn / sz.gov.cn'],
+        ['mo', 'Macao · gov.mo / dsat.gov.mo'],
+        ['cn', 'National · nia.gov.cn'],
+      ],
+      howTitle: 'How to use BayPass in 3 steps',
+      howSub: 'No bureaucratic jargon needed — write your real situation and get a structured, link-backed checklist.',
+      howSteps: [
+        ['01', 'Choose your role & corridor', 'Pick your role (Hong Kong resident, working in Shenzhen, Macao resident, etc.) and corridor below the search box so retrieval focuses on the relevant official portals.'],
+        ['02', 'Describe one concrete errand', 'For example, renewing a Mainland Travel Permit or finding the Shenzhen social-insurance desk. Not sure what to type? Click any example chip or Bay Area trending topic.'],
+        ['03', 'Check off items & ask follow-ups', 'Track materials and step progress right on the page, jump to original pages via [1] citations, and use Follow-up to query strictly within verified sources or make one Zhida call.'],
+      ],
+      anatomyTitle: 'What a roadmap looks like — and why it stays grounded',
+      anatomySub: 'Every claim is checked against retrieved URLs, dated on an 18-month window, and never averages conflicting offices.',
+      anatomy: {
+        caption: 'Roadmap anatomy (static preview)',
+        title: 'Mainland Travel Permit Renewal from Hong Kong',
+        pills: [
+          ['fresh', 'Within 18 months', 'clock'],
+          ['official', 'Official 3', 'shield'],
+          ['zhihu', 'Zhihu 1', null],
+          ['conflict', 'Cross-check 1', 'conflict'],
+        ],
+        stepNum: '1',
+        stepTitle: 'Confirm the accepting desk & book an appointment',
+        stepJurisdiction: ['hk', 'HK'],
+        claimText: 'Permit renewal requires booking an appointment slot with the designated accepting office and checking current photo and ID rules.',
+        citeNum: '1',
+        materialsKey: 'Materials',
+        materialsVal: 'Current permit, Hong Kong ID card, appointment confirmation',
+        conflictCallout: 'Cross-check: When two offices disagree, both pages are shown side by side',
+        auditCallout: 'Unsourced claims dropped (2) · Claims without a retrieved URL are discarded',
+      },
+      pillars: [
+        ['shield', 'Every claim cited, unsourced lines dropped', 'The server validates every drafted sentence against the URLs actually retrieved in that run. Anything without a source is dropped and logged — no invented fees, timelines, or checklists.'],
+        ['clock', '18-month freshness ruler', 'Pages are marked Within 18 months, Older than 18 months, or No date on page. Stale Zhihu threads trigger an alert to double-check against official desks first.'],
+        ['conflict', 'Side-by-side desk cross-checks', 'Cross-border errands often split across two jurisdictions. Instead of guessing or averaging, BayPass displays both offices side by side with direct links.'],
+        ['chat', 'Source-locked follow-ups & Zhida', 'Ask follow-up questions anchored strictly to the verified sources on screen, or opt into “One Zhida call” clearly labeled as model output.'],
+      ],
+      scenariosTitle: 'Common Bay Area scenarios — click to try',
+      scenariosSub: 'Pick a realistic cross-border scenario below to see BayPass build a sourced roadmap immediately.',
+      scenarioAction: 'Build this roadmap',
+      scenarios: [
+        ['Permits', 'hk-resident', 'hk-gd', 'Mainland Travel Permit renewal', 'I live in Hong Kong and need to renew a Mainland Travel Permit.'],
+        ['Social Insurance', 'sz-worker', 'hk-gd', 'Hong Kong worker in Shenzhen', 'A Hong Kong person working in Shenzhen wants the right desk for social insurance.'],
+        ['Driving', 'mo-resident', 'hk-mo', 'Macao vehicle & three licensing desks', 'A Macao vehicle, and which of Transport Department, DSAT, and Guangdong actually applies.'],
+        ['Education', 'gd-student', 'gd-hk', 'Studying in Guangdong & HK exchange', 'A student studying in Guangdong wants to check which immigration and education portals apply for studying in Hong Kong.'],
+        ['Family', 'cross-border-family', 'hk-gd', 'Cross-border marriage & family desks', 'A cross-border family wants to check official portals for marriage registration across Hong Kong and Shenzhen.'],
+        ['Business', 'company-admin', 'mo-gd', 'Macao company admin in Hengqin', 'A Macao company admin wants to check official Guangdong and Macao portals for registration and tax in Hengqin.'],
+      ],
+      faqTitle: 'Frequently asked questions',
+      faqSub: 'Plain-language answers on accuracy, sample mode, and local privacy.',
+      faqs: [
+        ['Is BayPass an official government desk?', 'No. BayPass writes in the first person to help you search and organize public HK, Guangdong, Macao portals and Zhihu discussions. Guidance is for reference only — always verify with the accepting office before acting.'],
+        ['What is the difference between Live and Sample mode?', 'When Zhihu and LLM API keys are configured, BayPass runs live retrieval and synthesis. Without keys, it runs in Sample mode using built-in public government pages so you can try the full interface honestly labeled as a sample.'],
+        ['Is my saved list or materials progress uploaded anywhere?', 'No. Your saved matters, locale choice, and material checkboxes stay strictly in your browser’s localStorage and are never uploaded to third parties.'],
+      ],
+      bottomTitle: 'Ready to map out your Bay Area errand?',
+      bottomSub: 'Head back to the search box and get a sourced, checkable roadmap in seconds.',
+      bottomBtn: 'Back to search',
+    },
   },
 };
 
@@ -364,6 +622,10 @@ const ICONS = {
   user: '<circle cx="10" cy="7.2" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 16c.8-2.6 2.8-4 5.5-4s4.7 1.4 5.5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
   bookmark: '<path d="M5.5 3.5h9a1 1 0 0 1 1 1v12l-5.5-3.2-5.5 3.2v-12a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/>',
   route: '<path d="M4 14.5h3.5a2.5 2.5 0 0 0 0-5h-1a2.5 2.5 0 0 1 0-5H15" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/><path d="m12.8 2.5 2.5 2-2.5 2" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>',
+  arrowLeft: '<path d="M12.5 5.5 8 10l4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  arrowRight: '<path d="M7.5 5.5 12 10l-4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  chevronDown: '<path d="m5.5 7.8 4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  chat: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h9A1.5 1.5 0 0 1 16 5.5v6A1.5 1.5 0 0 1 14.5 13H9l-3.2 2.6c-.4.3-1 0-1-.5V13h-.3A1.5 1.5 0 0 1 4 11.5v-6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
 };
 
 function svgIcon(name, cls = 'icon-sm') {
@@ -384,6 +646,7 @@ let identity = localStorage.getItem('baypass.identity') || 'hk-resident';
 let corridor = localStorage.getItem('baypass.corridor') || 'auto';
 let activeView = 'home';
 let activeTab = 'hot';
+let guideDismissed = localStorage.getItem('baypass.guideDismissed') === '1';
 let planId = null;
 let lastRoadmap = null;
 let healthState = null;
@@ -444,20 +707,60 @@ function closeDrawer() {
   $('saved-drawer').hidden = true;
 }
 
-function setView(view) {
+function syncViewUrl(view) {
+  try {
+    const url = new URL(window.location.href);
+    if (view === 'guide') {
+      url.searchParams.set('view', 'guide');
+      url.searchParams.delete('matter');
+      url.hash = '';
+    } else if (view === 'home') {
+      url.searchParams.delete('view');
+      if (url.hash === '#guide') url.hash = '';
+    }
+    window.history.replaceState({}, '', url.toString());
+  } catch {
+    // ignore history errors
+  }
+}
+
+function setView(view, { syncUrl = false } = {}) {
   activeView = view;
   document.body.dataset.view = view;
+  const isHome = view === 'home';
   const isResult = view === 'result';
-  $('home-stage').hidden = isResult;
+  const isGuide = view === 'guide';
+  $('home-stage').hidden = !isHome;
   $('result-stage').hidden = !isResult;
+  $('guide-stage').hidden = !isGuide;
   $('new-matter').hidden = !isResult;
   $('saved-drawer-trigger').hidden = !isResult;
+  const guideBtn = $('guide-trigger');
+  if (guideBtn) {
+    guideBtn.classList.toggle('is-active', isGuide);
+    if (isGuide) guideBtn.setAttribute('aria-current', 'page');
+    else guideBtn.removeAttribute('aria-current');
+  }
   closePickers();
   closeDrawer();
+  if (syncUrl) syncViewUrl(view);
   if (isResult) {
     renderQueryContext();
     window.scrollTo({ top: 0, behavior: 'instant' });
+  } else if (isGuide) {
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
+}
+
+function runScenario(id, routeId, text) {
+  identity = id;
+  corridor = routeId;
+  localStorage.setItem('baypass.identity', id);
+  localStorage.setItem('baypass.corridor', routeId);
+  $('matter').value = text;
+  updateCharCount();
+  renderChrome();
+  submit();
 }
 
 function setHomeError(msg) {
@@ -587,6 +890,8 @@ function renderChrome() {
   if (wordmark) wordmark.hidden = locale === 'en';
   $('new-matter-label').textContent = s.newMatter;
   $('saved-nav-label').textContent = s.savedNav;
+  $('guide-nav-label').textContent = s.guideNav;
+  $('guide-trigger').setAttribute('aria-label', s.guideNav);
   $('back-label').textContent = s.backLabel;
   $('tagline').textContent = s.tagline;
   $('subtitle').textContent = s.subtitle;
@@ -609,6 +914,7 @@ function renderChrome() {
   $('result-zhihu-title').textContent = s.jump;
   $('foot-note').textContent = s.foot;
   $('foot-nav').setAttribute('aria-label', s.footNav);
+  $('foot-guide').textContent = s.footGuide;
   $('foot-zhihu').textContent = s.footZhihu;
   $('foot-debug').textContent = s.footDebug;
 
@@ -724,6 +1030,248 @@ function renderChrome() {
       },
     }, [shortTitle]));
   }
+
+  renderOnboardCard();
+  renderGuidePage();
+}
+
+function renderOnboardCard() {
+  const card = $('onboard-card');
+  if (!card) return;
+  if (guideDismissed) {
+    card.hidden = true;
+    return;
+  }
+  const s = t();
+  const ob = s.onboard;
+  const demo = s.examples[0];
+  card.hidden = false;
+  clear(card);
+
+  const head = el('div', { class: 'onboard-head' }, [
+    el('div', { class: 'onboard-title-wrap' }, [
+      el('span', { class: 'onboard-badge' }, [ob.badge]),
+      el('h2', { class: 'onboard-title', id: 'onboard-title' }, [ob.title]),
+    ]),
+    el('button', {
+      type: 'button',
+      class: 'onboard-dismiss',
+      onclick: () => {
+        guideDismissed = true;
+        localStorage.setItem('baypass.guideDismissed', '1');
+        card.hidden = true;
+      },
+    }, [el('span', {}, [ob.dismiss]), svgIcon('x')]),
+  ]);
+
+  const stepsList = el('ol', { class: 'onboard-steps' }, ob.steps.map(([num, title, desc]) => (
+    el('li', { class: 'onboard-step' }, [
+      el('div', { class: 'onboard-step-top' }, [
+        el('span', { class: 'onboard-num' }, [num]),
+        el('strong', {}, [title]),
+      ]),
+      el('p', {}, [desc]),
+    ])
+  )));
+
+  const actions = el('div', { class: 'onboard-actions' }, [
+    el('button', {
+      type: 'button',
+      class: 'onboard-demo-btn',
+      onclick: () => runScenario(demo[0], demo[1], demo[3]),
+    }, [el('span', {}, [ob.tryDemo]), svgIcon('arrowRight')]),
+    el('button', {
+      type: 'button',
+      class: 'onboard-more-btn',
+      onclick: () => setView('guide', { syncUrl: true }),
+    }, [el('span', {}, [ob.openGuide]), svgIcon('arrowRight')]),
+  ]);
+
+  card.append(head, el('p', { class: 'onboard-desc' }, [ob.desc]), stepsList, actions);
+}
+
+function renderGuidePage() {
+  const root = $('guide-stage');
+  if (!root) return;
+  const s = t();
+  const g = s.guide;
+  const demo = s.examples[0];
+  const idLabelMap = new Map(s.identities);
+  const corLabelMap = new Map(s.corridors);
+  clear(root);
+
+  // Top return strip
+  root.append(el('div', { class: 'guide-topbar' }, [
+    el('button', {
+      type: 'button',
+      class: 'back-btn',
+      onclick: () => {
+        setView('home', { syncUrl: true });
+        $('matter').focus();
+      },
+    }, [svgIcon('arrowLeft'), el('span', {}, [g.backToHome])]),
+    el('span', { class: 'guide-topbar-label' }, [g.topbarLabel]),
+  ]));
+
+  // Hero introduction
+  const hero = el('div', { class: 'guide-hero' }, [
+    el('span', { class: 'guide-eyebrow' }, [g.eyebrow]),
+    el('h1', { id: 'guide-hero-title' }, [g.heroTitle]),
+    el('p', { class: 'guide-lead' }, [g.heroLead]),
+    el('div', { class: 'guide-cta-row' }, [
+      el('button', {
+        type: 'button',
+        class: 'primary-btn',
+        onclick: () => {
+          setView('home', { syncUrl: true });
+          $('matter').focus();
+        },
+      }, [el('span', {}, [g.startBtn]), svgIcon('arrowRight')]),
+      el('button', {
+        type: 'button',
+        class: 'ghost-btn',
+        onclick: () => runScenario(demo[0], demo[1], demo[3]),
+      }, [el('span', {}, [g.demoBtn])]),
+    ]),
+    el('div', { class: 'guide-coverage' }, [
+      el('span', { class: 'guide-coverage-label' }, [g.coverageLabel]),
+      ...g.coverageTags.map(([code, label]) => el('span', { class: `jtag ${code}` }, [label])),
+    ]),
+  ]);
+  root.append(hero);
+
+  // Section 1: 3-step how-to
+  const howSec = el('section', { class: 'guide-section' }, [
+    el('div', { class: 'guide-section-head' }, [
+      el('h2', {}, [g.howTitle]),
+      el('p', {}, [g.howSub]),
+    ]),
+    el('div', { class: 'guide-steps-grid' }, g.howSteps.map(([num, title, desc]) => (
+      el('div', { class: 'guide-step-card' }, [
+        el('div', { class: 'guide-step-card-head' }, [
+          el('span', { class: 'onboard-num' }, [num]),
+          el('h3', {}, [title]),
+        ]),
+        el('p', {}, [desc]),
+      ])
+    ))),
+  ]);
+  root.append(howSec);
+
+  // Section 2: Anatomy preview + 4 trust pillars
+  const an = g.anatomy;
+  const anatomyPreview = el('div', { class: 'anatomy-preview', 'aria-hidden': 'false' }, [
+    el('div', { class: 'anatomy-caption' }, [
+      el('strong', {}, [an.title]),
+      el('span', {}, [an.caption]),
+    ]),
+    el('div', { class: 'anatomy-pills' }, an.pills.map(([kind, label, icon]) => statusPill(kind, label, icon))),
+    el('div', { class: 'anatomy-step' }, [
+      el('div', { class: 'anatomy-step-num' }, [an.stepNum]),
+      el('div', {}, [
+        el('div', { class: 'anatomy-step-head' }, [
+          el('strong', {}, [an.stepTitle]),
+          el('span', { class: `jtag ${an.stepJurisdiction[0]}` }, [an.stepJurisdiction[1]]),
+        ]),
+        el('p', { class: 'anatomy-claim' }, [
+          an.claimText,
+          el('span', { class: 'cite-ref' }, [an.citeNum]),
+        ]),
+        el('div', { class: 'step-facts', style: 'margin-bottom:0' }, [
+          el('div', { class: 'fact-row' }, [
+            el('span', { class: 'fact-key' }, [an.materialsKey]),
+            el('span', { class: 'fact-val' }, [an.materialsVal]),
+          ]),
+        ]),
+      ]),
+    ]),
+    el('div', { class: 'anatomy-foot' }, [
+      el('span', { class: 'anatomy-callout' }, [svgIcon('conflict'), el('span', {}, [an.conflictCallout])]),
+      el('span', { class: 'anatomy-callout is-audit' }, [svgIcon('shield'), el('span', {}, [an.auditCallout])]),
+    ]),
+  ]);
+
+  const pillarsGrid = el('div', { class: 'guide-pillars' }, g.pillars.map(([icon, title, desc]) => (
+    el('div', { class: 'guide-pillar' }, [
+      el('div', { class: 'guide-pillar-head' }, [
+        el('span', { class: 'guide-pillar-icon' }, [svgIcon(icon)]),
+        el('h3', {}, [title]),
+      ]),
+      el('p', {}, [desc]),
+    ])
+  )));
+
+  root.append(el('section', { class: 'guide-section' }, [
+    el('div', { class: 'guide-section-head' }, [
+      el('h2', {}, [g.anatomyTitle]),
+      el('p', {}, [g.anatomySub]),
+    ]),
+    anatomyPreview,
+    pillarsGrid,
+  ]));
+
+  // Section 3: 6 clickable scenarios
+  const scenariosGrid = el('div', { class: 'guide-scenarios-grid' }, g.scenarios.map(([cat, id, routeId, title, matter]) => (
+    el('button', {
+      type: 'button',
+      class: 'scenario-card',
+      onclick: () => runScenario(id, routeId, matter),
+    }, [
+      el('div', {}, [
+        el('div', { class: 'scenario-tags' }, [
+          el('span', { class: 'scenario-tag is-cat' }, [cat]),
+          el('span', { class: 'scenario-tag' }, [idLabelMap.get(id) || id]),
+          el('span', { class: 'scenario-tag' }, [corLabelMap.get(routeId) || routeId]),
+        ]),
+        el('h3', { style: 'margin-top:10px' }, [title]),
+        el('p', {}, [matter]),
+      ]),
+      el('span', { class: 'scenario-go' }, [el('span', {}, [g.scenarioAction]), svgIcon('arrowRight')]),
+    ])
+  )));
+
+  root.append(el('section', { class: 'guide-section' }, [
+    el('div', { class: 'guide-section-head' }, [
+      el('h2', {}, [g.scenariosTitle]),
+      el('p', {}, [g.scenariosSub]),
+    ]),
+    scenariosGrid,
+  ]));
+
+  // Section 4: FAQ
+  const faqList = el('div', { class: 'guide-faq-list' }, g.faqs.map(([q, a], idx) => (
+    el('details', { class: 'faq-item', open: idx === 0 ? '' : null }, [
+      el('summary', {}, [
+        el('span', {}, [q]),
+        svgIcon('chevronDown', 'faq-chevron'),
+      ]),
+      el('div', { class: 'faq-body' }, [el('p', {}, [a])]),
+    ])
+  )));
+
+  root.append(el('section', { class: 'guide-section' }, [
+    el('div', { class: 'guide-section-head' }, [
+      el('h2', {}, [g.faqTitle]),
+      el('p', {}, [g.faqSub]),
+    ]),
+    faqList,
+  ]));
+
+  // Bottom CTA
+  root.append(el('div', { class: 'guide-bottom-cta' }, [
+    el('div', {}, [
+      el('h3', {}, [g.bottomTitle]),
+      el('p', {}, [g.bottomSub]),
+    ]),
+    el('button', {
+      type: 'button',
+      class: 'primary-btn',
+      onclick: () => {
+        setView('home', { syncUrl: true });
+        $('matter').focus();
+      },
+    }, [el('span', {}, [g.bottomBtn]), svgIcon('arrowRight')]),
+  ]));
 }
 
 function statusPill(kind, label, iconName = null) {
@@ -1403,6 +1951,8 @@ async function submit() {
     loadQuestions(matter);
     try {
       const url = new URL(window.location.href);
+      url.searchParams.delete('view');
+      url.hash = '';
       url.searchParams.set('locale', locale);
       url.searchParams.set('identity', identity);
       if (corridor && corridor !== 'auto') url.searchParams.set('corridor', corridor);
@@ -1727,14 +2277,26 @@ document.addEventListener('keydown', (e) => {
 });
 
 $('brand-home').addEventListener('click', () => {
-  setView('home');
+  setView('home', { syncUrl: true });
   $('matter').focus();
+});
+$('guide-trigger').addEventListener('click', () => {
+  if (activeView === 'guide') {
+    setView('home', { syncUrl: true });
+    $('matter').focus();
+  } else {
+    setView('guide', { syncUrl: true });
+  }
+});
+$('foot-guide').addEventListener('click', (event) => {
+  event.preventDefault();
+  setView('guide', { syncUrl: true });
 });
 $('new-matter').addEventListener('click', () => {
   $('matter').value = '';
   lastRoadmap = null;
   updateCharCount();
-  setView('home');
+  setView('home', { syncUrl: true });
   try {
     const url = new URL(window.location.href);
     url.searchParams.delete('matter');
@@ -1745,7 +2307,7 @@ $('new-matter').addEventListener('click', () => {
   $('matter').focus();
 });
 $('back-home').addEventListener('click', () => {
-  setView('home');
+  setView('home', { syncUrl: true });
   $('matter').focus();
 });
 
@@ -1812,6 +2374,9 @@ loadHot();
   if (qMatter && qMatter.trim()) {
     submit();
   } else {
+    if (params.get('view') === 'guide' || window.location.hash === '#guide') {
+      setView('guide');
+    }
     loadQuestions('大湾区');
   }
 })();

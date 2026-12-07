@@ -37,6 +37,13 @@
       </div>
 
       <div class="topbar-right">
+        <button class="nav-btn guide-nav-btn" id="guide-trigger" type="button">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.55"/>
+            <path d="M8.3 8.1a1.9 1.9 0 0 1 3.5.9c0 1.2-1.8 1.4-1.8 2.6M10 14.3h.01" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/>
+          </svg>
+          <span id="guide-nav-label">使用指南</span>
+        </button>
         <button class="nav-btn" id="saved-drawer-trigger" type="button" hidden aria-haspopup="dialog" aria-controls="saved-drawer">
           <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M5.5 3.5h9a1 1 0 0 1 1 1v12l-5.5-3.2-5.5 3.2v-12a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/>
@@ -125,6 +132,9 @@
         <div class="examples-list" id="examples"></div>
       </div>
 
+      <!-- First-visit quick-start guide card (dismissible, remembered in localStorage) -->
+      <section class="onboard-card" id="onboard-card" aria-labelledby="onboard-title"></section>
+
       <!-- Lightweight discovery tabs — visible on home, automatically collapsed when result appears -->
       <section class="discovery" id="discovery" aria-label="发现与清单">
         <div class="discovery-tabs" role="tablist" id="discovery-tabs">
@@ -194,6 +204,9 @@
         <div class="feed-list" id="jump-result"></div>
       </section>
     </section>
+
+    <!-- View 3: Product introduction & first-time user guide -->
+    <section class="guide-stage" id="guide-stage" hidden aria-labelledby="guide-hero-title"></section>
   </main>
 
   <!-- Slide-over Saved Drawer (for quick switching while reading a roadmap) -->
@@ -214,6 +227,7 @@
     <div class="foot-inner">
       <span class="foot-note" id="foot-note">指引仅供参考，办理前请以受理机关最新口径为准。</span>
       <nav class="foot-links" id="foot-nav" aria-label="页脚链接">
+        <a href="/?view=guide" id="foot-guide">使用指南</a>
         <a href="https://www.zhihu.com/" target="_blank" rel="noopener noreferrer" id="foot-zhihu">知乎</a>
         <a href="/debug.html" id="foot-debug">接口调试</a>
       </nav>
